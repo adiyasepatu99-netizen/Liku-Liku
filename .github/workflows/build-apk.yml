@@ -27,7 +27,7 @@ jobs:
         run: |
           VER=$(echo "$GITHUB_REF_NAME" | tr -dc '0-9')
           if [ -z "$VER" ]; then VER=1; fi
-          echo "VER=$VER" >> "$GITHUB_ENV"
+            echo "VER=$VER" >> "$GITHUB_ENV"
           mkdir -p www
           cp Liku-Liku.html www/index.html
           F=www/index.html
