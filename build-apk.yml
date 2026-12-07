@@ -1,0 +1,75 @@
+{
+ "name": "Build APK",
+ "on": {
+  "push": {
+   "tags": [
+    "v*"
+   ]
+  },
+  "workflow_dispatch": {}
+ },
+ "permissions": {
+  "contents": "write"
+ },
+ "jobs": {
+  "apk": {
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/checkout@v4"
+    },
+    {
+     "uses": "actions/setup-node@v4",
+     "with": {
+      "node-version": 20
+     }
+    },
+    {
+     "uses": "actions/setup-java@v4",
+     "with": {
+      "distribution": "temurin",
+      "java-version": 17
+     }
+    },
+    {
+     "name": "Siapkan www",
+     "run": "bash bangun.sh siapkan"
+    },
+    {
+     "name": "Pasang Capacitor",
+     "run": "npm install"
+    },
+    {
+     "name": "Buat proyek Android",
+     "run": "npx cap add android"
+    },
+    {
+     "name": "Sinkron",
+     "run": "npx cap sync android"
+    },
+    {
+     "name": "Nomor versi",
+     "run": "bash bangun.sh versi"
+    },
+    {
+     "name": "Build APK",
+     "working-directory": "android",
+     "run": "./gradlew assembleRelease"
+    },
+    {
+     "name": "Tandatangani",
+     "run": "bash bangun.sh tanda"
+    },
+    {
+     "name": "Buat Release",
+     "if": "startsWith(github.ref, 'refs/tags/')",
+     "uses": "softprops/action-gh-release@v2",
+     "with": {
+      "files": "Liku-Liku.apk",
+      "generate_release_notes": true
+     }
+    }
+   ]
+  }
+ }
+}

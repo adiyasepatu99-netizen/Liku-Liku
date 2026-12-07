@@ -1,0 +1,27 @@
+{
+ "name": "Buat kunci",
+ "on": {
+  "workflow_dispatch": {}
+ },
+ "permissions": {
+  "contents": "write"
+ },
+ "jobs": {
+  "kunci": {
+   "runs-on": "ubuntu-latest",
+   "steps": [
+    {
+     "uses": "actions/checkout@v4"
+    },
+    {
+     "name": "Buat kunci",
+     "run": "bash bangun.sh kunci"
+    },
+    {
+     "name": "Simpan",
+     "run": "bash bangun.sh simpan"
+    }
+   ]
+  }
+ }
+}
