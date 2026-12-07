@@ -1,0 +1,10 @@
+{
+  "appId": "id.likuliku.game",
+  "appName": "Liku-Liku",
+  "webDir": "www",
+  "backgroundColor": "#F5F8FC",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0, "backgroundColor": "#F5F8FC" }
+  }
+}
