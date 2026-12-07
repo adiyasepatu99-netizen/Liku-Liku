@@ -2,11 +2,11 @@ name: Build APK
 
 on:
   push:
-    tags: ['v*']          # contoh: git tag v119 && git push --tags
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: write         # supaya bisa membuat Release
+  contents: write
 
 jobs:
   apk:
@@ -15,51 +15,56 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
 
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with:
+          distribution: temurin
+          java-version: 17
 
-      - name: Siapkan folder www dari file game
+      - name: Siapkan folder www
         run: |
+          VER=$(echo "$GITHUB_REF_NAME" | tr -dc '0-9')
+          if [ -z "$VER" ]; then VER=1; fi
+          echo "VER=$VER" >> "$GITHUB_ENV"
           mkdir -p www
           cp Liku-Liku.html www/index.html
-          VER="${GITHUB_REF_NAME#v}"
-          # nomor versi dan alamat repositori diisi otomatis ke dalam game
-          sed -i "s/const APP_VER=[0-9.]*;/const 
-APP_VER=${VER};/; s#const UPD_REPO='[^']*';#const UPD_REPO='${GITHUB_REPOSITORY}';#" www/index.html
-          grep -c "const APP_VER=${VER};" www/index.html
+          F=www/index.html
+          sed -i "s/const APP_VER=[0-9.]*;/const APP_VER=$VER;/" $F
+          R="const UPD_REPO='$GITHUB_REPOSITORY';"
+          sed -i "s#const UPD_REPO='[^']*';#$R#" $F
+          grep -c "const APP_VER=$VER;" $F
 
-      - name: Pasang Capacitor dan buat proyek Android
+      - name: Pasang Capacitor dan proyek Android
         run: |
           npm install
           npx cap add android
           npx cap sync android
 
-      - name: Samakan nomor versi dengan tag
+      - name: Samakan nomor versi
         run: |
-          VER="$
-{GITHUB_REF_NAME#v}"
-          CODE=$(echo "$VER" | tr -dc '0-9')
-          sed -i "s/versionCode 1/versionCode ${CODE:-1}/; s/versionName \"1.0\"/versionName \"${VER}\"/" android/app/build.gradle
+          G=android/app/build.gradle
+          sed -i "s/versionCode 1/versionCode $VER/" $G
+          sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" $G
 
-      - name: Build APK (belum ditandatangani)
+      - name: Build APK
         working-directory: android
         run: ./gradlew assembleRelease
 
       - name: Tandatangani APK
         run: |
-          test -f keystore/release.jks || { echo "Kunci belum ada. Jalankan dulu workflow 'Buat kunci'."; exit 
-1; }
+          test -f keystore/release.jks
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          UNSIGNED=android/app/build/outputs/apk/release/app-release-unsigned.apk
-          $BT/zipalign -f -p 4 $UNSIGNED aligned.apk
-          $BT/apksigner sign --ks keystore/release.jks --ks-pass pass:likuliku \
-            --ks-key-alias liku --out Liku-Liku.apk aligned.apk
+          O=android/app/build/outputs/apk/release
+          $BT/zipalign -f -p 4 $O/app-release-unsigned.apk aligned.apk
+          $BT/apksigner sign --ks keystore/release.jks \
+            --ks-pass pass:likuliku --ks-key-alias liku \
+            --out Liku-Liku.apk aligned.apk
 
       - name: Buat GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
-        
-with:
+        with:
           files: Liku-Liku.apk
           generate_release_notes: true
