@@ -67,8 +67,8 @@
 .choice.off,.choice:disabled{opacity:.45;filter:grayscale(1);cursor:not-allowed}
 .crt-br.off .sl-row{display:none}
 .nb.lk{opacity:.45}
-#achT{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:80;display:flex;flex-direction:column;gap:2px;align-items:center;background:var(--ink,#16213a);color:var(--paper,#fff);padding:9px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .35s ease;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
-#achT.show{transform:translate(-50%,0)}
+#achT{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,calc(-100% - 90px - env(safe-area-inset-top,0px)));opacity:0;visibility:hidden;z-index:80;display:flex;flex-direction:column;gap:2px;align-items:center;background:var(--ink,#16213a);color:var(--paper,#fff);padding:9px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .35s ease,opacity .25s ease,visibility 0s linear .35s;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+#achT.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s ease,opacity .25s ease,visibility 0s}
 #achT b{font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
 #achT span{font-size:15px;font-weight:700}
 .ach-s{color:#1a9c5b;font-weight:800;font-size:18px;min-width:22px;text-align:center}
@@ -507,7 +507,7 @@ b.up{color:var(--good)}b.dn{color:var(--bad)}
     </div>
   </div>
 
-  <div class="intro" id="splash" role="presentation"><style>#splash{z-index:200;align-items:center;justify-content:center;transition:opacity .35s ease}#splash .intro-in{margin:auto;text-align:center;align-items:center}#splash .sp-bar{width:140px;height:5px;border-radius:9px;background:var(--track);overflow:hidden;margin:26px auto 10px}#splash .sp-bar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;animation:spb 1.7s ease-out forwards}@keyframes spb{from{transform:scaleX(0)}to{transform:scaleX(1)}}#splash .sp-v{color:var(--ink2);font-size:12px}</style><div class="intro-in gut mm-in"><div class="intro-em" aria-hidden="true">👶🎒🎓💼🏡👴</div><h1><span>Liku-Liku</span></h1><p class="tagline">Satu hidup, dari lahir sampai tutup usia.</p><div class="sp-bar"><i></i></div><small class="sp-v">Memuat dunia…</small></div></div>
+  <div class="intro" id="splash" role="presentation"><style>#splash{z-index:200;align-items:center;justify-content:center;transition:opacity .35s ease}#splash .intro-in{margin:auto;text-align:center;align-items:center}#splash .sp-bar{width:140px;height:5px;border-radius:9px;background:var(--track);overflow:hidden;margin:26px auto 10px}#splash .sp-bar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;animation:spb 1.7s ease-out forwards}@keyframes spb{from{transform:scaleX(0)}to{transform:scaleX(1)}}#splash{background:#1f3fc4}#splash .intro-in{gap:0}#splash .sp-card{background:#fff;border-radius:28px;padding:26px 22px 20px;box-shadow:0 10px 30px rgba(0,0,20,.28);display:flex;flex-direction:column;align-items:center;max-width:92%;margin:0 auto;box-sizing:border-box}#splash .sp-card h1{white-space:nowrap;font-size:clamp(34px,13vw,52px)}#splash .sp-card .intro-em{display:block!important;margin:0 0 4px}#splash .sp-card h1{margin:0}#splash .tagline,#splash .sp-v{color:#fff!important}#splash .tagline{margin-top:22px;margin-bottom:0}#splash .sp-v{opacity:.8;font-size:12px;max-width:30ch;margin:18px auto 0;text-align:center;text-wrap:balance}#splash .tagline{margin-left:auto;margin-right:auto;text-align:center;text-wrap:balance}</style><div class="intro-in gut mm-in"><div class="sp-card"><div class="intro-em" aria-hidden="true">👶🎒🎓💼🏡👴</div><h1><span>Liku-Liku</span></h1></div><p class="tagline">Satu hidup, dari lahir sampai tutup usia.</p><p class="sp-v">File asli dimiliki ADIT. Dilarang menyebarkan atau memodifikasi tanpa izin.</p></div></div>
   <section class="intro" id="mm" hidden aria-labelledby="mmTitle">
     <div class="intro-in gut mm-in">
       <div class="intro-em" aria-hidden="true">👶🎒🎓💼🏡👴</div>
@@ -599,7 +599,6 @@ b.up{color:var(--good)}b.dn{color:var(--bad)}
 </div>
 
 <script>
-window.alert("file asli dimiliki ADIT. Dilarang menyebarkan atau memodifikasi tanpa izin");
 (()=>{
 'use strict';
 const KEY='likuliku.save.v2';
@@ -25128,7 +25127,7 @@ const gView=()=>tab==='job'?jobView:tab==='act'?actView:tab==='aset'?asetView:ta
 const gCtx=()=>cPopOpen()?'pop':cScrimOpen()?(cq('#sBody .choice[data-a=pick]')?'event':(cur&&cur.kind==='tab'?'tab':'sheet')):'idle';
 const gAt=(a,c)=>{if(!a||a.tab==null)return c==='idle';if(c!=='tab'||tab!==a.tab)return false;return a.view==null||gView()===a.view};
 const gClk=(m)=>GCL.some(c=>c.ts>=gdT0&&Object.keys(m).every(k=>Array.isArray(m[k])?m[k].includes(c[k]):c[k]===m[k]));
-const gAge=(n,t)=>({t:()=>t.replace('{a}',S.age).replace('{n}',n),at:{tab:null},el:()=>g1('#ageBtn'),done:()=>S.age>=n});
+const gAge=(n,t)=>({t:()=>t.replace('{a}',S.age).replace('{n}',n),at:{tab:null},el:()=>g1('#ageBtn'),wait:1,done:()=>S.age>=n});
 const gGo=(tb,vw,sel,t,m)=>({t,at:{tab:tb==='aset'||tb==='job'||tb==='act'?tb:tb,view:vw},el:()=>g1(sel),done:()=>gClk(m)});
 const gMan=(tb,vw,t,els)=>({t,at:tb?{tab:tb,view:vw}:{tab:null},el:els||(()=>tb?g1('#sheet'):[]),next:1,close:!!tb});
 const GD=[
@@ -25234,8 +25233,9 @@ function gdTick(){
   if(s.done&&s.done()){gdStep();return}
   const ctx=gCtx();
   if(ctx==='pop'||ctx==='event'||ctx==='sheet'){gdHide();return}
-  const E=gdDom();let els=[],txt=typeof s.t==='function'?s.t():s.t,hint=false;
-  if(gAt(s.at,ctx)){els=(s.el?s.el():[]).filter(cvis)}
+  if(s.wait&&ctx==='idle'){gdHide();return}
+  const E=gdDom();let miss=false,els=[],txt=typeof s.t==='function'?s.t():s.t,hint=false;
+  if(gAt(s.at,ctx)){els=(s.el?s.el():[]).filter(cvis);if(!els.length&&s.done&&!s.next&&!s.br&&!s.last&&Date.now()-gdT0>1500){miss=true;txt+=' Tidak ada pilihan yang bisa dipakai sekarang. Tekan Lanjut untuk meneruskan.'}}
   else{
     hint=true;
     if(ctx==='idle'){const tb=s.at.tab;els=tb==='inter'||tb==='rel'?g1('[data-tab=rel]'):tb==='menu'?g1('#menuBtn'):g1('[data-tab='+tb+']');txt='Langkah berikutnya: '+(tb?'buka tab '+(gTabNm[tb==='inter'?'rel':tb]||tb)+'.':'')}
@@ -25252,7 +25252,7 @@ function gdTick(){
   const br=bub.querySelector('#gBr');br.innerHTML='';
   if(s.br&&!hint)s.br.forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn';x.textContent=b[0];x.onclick=()=>{gBr()[s.key]=b[1];gdStep()};br.appendChild(x)});
   const nb=bub.querySelector('#gNext'),sk=bub.querySelector('#gSkip');
-  const man=!!(typeof s.next==='function'?s.next():s.next)&&!hint;nb.hidden=!man;nb.textContent=s.last?'Selesai':'Lanjut';sk.hidden=man||!!s.br;
+  const man=(!!(typeof s.next==='function'?s.next():s.next)&&!hint)||miss;nb.hidden=!man;nb.textContent=s.last?'Selesai':'Lanjut';sk.hidden=man||!!s.br;
   const bh=bub.offsetHeight||130,H=window.innerHeight;bub.style.top='';bub.style.bottom='';
   if(!r)bub.style.top=Math.max(12,(H-bh)/2)+'px';
   else if(r.b+bh+22<H)bub.style.top=(r.b+16)+'px';
@@ -25268,7 +25268,7 @@ if(!gdTm)gdTm=setInterval(gdTick,250);
 window.__t117={GD,gdTick,gdStart,get gd(){return S&&S.gpd},cur:gdCur,ctx:gCtx,at:gAt};
 
 /* ===== v118: lewati tutorial, deskripsi menu Pekerjaan, splash, cek pembaruan ===== */
-const APP_VER=118;
+const APP_VER=121;
 const UPD_REPO='OWNER/REPO';
 let tutSkipAll=false;
 /* --- deskripsi menu Pekerjaan (bukan lagi "Mulai umur N tahun") --- */
@@ -25293,7 +25293,7 @@ const JD18={side:'Paruh waktu untuk menambah uang saku',odd:'Upah tunai, tanpa i
   b.onclick=()=>{w.hidden=false};
   w.querySelector('#twNo').onclick=()=>{w.hidden=true};
   w.querySelector('#twYes').onclick=()=>{w.hidden=true;tutSkipAll=true;try{if(coachOn)coachEnd();if(gdOn()){S.gpd.done=1;gdStop()}}finally{tutSkipAll=false}};
-  setInterval(()=>{const on=coachOn||(gdOn()&&gdEls&&!gdEls.bub.hidden);b.hidden=!on;if(!on)w.hidden=true},250);
+  setInterval(()=>{const on=coachOn||(gdOn()&&cGame());b.hidden=!on;if(!on)w.hidden=true},250);
 }
 {const _ct=coachTick;coachTick=function(){_ct();
   try{const s=CSTEPS[cIdx],k=cq('#cSkip');if(!k)return;
@@ -25324,6 +25324,28 @@ Object.assign(HM54,{updgo:()=>{closeSheet();if(updInfo)updOpen(updInfo.url)},upd
 {const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="upchk">📦 Cek pembaruan · versi '+APP_VER+'</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
 setTimeout(()=>{if(cGame()&&!cur&&!coachOn&&!(S&&S.gpd&&S.gpd.on))updCheck(false)},5000);
 window.__t118={updCheck,get info(){return updInfo},JD18};
+
+/* ===== v119: blokir tombol tak tersorot, gaya toast, perapian tutorial ===== */
+{const st=document.createElement('style');
+ st.textContent='@keyframes gsh{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}#gBub.gsh,#cBub.gsh{animation:gsh .35s}';
+ document.head.appendChild(st)}
+document.addEventListener('click',e=>{
+  if(!e.isTrusted)return;
+  const t=e.target;if(!(t instanceof Element))return;
+  if(t.closest('#cBub,#gBub,#tutSkipAll,#tutWarn'))return;
+  const vis=id=>{const x=document.getElementById(id);return x&&!x.hidden?x:null};
+  if(cPopOpen())return;
+  if(cScrimOpen()&&(cq('#sBody .choice[data-a=pick]')||(cur&&cur.kind!=='tab')))return;
+  const inHole=h=>{const r=h.getBoundingClientRect(),q=t.getBoundingClientRect(),cx=(q.left+q.right)/2,cy=(q.top+q.bottom)/2,p=10;return cx>=r.left-p&&cx<=r.right+p&&cy>=r.top-p&&cy<=r.bottom+p};
+  let block=false,box=null;
+  if(coachOn&&vis('cBub')){const h=vis('cHole');block=!(h&&inHole(h));box='cBub'}
+  else if(gdOn()&&cGame()){
+    if(vis('gBub')){const h=vis('gHole');block=!(h&&inHole(h));box='gBub'}
+    else{const s=gdCur();if(s&&s.wait){const c=gCtx();if(c==='idle')block=!t.closest('#ageBtn');else if(c==='tab')block=!t.closest('#sClose,#sBack')}}
+  }
+  if(block){e.stopPropagation();e.preventDefault();const b=box&&document.getElementById(box);if(b){b.classList.remove('gsh');void b.offsetWidth;b.classList.add('gsh')}}
+},true);
+window.__t119={};
 
 ACT.find(x=>x.id==='game').hid=true;
 const H={

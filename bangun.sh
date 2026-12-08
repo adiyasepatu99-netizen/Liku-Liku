@@ -18,10 +18,23 @@ case "$1" in
     grep -c "const APP_VER=$VER;" $F
     ;;
   versi)
-    if [ -f icon-only.png ]; then
-      mkdir -p assets
-      cp icon-only.png icon-foreground.png icon-background.png assets/
-      npx --yes @capacitor/assets generate --android
+    mkdir -p assets
+    echo "== PNG di repo:"; find . -maxdepth 2 -iname "*.png" -not -path "./node_modules/*" -not -path "./android/*"
+    pick(){ find . -maxdepth 2 -iname "$1" -not -path "./node_modules/*" -not -path "./android/*" | head -1; }
+    ON=$(pick "icon-only.png"); FG=$(pick "icon-foreground.png"); BG=$(pick "icon-background.png")
+    [ -z "$ON" ] && ON=$(pick "icon.png")
+    [ -z "$ON" ] && ON=$FG
+    if [ -n "$ON" ]; then
+      [ -z "$FG" ] && FG=$ON
+      [ "$ON" != "./assets/icon-only.png" ] && cp "$ON" assets/icon-only.png
+      [ "$FG" != "./assets/icon-foreground.png" ] && cp "$FG" assets/icon-foreground.png
+      if [ -n "$BG" ]; then [ "$BG" != "./assets/icon-background.png" ] && cp "$BG" assets/icon-background.png
+      fi
+      echo "== Ikon dipakai: $ON"
+      if [ -f assets/icon-background.png ]; then npx --yes @capacitor/assets generate --android
+      else npx --yes @capacitor/assets generate --android --iconBackgroundColor "#ffffff" --iconBackgroundColorDark "#ffffff"; fi
+    else
+      echo "== TIDAK ADA ikon PNG ditemukan, pakai ikon bawaan"
     fi
     G=android/app/build.gradle
     sed -i "s/versionCode 1/versionCode $VER/" $G
