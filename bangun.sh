@@ -20,7 +20,7 @@ case "$1" in
   versi)
     mkdir -p assets
     echo "== PNG di repo:"; find . -maxdepth 2 -iname "*.png" -not -path "./node_modules/*" -not -path "./android/*"
-    pick(){ find . -maxdepth 2 -iname "$1" -not -path "./node_modules/*" -not -path "./android/*" | head -1; }
+    pick(){ for d in ./assets .; do [ -f "$d/$1" ] && { echo "$d/$1"; return; }; done; }
     ON=$(pick "icon-only.png"); FG=$(pick "icon-foreground.png"); BG=$(pick "icon-background.png")
     [ -z "$ON" ] && ON=$(pick "icon.png")
     [ -z "$ON" ] && ON=$FG
