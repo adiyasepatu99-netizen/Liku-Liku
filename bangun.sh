@@ -36,6 +36,9 @@ case "$1" in
     else
       echo "== TIDAK ADA ikon PNG ditemukan, pakai ikon bawaan"
     fi
+    M=android/app/src/main/AndroidManifest.xml
+    grep -q REQUEST_INSTALL_PACKAGES $M || sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' $M
+    grep -c REQUEST_INSTALL_PACKAGES $M
     G=android/app/build.gradle
     sed -i "s/versionCode 1/versionCode $VER/" $G
     sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" $G

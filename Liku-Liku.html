@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.pst{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin-top:8px;font:600 13px/1.2 var(--fb)}.pst .bar{grid-column:1/-1}
+<!doctype html><html><head><meta charset=utf8><script>try{var t=localStorage.getItem('likuliku.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.pst{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin-top:8px;font:600 13px/1.2 var(--fb)}.pst .bar{grid-column:1/-1}
 
 .sl-row{flex-wrap:wrap}
 .sl-row .sl-v{font-variant-numeric:tabular-nums;font-size:13px}
@@ -209,6 +209,22 @@
 .spnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(124,84,214,.12);font-size:13px}
 .pathl .jrow,.pathl .jrow::after,.pathl .jrow::before{border:0!important;box-shadow:none}.spbox .pcard{border:0}
 
+</style><style>
+.cz-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.cz-tabs::-webkit-scrollbar{display:none}
+.cz-t{flex:none;display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--chrome);color:var(--ink);font:700 13px/1 var(--fb);min-height:40px;cursor:pointer}
+.cz-t.on{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+.set-th .cz-t{flex:1;justify-content:center;white-space:nowrap;padding:9px 8px}
+.cz-sec{margin-top:4px}.cz-l{font:700 12px var(--fb);color:var(--ink2);margin:8px 0 6px}
+.cz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.cz-o{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--chrome);color:var(--ink);font:600 12px/1.2 var(--fb);text-align:left;cursor:pointer}
+.cz-o.on{border-color:var(--blue);background:var(--hisoft);box-shadow:inset 0 0 0 1px var(--blue)}
+.cz-o .sw{width:22px;height:22px;flex:none}
+.rb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.rb-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--chrome)}
+.rb-c b{font:700 13px var(--fb)}.rb-c small{font-size:11px;color:var(--ink2)}.rb-c em{font-style:normal;font-size:11px;font-weight:700;color:var(--blue)}
+.rb-s{width:54px;height:68px}.rb-c.lk{opacity:.75}
+.rb-new{position:absolute;top:6px;right:6px;font:700 9px/1 var(--fb);background:var(--blue);color:var(--onblue);padding:3px 6px;border-radius:99px;font-style:normal}
+.mm-h{margin:14px 0 4px;font:700 18px var(--fd)}
 </style></head><body>
 <title>Liku-Liku</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4029,7 +4045,7 @@ function showDeath(){
   const pickN=key.length>8?key.filter((_,i)=>i%Math.ceil(key.length/8)===0).slice(0,8):key;
   const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
   const body=`<div class="sum-top"><div class="sum-face">${faceSVG(S.face,S.age)}</div><div><h3>${esc(S.name)}</h3><p>${S.by} – ${S.by+S.age} · ${S.age} tahun</p></div></div><p class="ev-text">${esc(S.cause)}</p>
-<div class="chips">${TITLES().map(x=>`<span class="chip on">${x}</span>`).join('')}</div>
+${ribDeathHTML()}
 <h4 class="grp-h">📊 Ringkasan hidup</h4><dl class="kv">
 ${row('Kekayaan akhir',rp(worth))}${row('Puncak kekayaan',rp(Math.max(m.peak||0,worth)))}${m.inherited?row('Warisan diterima',rp(m.inherited)):''}
 ${row('Pendidikan',S.edu?'Lulus '+EDU[S.edu]:'Tidak tamat')}${row('Pekerjaan',jobs)}
@@ -25268,7 +25284,7 @@ if(!gdTm)gdTm=setInterval(gdTick,250);
 window.__t117={GD,gdTick,gdStart,get gd(){return S&&S.gpd},cur:gdCur,ctx:gCtx,at:gAt};
 
 /* ===== v118: lewati tutorial, deskripsi menu Pekerjaan, splash, cek pembaruan ===== */
-const APP_VER=121;
+const APP_VER=123;
 const UPD_REPO='OWNER/REPO';
 let tutSkipAll=false;
 /* --- deskripsi menu Pekerjaan (bukan lagi "Mulai umur N tahun") --- */
@@ -25346,6 +25362,246 @@ document.addEventListener('click',e=>{
   if(block){e.stopPropagation();e.preventDefault();const b=box&&document.getElementById(box);if(b){b.classList.remove('gsh');void b.offsetWidth;b.classList.add('gsh')}}
 },true);
 window.__t119={};
+
+/* ===================== v122: pita, pengaturan+tema, kustomisasi bertab ===================== */
+/* ---------- tema ---------- */
+const THK='likuliku.theme';
+function thGet(){try{const v=localStorage.getItem(THK);return v==='light'||v==='dark'?v:'system'}catch(e){return 'system'}}
+function thApply(m){const r=document.documentElement;if(m==='light'||m==='dark')r.setAttribute('data-theme',m);else r.removeAttribute('data-theme')}
+function thSet(m){try{if(m==='system')localStorage.removeItem(THK);else localStorage.setItem(THK,m)}catch(e){}thApply(m)}
+thApply(thGet());
+
+/* ---------- pita ---------- */
+const RT=['','Umum','Langka','Epik'],RTC=['','#C58A52','#9FB0CC','#F0B429'];
+const rbC=(f)=>()=>{try{return !!f()}catch(e){return false}};
+const rPeak=()=>Math.max((S.sum&&S.sum.peak)||0,S.money+assetValue());
+const rKids=()=>S.fam.filter(f=>/^anak/.test(f.id)).length;
+const RIB=[
+ /* id, emoji, nama, deskripsi, syarat, tingkat, kategori */
+ ['sultan','💎','Sultan','Kekayaan puncak mencapai 5 miliar.',rbC(()=>rPeak()>=5e9),3,'Harta'],
+ ['miliarder','🏆','Miliarder','Kekayaan puncak mencapai 1 miliar.',rbC(()=>rPeak()>=1e9&&rPeak()<5e9),2,'Harta'],
+ ['cukup','💰','Berkecukupan','Kekayaan puncak mencapai 100 juta.',rbC(()=>rPeak()>=1e8&&rPeak()<1e9),1,'Harta'],
+ ['utang','🧾','Terlilit utang','Meninggal dengan uang di bawah nol.',rbC(()=>S.money<0),1,'Harta'],
+ ['warisan','🏺','Penerima warisan','Menerima warisan lebih dari 100 juta.',rbC(()=>((S.sum&&S.sum.inherited)||0)>=1e8),1,'Harta'],
+ ['investor','📈','Investor','Memegang investasi bernilai 100 juta atau lebih.',rbC(()=>(S.adv&&S.adv.bal>0)||invValue()>=1e8),1,'Harta'],
+ ['panjang','🌳','Panjang umur','Hidup sampai 90 tahun.',rbC(()=>S.age>=90&&S.age<100),2,'Hidup'],
+ ['abad','🎂','Satu abad','Hidup sampai 100 tahun.',rbC(()=>S.age>=100),3,'Hidup'],
+ ['singkat','🕯️','Singkat tapi berkesan','Meninggal sebelum umur 25.',rbC(()=>S.age<25),1,'Hidup'],
+ ['sederhana','🌱','Hidup sederhana','Menjalani hidup tanpa catatan istimewa.',()=>false,1,'Hidup'],
+ ['bahagia','😊','Hidup bahagia','Bahagia 85 atau lebih sampai akhir.',rbC(()=>S.stats.bahagia>=85),2,'Hidup'],
+ ['memukau','✨','Memukau','Penampilan 95 atau lebih.',rbC(()=>S.stats.tampang>=95),2,'Hidup'],
+ ['gugur','🎖️','Gugur dalam tugas','Tewas saat bertugas.',rbC(()=>/gugur/i.test(S.cause||'')),2,'Hidup'],
+ ['cendekia','🎓','Cendekia','Lulus S2.',rbC(()=>S.edu>=6),2,'Karier'],
+ ['pol1','🏛️','Politikus','Menjabat di pemerintahan.',rbC(()=>S.pol&&S.pol.maxlv>=1&&S.pol.maxlv<6),1,'Karier'],
+ ['pol2','🏯','Pejabat tinggi negara','Mencapai jabatan tinggi negara.',rbC(()=>S.pol&&S.pol.maxlv>=6&&S.pol.maxlv<9),2,'Karier'],
+ ['pol3','🇮🇩','Presiden RI','Menjadi presiden.',rbC(()=>S.pol&&S.pol.maxlv>=9),3,'Karier'],
+ ['pengusaha','🏪','Pengusaha','Memiliki usaha sendiri.',rbC(()=>S.biz||S.onl||S.kl),1,'Karier'],
+ ['zoo','🦁','Pemilik kebun binatang','Memiliki kebun binatang.',rbC(()=>S.zoo),2,'Karier'],
+ ['aktor','🎬','Aktor','Berkarier sebagai aktor.',rbC(()=>S.act),1,'Karier'],
+ ['selebriti','🌟','Selebriti','Ketenaran 60 atau lebih.',rbC(()=>fameV()>=60),2,'Karier'],
+ ['kreator','📱','Kreator konten','Pengikut 1.000 atau lebih.',rbC(()=>mxf()>=1000),1,'Karier'],
+ ['atlet','🏅','Atlet','Berkarier di klub olahraga.',rbC(()=>S.ath&&S.ath.sport&&S.ath.club),1,'Karier'],
+ ['musisi','🎶','Musisi','Performa musik 60 atau lebih.',rbC(()=>S.music&&(S.music.perf||0)>=60),1,'Karier'],
+ ['sekte','🪬','Pemimpin sekte','Memimpin sebuah sekte.',rbC(()=>S.cult),2,'Karier'],
+ ['penjara1','⛓️','Pernah di balik jeruji','Pernah ditangkap.',rbC(()=>((S.crime||{}).arr||0)>=1&&((S.crime||{}).arr||0)<3),1,'Gelap'],
+ ['penjara2','🦹','Langganan penjara','Ditangkap tiga kali atau lebih.',rbC(()=>((S.crime||{}).arr||0)>=3),2,'Gelap'],
+ ['penghuni','🔒','Penghuni lama','Total 10 tahun di penjara.',rbC(()=>((S.sum&&S.sum.prison)||0)>=10),2,'Gelap'],
+ ['bersih','🕊️','Bersih tanpa noda','Mencapai usia 60 tanpa pernah ditangkap.',rbC(()=>S.age>=60&&!((S.crime||{}).arr)),1,'Gelap'],
+ ['mafia','🕴️','Anggota mafia','Masuk jaringan mafia.',rbC(()=>S.maf),2,'Gelap'],
+ ['bandar','💊','Bandar','Menjalankan peredaran gelap.',rbC(()=>S.dlr),2,'Gelap'],
+ ['agen','🕶️','Agen rahasia','Bekerja sebagai agen rahasia.',rbC(()=>S.spy),2,'Gelap'],
+ ['buron','🚨','Buron sampai akhir','Meninggal sebagai buronan.',rbC(()=>S.crime&&S.crime.wanted),2,'Gelap'],
+ ['kepala','👨‍👩‍👧‍👦','Kepala keluarga besar','Memiliki tiga anak atau lebih.',rbC(()=>rKids()>=3&&rKids()<6),1,'Keluarga'],
+ ['besar','🏡','Keluarga besar sekali','Memiliki enam anak atau lebih.',rbC(()=>rKids()>=6),2,'Keluarga'],
+ ['setia','💞','Setia sampai akhir','Pasangan masih hidup saat kamu tutup usia.',rbC(()=>S.fam.some(f=>f.id==='pasangan'&&f.alive)),1,'Keluarga'],
+ ['dinasti','👑','Dinasti keluarga','Hidup sebagai generasi ketiga atau lebih.',rbC(()=>(S.gen||1)>=3),2,'Keluarga'],
+ ['hewan','🐾','Pecinta hewan','Memelihara dua hewan atau lebih.',rbC(()=>(S.pets||[]).length>=2&&(S.pets||[]).length<5),1,'Keluarga'],
+ ['kebun','🦜','Rumah penuh hewan','Memelihara lima hewan atau lebih.',rbC(()=>(S.pets||[]).length>=5),2,'Keluarga'],
+ ['vampir','🧛','Anak malam','Hidup sebagai vampir.',rbC(()=>S.path==='vampir'),3,'Latar'],
+ ['sihir','🔮','Pewaris ilmu','Hidup sebagai penyihir.',rbC(()=>S.path==='sihir'),3,'Latar'],
+ ['royal','🤴','Darah biru','Hidup sebagai keluarga kerajaan.',rbC(()=>S.path==='royalti'),3,'Latar'],
+ ['petani','🌾','Anak sawah','Hidup dari latar pedesaan.',rbC(()=>S.path==='petani'),1,'Latar'],
+ ['yatim','🏚️','Tumbuh sendirian','Dibesarkan di panti asuhan.',rbC(()=>S.path==='yatim'),1,'Latar']
+];
+const RIBN=RIB.length;
+function ribEarned(){const e=RIB.filter(r=>r[0]!=='sederhana'&&r[4]()).map(r=>r[0]);if(!e.length)e.push('sederhana');return e}
+function ribSVG(t,emo,off){const c=off?'#8A93A6':RTC[t],d=off?'#6C7587':'rgba(0,0,0,.28)';
+  return `<svg class="rb-s${off?' off':''}" viewBox="0 0 60 76" aria-hidden="true"><path d="M17 44 L9 72 L22 65 L28 74 L33 46Z" fill="${c}"/><path d="M43 44 L51 72 L38 65 L32 74 L27 46Z" fill="${c}"/><path d="M17 44 L9 72 L22 65 L28 74 L33 46Z M43 44 L51 72 L38 65 L32 74 L27 46Z" fill="${d}"/><circle cx="30" cy="28" r="24" fill="${c}"/><circle cx="30" cy="28" r="24" fill="none" stroke="${d}" stroke-width="2"/><circle cx="30" cy="28" r="18.5" fill="rgba(255,255,255,${off?.25:.85})"/><text x="30" y="35" font-size="20" text-anchor="middle">${off?'❔':emo}</text></svg>`}
+function ribRecord(){
+  if(S.ribDone)return;
+  const got=ribEarned();AG.rib=AG.rib||{};S.ribNew=[];
+  got.forEach(id=>{const o=AG.rib[id];if(!o){S.ribNew.push(id);AG.rib[id]={n:1,w:(S.name||'')+' ('+S.by+')'}}else o.n=(o.n||0)+1});
+  S.ribGot=got;S.ribDone=1;asave();try{save()}catch(e){}
+}
+function ribDeathHTML(){
+  ribRecord();
+  const g=S.ribGot||[],nw=S.ribNew||[];
+  return `<h4 class="grp-h">🎗️ Pita hidup ini</h4><div class="rb-grid">${g.map(id=>{const r=RIB.find(x=>x[0]===id);if(!r)return '';
+    return `<div class="rb-c t${r[5]}">${nw.includes(id)?'<i class="rb-new">BARU</i>':''}${ribSVG(r[5],r[1])}<b>${esc(r[2])}</b><small>${esc(r[3])}</small></div>`}).join('')}</div><p class="note">Koleksi pita: ${Object.keys(AG.rib||{}).length} dari ${RIBN}. Lihat semuanya di Menu utama.</p>`;
+}
+function ribCollectHTML(){
+  AG.rib=AG.rib||{};
+  const have=Object.keys(AG.rib).filter(k=>RIB.some(r=>r[0]===k)).length;
+  let h=`<h3 class="mm-h">🎗️ Koleksi pita</h3><p class="note">${have} dari ${RIBN} pita terkumpul. Pita didapat saat tokohmu tutup usia dan tersimpan di semua hidupmu.</p><div class="bzs"><div class="achbar"><i style="width:${Math.round(have/RIBN*100)}%"></i></div></div>`;
+  [...new Set(RIB.map(r=>r[6]))].forEach(c=>{
+    h+=`<h4 class="grp-h">${c}</h4><div class="rb-grid">`+RIB.filter(r=>r[6]===c).map(r=>{const o=AG.rib[r[0]];
+      return `<div class="rb-c t${r[5]}${o?'':' lk'}">${ribSVG(r[5],r[1],!o)}<b>${o?esc(r[2]):'Belum didapat'}</b><small>${esc(r[3])}</small>${o?`<em>${RT[r[5]]} · ${o.n}×</em>`:`<em>${RT[r[5]]}</em>`}</div>`}).join('')+'</div>'});
+  return h;
+}
+/* ---------- pengaturan ---------- */
+function setHTML(){
+  const t=thGet(),sg=(v,l,e)=>`<button type="button" class="cz-t${t===v?' on':''}" data-set="th" data-v="${v}"><span aria-hidden="true">${e}</span>${l}</button>`;
+  return `<div id="setBox"><h4 class="grp-h">🎨 Tema</h4><div class="cz-tabs set-th">${sg('light','Terang','☀️')}${sg('dark','Gelap','🌙')}${sg('system','Ikuti sistem','📱')}</div>
+<h4 class="grp-h">📦 Aplikasi</h4><p class="note">Versi ${APP_VER}.</p><button type="button" class="btn ghost" data-set="upd">Cek pembaruan</button></div>`;
+}
+function setRedraw(){const b=document.getElementById('setBox');if(b){const p=b.parentNode;b.outerHTML=setHTML()}}
+document.addEventListener('click',e=>{
+  const b=e.target instanceof Element&&e.target.closest('[data-set]');if(!b)return;
+  const a=b.dataset.set;
+  if(a==='th'){thSet(b.dataset.v);setRedraw()}
+  else if(a==='upd'){if(typeof closeSheet==='function'&&document.getElementById('sheet')&&!document.getElementById('sheet').hidden)closeSheet();setTimeout(()=>updCheck(true),200)}
+});
+/* tile menu utama */
+{const g=document.querySelector('.mm-grid');
+ const mk=(id,e,t,s)=>{if(g&&!document.getElementById(id)){const b=document.createElement('button');b.className='mm-tile';b.id=id;b.type='button';b.innerHTML=`<span class="mi" aria-hidden="true">${e}</span><b>${t}</b><small>${s}</small>`;g.appendChild(b)}};
+ mk('mmRib','🎗️','Pita','');mk('mmSet','⚙️','Pengaturan','Tema dan versi')}
+const ribSub=()=>{const n=Object.keys(AG.rib||{}).filter(k=>RIB.some(r=>r[0]===k)).length;const s=document.getElementById('mmRib');if(s)s.querySelector('small').textContent=n+' dari '+RIBN};
+{const _o=openMM;openMM=function(){const r=_o.apply(this,arguments);ribSub();return r}}
+mmEl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const back='<button class="btn ghost" data-mm="back">Kembali</button>';
+  if(b.id==='mmRib'){$('#mmList').innerHTML=back+ribCollectHTML()+back;mmShow('list');mmEl.scrollTop=0}
+  else if(b.id==='mmSet'){$('#mmList').innerHTML=back+'<h3 class="mm-h">⚙️ Pengaturan</h3>'+setHTML()+back;mmShow('list');mmEl.scrollTop=0}
+});
+Object.assign(HM54,{setg:()=>{openSheet('event','⚙️ Pengaturan',setHTML(),true)}});
+{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="setg">⚙️ Pengaturan</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
+
+/* ---------- kustomisasi karakter bertab ---------- */
+const CZA={gl:ACCS.filter(a=>a[1]==='gl'),ha:ACCS.filter(a=>a[1]==='ha')};
+const CZT=[
+ {k:'kulit',l:'Kulit',e:'🧑',s:[['sk'],['mk'],['jaw']]},
+ {k:'rambut',l:'Rambut',e:'💇',s:[['hs'],['hc']]},
+ {k:'mata',l:'Mata',e:'👁️',s:[['ey'],['ec']]},
+ {k:'wajah',l:'Kumis dan jenggot',e:'🧔',s:[['mu'],['be']]},
+ {k:'kaca',l:'Kacamata',e:'👓',s:[['gl']]},
+ {k:'topi',l:'Topi',e:'🧢',s:[['ha']]}
+];
+let czTab=0;
+function czOpts(k){
+  if(k==='gl')return [[0,'Tanpa kacamata']].concat(CZA.gl.map(a=>[a[2],a[3],a[5]]));
+  if(k==='ha')return [[0,'Tanpa penutup kepala']].concat(CZA.ha.map(a=>[a[2],a[3],a[5]]));
+  const p=FPARTS.find(x=>x.k===k),ord=p.ord||p.v.map((_,i)=>i);
+  return ord.map(i=>[i,p.c?p.n[i]:p.v[i],null,p.c?p.v[i]:null]);
+}
+drawPicker=function(){
+  faceMig(draft);
+  if(!draft._cz){draft.gl=0;draft.ha=0}
+  $('#fPv').innerHTML=faceSVG(draft,25);
+  const T=CZT[czTab];
+  const labOf=k=>k==='gl'?'Kacamata':k==='ha'?'Topi dan penutup kepala':FPARTS.find(x=>x.k===k).lab;
+  const tabs='<div class="cz-tabs" role="tablist">'+CZT.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===czTab}" class="cz-t${i===czTab?' on':''}" data-cz="tab" data-i="${i}"><span aria-hidden="true">${t.e}</span>${t.l}</button>`).join('')+'</div>';
+  const secs=T.s.map(([k])=>{const cur=draft[k]||0;
+    return `<div class="cz-sec"><div class="cz-l">${labOf(k)}</div><div class="cz-g">`+czOpts(k).map(o=>`<button type="button" class="cz-o${o[0]===cur?' on':''}" data-cz="pick" data-k="${k}" data-v="${o[0]}" aria-pressed="${o[0]===cur}" aria-label="${esc(o[1])}">${o[3]?`<span class="sw" style="background:${o[3]}"></span>`:o[2]?`<span aria-hidden="true">${o[2]}</span>`:''}<span>${esc(o[1])}</span></button>`).join('')+'</div></div>'}).join('');
+  $('#fParts').innerHTML=tabs+secs;
+};
+$('#fParts').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cz]');if(!b)return;
+  if(b.dataset.cz==='tab'){czTab=+b.dataset.i;drawPicker();return}
+  if(b.dataset.cz==='pick'){draft[b.dataset.k]=+b.dataset.v;if(b.dataset.k==='gl'||b.dataset.k==='ha')draft._cz=1;drawPicker()}
+});
+/* aksesori yang dipilih saat membuat karakter dianggap sudah dimiliki */
+{const _nl=newLife;newLife=function(o){const r=_nl(o);try{if(S&&S.face){S.accOwn=S.accOwn||{};ACCS.forEach(a=>{if(S.face[a[1]]===a[2])S.accOwn[a[0]]=1})}}catch(e){}return r}}
+
+/* ---------- pekerjaan orang tua: kunci per latar ---------- */
+{const L=['buruh','petani'],LP=['buruh','petani','pekerja'];
+ const set=(names,lat)=>names.forEach(n=>{const j=PJO.find(x=>x[0]===n);if(j)j[3]=lat});
+ set(['Pemulung','Buruh cuci','Penjual gorengan','Penjual sayur'],L);
+ set(['Penjahit rumahan','Penjahit','Pedagang pasar','Sopir angkot','Pengemudi ojek online','Pemilik warung','Satpam','Buruh bangunan','Buruh pabrik'],LP);
+ set(['Manajer perusahaan','Dokter spesialis'],['pengusaha']);
+ set(['Staf bank','Teknisi','Karyawan swasta'],['pekerja','pengusaha']);
+ set(['Guru honorer'],['buruh','petani','pekerja']);
+}
+window.__t122={showDeath,RIB,ribEarned,ribRecord,ribDeathHTML,PJO,jobOpen,FAM,latarMap,get draft(){return draft},set czTab(v){czTab=v}};
+
+/* ===================== v123: pembaruan otomatis (unduh dan pasang dari dalam game) ===================== */
+const AUK='likuliku.autoupd';
+const auGet=()=>{try{return localStorage.getItem(AUK)!=='0'}catch(e){return true}};
+const auSet=v=>{try{localStorage.setItem(AUK,v?'1':'0')}catch(e){}};
+const auNative=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
+const auPlug=n=>{try{return (window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins[n])||null}catch(e){return null}};
+let auBusy=false,auFile=null,auV=0;
+{const st=document.createElement('style');st.textContent='#auBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;width:min(340px,calc(100vw - 32px));padding:10px 14px;border-radius:14px;background:rgba(20,33,61,.94);color:#fff;font:600 12px var(--fb);box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none}#auBar[hidden]{display:none}#auBar i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin-top:7px;overflow:hidden}#auBar i b{display:block;height:100%;width:0;background:#7FA2FF;transition:width .2s}';document.head.appendChild(st);
+  const d=document.createElement('div');d.id='auBar';d.hidden=true;d.setAttribute('role','status');d.innerHTML='<span id="auTx">Mengunduh pembaruan…</span><i><b id="auPr"></b></i>';document.body.appendChild(d)}
+const auProg=p=>{const b=document.getElementById('auBar');if(!b)return;b.hidden=p==null;if(p==null)return;document.getElementById('auTx').textContent='Mengunduh pembaruan… '+p+'%';document.getElementById('auPr').style.width=p+'%'};
+async function auDownload(info){
+  const FS=auPlug('Filesystem');if(!FS||!FS.downloadFile)throw new Error('Filesystem tidak ada');
+  const path='update/Liku-Liku-'+info.v+'.apk';
+  try{await FS.deleteFile({path,directory:'CACHE'})}catch(e){}
+  let h=null;
+  try{if(FS.addListener)h=await FS.addListener('progress',p=>{if(p&&p.contentLength>0)auProg(Math.min(100,Math.round(p.bytes/p.contentLength*100)))})}catch(e){}
+  auProg(0);
+  try{
+    const r=await FS.downloadFile({url:info.apk,path,directory:'CACHE',progress:true,recursive:true});
+    let f=r&&r.path;
+    if(!f&&FS.getUri){const u=await FS.getUri({path,directory:'CACHE'});f=u&&u.uri}
+    if(!f)throw new Error('Berkas tidak ditemukan');
+    return f;
+  }finally{auProg(null);try{h&&h.remove&&h.remove()}catch(e){}}
+}
+async function auInstall(){
+  const FO=auPlug('FileOpener');
+  if(!FO||!auFile)throw new Error('Pemasang tidak ada');
+  try{save()}catch(e){}
+  await FO.open({filePath:auFile,contentType:'application/vnd.android.package-archive'});
+}
+function auFail(){
+  popT='Pembaruan';const e=document.getElementById('pEm');if(e)e.textContent='📦';
+  out('Pembaruan otomatis belum berhasil. Halaman unduhan dibuka supaya kamu bisa memasangnya manual.','plain');
+  if(updInfo)updOpen(updInfo.url);
+}
+async function auRun(install){
+  if(auBusy||!updInfo||!updInfo.apk)return;
+  auBusy=true;
+  try{
+    if(!auFile||auV!==updInfo.v){auFile=null;auFile=await auDownload(updInfo);auV=updInfo.v}
+    auBusy=false;
+    if(install)await auInstall();else auReadySheet();
+  }catch(e){auBusy=false;auProg(null);auFail()}
+}
+function auReadySheet(){
+  const go=()=>{if(cur||coachOn||(S&&S.gpd&&S.gpd.on)){setTimeout(go,4000);return}
+    openSheet('event','📦 Pembaruan siap dipasang','<p class="ev-text">Versi '+updInfo.v+' sudah diunduh. Kamu memakai versi '+APP_VER+'.</p><p class="note">Android akan menampilkan layar pemasangan. Progres permainanmu tersimpan otomatis.</p><button class="choice" data-a="auinst"><span class="ltr">A.</span><span>Pasang sekarang</span></button><button class="choice" data-a="updno"><span class="ltr">B.</span><span>Nanti saja</span></button>',true)};
+  go();
+}
+updCheck=async function(manual){
+  const say=t=>{if(!manual)return;popT='Pembaruan';const e=document.getElementById('pEm');if(e)e.textContent='📦';out(t,'plain')};
+  if(!UPD_REPO||/OWNER/.test(UPD_REPO)){say('Alamat repositori GitHub belum diatur di dalam aplikasi.');return}
+  try{
+    const r=await fetch('https://api.github.com/repos/'+UPD_REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json(),v=parseFloat(String(j.tag_name||'').replace(/[^\d.]/g,''));
+    if(!(v>APP_VER)){say('Kamu sudah memakai versi terbaru (versi '+APP_VER+').');return}
+    const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
+    updInfo={v,url:apk?apk.browser_download_url:j.html_url,apk:apk?apk.browser_download_url:null,notes:String(j.body||'').trim().slice(0,400)};
+    const nat=auNative()&&!!updInfo.apk;
+    if(!manual){
+      if(cur)return;
+      if(nat&&auGet()){auRun(false);return}
+    }
+    if(manual&&nat&&auFile&&auV===v){auReadySheet();return}
+    openSheet('event','📦 Pembaruan tersedia','<p class="ev-text">Versi '+v+' sudah tersedia. Kamu memakai versi '+APP_VER+'.'+(updInfo.notes?'</p><p class="note">'+esc(updInfo.notes):'')+'</p><button class="choice" data-a="updgo"><span class="ltr">A.</span><span>'+(nat?'Unduh dan pasang':'Unduh pembaruan')+'</span></button><button class="choice" data-a="updno"><span class="ltr">B.</span><span>Nanti saja</span></button>',true);
+  }catch(e){say('Tidak bisa memeriksa pembaruan. Periksa koneksi internetmu.')}
+};
+Object.assign(HM54,{
+  updgo:()=>{closeSheet();if(!updInfo)return;if(auNative()&&updInfo.apk)auRun(true);else updOpen(updInfo.url)},
+  auinst:()=>{closeSheet();auInstall().catch(()=>auFail())}
+});
+/* pengaturan: pembaruan otomatis */
+{const _s=setHTML;setHTML=function(){const on=auGet(),nat=auNative();
+  const row=`<div class="row"><div class="rt"><h3>Pembaruan otomatis</h3><p>${nat?'Unduh pembaruan di latar belakang, lalu tinggal menekan Pasang.':'Hanya berlaku di aplikasi Android.'}</p></div><button type="button" class="btn${on?'':' ghost'}" data-set="au">${on?'Nyala':'Mati'}</button></div>`;
+  return _s().replace('<button type="button" class="btn ghost" data-set="upd">',row+'<button type="button" class="btn ghost" data-set="upd">')}}
+document.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-set=au]');if(!b)return;auSet(!auGet());setRedraw()});
+window.__t123={auRun,auGet,auSet,get info(){return updInfo},get file(){return auFile}};
 
 ACT.find(x=>x.id==='game').hid=true;
 const H={
