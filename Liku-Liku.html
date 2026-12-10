@@ -2586,7 +2586,7 @@ const TABS={
   aset:{t:()=>asetView.startsWith('prop_')?'Rumah':asetView==='invd'?((INST_BY[invSel]||{}).n||'Investasi'):(shopT43(asetView)||AT[asetView]||'Aset'),h:()=>asetRouter()},
   rel:{t:'Hubungan',h:()=>relHTML()},
   act:{t:()=>({bpjs:'BPJS dan pensiun',sm:'Media sosial',kes:'Kesehatan',krim:'Kriminal',bd:'Kursus bela diri',kursusmusik:'Kursus alat musik'})[actView]||GT[actView]||'Aktivitas',h:()=>actView==='sm'?smHTML():actView==='bpjs'?bpjsHTML():actView==='kes'?kesHTML():actView==='krim'?krimHTML():actView==='bd'?bdHTML():actView==='kursusmusik'?kursusMusikHTML():GT[actView]?judiHTML(actView):actHTML()},
-  menu:{t:()=>menuView==='ach'?'Pencapaian':menuView==='dbg'?'Debug':'Tentang hidupmu',h:()=>menuView==='ach'?achHTML():menuView==='dbg'?dbgHTML():menuHTML()}
+  menu:{t:()=>menuView==='ach'?'Pencapaian':menuView==='dbg'?'Chat':'Tentang hidupmu',h:()=>menuView==='ach'?achHTML():menuView==='dbg'?chatHTML():menuHTML()}
 };
 function showTab(n,keep){
   tab=n;const t=TABS[n],ti=typeof t.t==='function'?t.t():t.t;
@@ -8092,7 +8092,7 @@ sTitle.addEventListener('click',()=>{
   dbgTaps++;clearTimeout(dbgTm);dbgTm=setTimeout(()=>dbgTaps=0,2500);
   if(dbgTaps>=7){dbgTaps=0;menuView='dbg';showTab('menu',false)}
 });
-function dbgOpen(){if(!S)return;menuView='dbg';if(!cur||cur.kind!=='tab')openSheet('tab','Debug','',true);tab='menu';showTab('menu',false)}
+function dbgOpen(){if(!S)return;menuView='dbg';if(!cur||cur.kind!=='tab')openSheet('tab','Chat','',true);tab='menu';showTab('menu',false)}
 const dN=(k,l,v,mn,mx)=>`<label class="dbg-f"><span>${l}</span><input type="number" inputmode="numeric" data-dbg="${k}" min="${mn}" max="${mx}" value="${v}"></label>`;
 const dB=(k,l,x)=>`<button class="btn dbg-b" data-a="dbg" data-k="${k}"${x?' data-x="'+x+'"':''}>${l}</button>`;
 function dbgHTML(){
@@ -8210,7 +8210,7 @@ sBody.addEventListener('change',e=>{
   dbgApply();
 });
 sBody.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.dbg==='json')dbgJson=t.value});
-if(location.hash==='#debug')setTimeout(()=>{if(S)dbgOpen()},300);
+if(location.hash==='#chat')setTimeout(()=>{if(S)dbgOpen()},300);
 
 /* ---------- v40 ---------- */
 /* ===== bela diri ===== */
@@ -25874,7 +25874,7 @@ yearHook(()=>{xpAdd(2,true)});
 function gemHTML(){
   const ach=ACH.filter((_,i)=>AG.ach['a'+i]).length,rb=Object.keys(AG.rib||{}).length;
   return `<div class="pf-top"><div class="pf-lv pf-g" aria-hidden="true">💎</div><div style="flex:1"><div class="pf-gem">${AG.gem||0} gems</div><p class="note" style="margin:4px 0 0">Berlaku di semua hidupmu.</p></div></div>
-<h4 class="grp-h">Cara mendapatkan</h4><table class="pf-t"><tr><td>Pencapaian baru</td><td>${GN_ACH[1][0]}–${GN_ACH[5][0]} 💎</td></tr><tr><td>Pita baru</td><td>${GN_RIB[1][0]}–${GN_RIB[3][0]} 💎</td></tr><tr><td>Naik level</td><td>${gnLvGem(2)}+ 💎</td></tr></table>
+<h4 class="grp-h">Cara mendapatkan</h4><table class="pf-t"><tr><td>Pencapaian baru</td><td>${GN_ACH[1][0]}–${GN_ACH[5][0]} 💎</td></tr><tr><td>Pita baru</td><td>${GN_RIB[1][0]}–${GN_RIB[3][0]} 💎</td></tr><tr><td>Naik level</td><td>${gnLvGem(2)}+ 💎</td></tr><tr><td>Hadiah dan tugas harian</td><td>tiap hari 💎</td></tr></table>
 <p class="note">Terbuka ${ach} pencapaian dan ${rb} pita.</p>
 <div class="stack"><button class="btn ghost" data-a="jtut" data-v="gems">📖 Tutorial</button></div>`;
 }
@@ -25968,10 +25968,10 @@ window.__t128={czInfo,czOwn,CZ_PARTS,czSanitize,CZTR,get czSel(){return czSel}};
 
 /* ===================== v129: tas, toko item, hadiah harian ===================== */
 const GITEM=[
- ['karung1','💰','Karung uang kecil','Berisi Rp 10 juta.',15,{money:10e6}],
- ['karung2','💰','Karung uang','Berisi Rp 100 juta.',80,{money:100e6}],
- ['karung3','🧰','Peti harta','Berisi Rp 1 miliar.',400,{money:1e9}],
- ['obat','🧪','Obat mujarab','Kesehatan naik 30.',20,{sehat:30}],
+ ['karung1','💰','Karung uang kecil','Berisi Rp 10 juta.',25,{money:10e6}],
+ ['karung2','💰','Karung uang','Berisi Rp 100 juta.',160,{money:100e6}],
+ ['karung3','🧰','Peti harta','Berisi Rp 1 miliar.',1200,{money:1e9}],
+ ['obat','🧪','Obat mujarab','Kesehatan naik 25.',25,{sehat:25}],
  ['buku','📘','Buku pintar','Kepintaran naik 10.',20,{pintar:10}],
  ['spa','💆','Paket perawatan','Penampilan naik 10.',20,{tampang:10}],
  ['liburan','🏖️','Tiket liburan','Kebahagiaan naik 25.',25,{bahagia:25}],
@@ -25979,7 +25979,7 @@ const GITEM=[
 ];
 const GI=id=>GITEM.find(x=>x[0]===id);
 const gmDay=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const GDAILY=[{g:5},{g:5},{g:8,i:'karung1'},{g:8},{g:10,i:'liburan'},{g:12},{g:25,i:'karung2'}];
+const GDAILY=[{g:3},{g:3},{g:5,i:'karung1'},{g:5},{g:6,i:'kopi'},{g:8},{g:12,i:'tonik'}];
 const gmStreakNow=()=>{const d=AG.daily||{};return d.last===gmDay()?d.streak:d.last===gmDay(-1)?d.streak:0};
 const dailyReady=()=>!(AG.daily&&AG.daily.last===gmDay());
 function invAdd(id,n){AG.inv=AG.inv||{};AG.inv[id]=(AG.inv[id]||0)+n;if(AG.inv[id]<=0)delete AG.inv[id];asave()}
@@ -26055,7 +26055,7 @@ document.addEventListener('click',e=>{
 });
 const _gu=gemUI;gemUI=function(){_gu();['hGem','mmGem'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle('dot',dailyReady())})};
 JT.daily='Hadiah harian';JT.shopitem='Toko item';JT.bag='Tas';
-JTUT.daily='Ambil hadiah sekali setiap hari untuk mendapat gems, dan pada hari tertentu juga item. Kalau kamu mengambilnya berturut-turut, runtutan bertambah dan hadiahnya makin besar sampai hari ke-7, lalu mulai lagi. Melewatkan satu hari penuh mengulang runtutan dari hari pertama. Hari dihitung dari tanggal di perangkatmu.';
+JTUT.daily='Ambil hadiah sekali setiap hari untuk mendapat gems, dan pada hari tertentu juga item. Kalau kamu mengambilnya berturut-turut, runtutan bertambah dan hadiahnya makin besar sampai hari ke-7, lalu mulai lagi. Melewatkan satu hari penuh mengulang runtutan dari hari pertama. Di bawahnya ada tiga tugas baru setiap hari (mudah, sedang, sulit). Selesaikan semuanya untuk bonus. Kamu juga bisa menukar kode hadiah di sini. Hari dihitung dari tanggal di perangkatmu.';
 JTUT.shopitem='Toko menjual item sekali pakai seharga gems. Isi toko dan stoknya berganti setiap hari, jadi tiap item hanya bisa dibeli beberapa kali. Item yang dibeli masuk ke Tas, dan satu jenis item paling banyak 9 buah.';
 JTUT.bag='Tas menyimpan item sekali pakai dan berlaku di semua hidupmu. Item hanya bisa dipakai saat kamu sedang menjalani sebuah hidup. Setiap kali dipakai, satu item habis dan efeknya langsung berlaku.';
 {const st=document.createElement('style');st.textContent='.gem-chip.dot,.mm-tile.dot{position:relative}.gem-chip.dot::after,.mm-tile.dot::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--margin);border:2px solid var(--paper)}'+
@@ -26169,15 +26169,17 @@ const CBL={usaha:['Usaha','Kaki lima, toko, dan bisnis online'],prop:['Bisnis pr
  maf:['Mafia','Bergabung dengan keluarga kriminal'],dlr:['Bandar','Bisnis barang terlarang'],sh:['Jalanan','Hidup keras di jalanan'],cult:['Sekte','Pemimpin dan pengikut sekte'],bj:['Bandar judi','Bandar judi dan kasino']};
 const CGRP={biz:['usaha','prop','zoo'],negara:['abdi','astro','politik','spy'],hiburan:['akt','mus','prd','pen','infl'],juara:['ath','es','rc'],bawah:['maf','dlr','sh','cult','bj']};
 const CPR={biz:300,negara:500,hiburan:400,juara:350,bawah:450};
+const CPRK={prop:450,zoo:200,abdi:400,astro:400,politik:400,spy:250};
+const CPK=(k,g)=>CPRK[k]!=null?CPRK[k]:CPR[g];
 const CPACK={};
 for(const g in CGRP){
-  const pk=EXPI(g),sum=CGRP[g].length*CPR[g];
-  CGRP[g].forEach(k=>{EXP.push({id:'c_'+k,e:(typeof OPE!=='undefined'&&OPE[k==='infl'?'akt':k])||'⭐',n:CBL[k][0],tag:CBL[k][1],price:CPR[g],f:[CBL[k][1]],pack:g,sing:1})});
+  const pk=EXPI(g),sum=CGRP[g].reduce((a,k)=>a+CPK(k,g),0);
+  CGRP[g].forEach(k=>{EXP.push({id:'c_'+k,e:(typeof OPE!=='undefined'&&OPE[k==='infl'?'akt':k])||'⭐',n:CBL[k][0],tag:CBL[k][1],price:CPK(k,g),f:[CBL[k][1]],pack:g,sing:1})});
   pk.price=Math.round(sum*.8/10)*10;pk.sum=sum;pk.pk=1;pk.tag='Paket '+CGRP[g].length+' karier, lebih hemat dari satuan.';pk.f=CGRP[g].map(k=>CBL[k][0]+': '+CBL[k][1]);
   CPACK['c_'+g]=g;
 }
 const ALLC=[].concat(...Object.values(CGRP).map(a=>a.map(k=>'c_'+k)));
-const ALLSUM=ALLC.length?Object.keys(CGRP).reduce((a,g)=>a+CGRP[g].length*CPR[g],0):0;
+const ALLSUM=ALLC.length?Object.keys(CGRP).reduce((a,g)=>a+CGRP[g].reduce((b,k)=>b+CPK(k,g),0),0):0;
 EXP.push({id:'karier_all',e:'🌟',n:'Paket Semua Karier',tag:'Semua karier spesial sekaligus.',price:Math.round(ALLSUM*.75/10)*10,sum:ALLSUM,pk:1,f:Object.keys(CGRP).map(g=>EXPI(g).n+' ('+CGRP[g].length+' karier)')});
 EXP.push({id:'lat_konglomerat',e:'🏙️',n:'Dinasti Konglomerat',tag:'Lahir di keluarga pemilik grup usaha raksasa.',price:250,f:['Latar hidup Keluarga konglomerat','Grup usaha raksasa dan takhta bisnis'],lat:'konglomerat'});
 const EXPG={biz:['#F59E0B','#D2449A'],negara:['#0E7490','#1E3A8A'],hiburan:['#D2449A','#7C3AED'],juara:['#EF4444','#F59E0B'],bawah:['#111827','#7C3AED'],karier_all:['#F59E0B','#8A4FFF'],
@@ -26244,7 +26246,7 @@ const TKT=[['exp','🧩','Ekspansi'],['shop','🧪','Item'],['bag','🎒','Tas']
 gmT.exp=gmT.shop=gmT.bag=gmT.daily='🛒 Toko';
 gmRender=function(v){
   const isT=TKT.some(t=>t[0]===v);
-  const tabs=isT?'<div class="cz-tabs" role="tablist">'+TKT.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===v}" class="cz-t${t[0]===v?' on':''}${t[0]==='daily'&&dailyReady()?' dot':''}" data-gm="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</div>':'';
+  const tabs=isT?'<div class="cz-tabs" role="tablist">'+TKT.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===v}" class="cz-t${t[0]===v?' on':''}${t[0]==='daily'&&(dailyReady()||tkPending())?' dot':''}" data-gm="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</div>':'';
   const body=v==='home'?gemHTML():tabs+gmView(v);
   if(gmCtx==='mm'){const back='<button class="btn ghost" data-mm="back">Kembali</button>';
     $('#mmList').innerHTML=back+'<h3 class="mm-h">'+(v==='home'?'💎 Gems':'🛒 Toko')+'</h3>'+body+back;mmShow('list');mmEl.scrollTop=0}
@@ -26253,19 +26255,19 @@ gmRender=function(v){
 HM54.toko=()=>{gmCtx='sheet';gmRender('exp')};
 {const g=document.querySelector('.mm-grid');if(g&&!document.getElementById('mmShop')){const b=document.createElement('button');b.className='mm-tile';b.id='mmShop';b.type='button';b.innerHTML='<span class="mi" aria-hidden="true">🛒</span><b>Toko</b><small>Ekspansi, item, dan hadiah</small>';g.appendChild(b)}}
 mmEl.addEventListener('click',e=>{if(e.target.closest('#mmShop')){gmCtx='mm';gmRender('exp')}});
-{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="toko">🛒 Toko'+(dailyReady()?' 🔴':'')+'</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
-{const _g=gemUI;gemUI=function(){_g();['hGem','mmGem'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('dot')});['menuBtn','mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle('dot',dailyReady())})}}
+{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="toko">🛒 Toko'+(dailyReady()||tkPending()?' 🔴':'')+'</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
+{const _g=gemUI;gemUI=function(){_g();['hGem','mmGem'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('dot')});['menuBtn','mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle('dot',dailyReady()||tkPending())})}}
 /* item baru */
 GITEM.push(
  ['dompet','👛','Dompet tebal','Berisi Rp 1 juta.',5,{money:1e6}],
- ['angpao','🧧','Angpao besar','Berisi Rp 50 juta.',45,{money:50e6}],
- ['karung4','🏦','Brankas emas','Berisi Rp 5 miliar.',1500,{money:5e9}],
+ ['angpao','🧧','Angpao besar','Berisi Rp 50 juta.',90,{money:50e6}],
+ ['karung4','🏦','Brankas emas','Berisi Rp 5 miliar.',5000,{money:5e9}],
  ['kopi','☕','Kopi semangat','Kebahagiaan naik 8.',8,{bahagia:8}],
  ['vitamin','💊','Vitamin','Kesehatan naik 10.',10,{sehat:10}],
  ['kelas','🧑‍🏫','Kelas privat','Kepintaran naik 20.',40,{pintar:20}],
  ['skincare','🧴','Perawatan premium','Penampilan naik 20.',40,{tampang:20}],
- ['liburan2','🏝️','Liburan mewah','Kebahagiaan naik 50.',60,{bahagia:50}],
- ['ramuan','⚗️','Ramuan kebugaran','Kesehatan naik 60.',50,{sehat:60}],
+ ['liburan2','🏝️','Liburan mewah','Kebahagiaan naik 50.',50,{bahagia:50}],
+ ['ramuan','⚗️','Ramuan kebugaran','Kesehatan naik 60.',60,{sehat:60}],
  ['paket','🎁','Paket kesejahteraan','Kesehatan naik 15 dan kebahagiaan naik 10.',25,{sehat:15,bahagia:10}],
  ['jimat','🍀','Jimat keberuntungan','Semua kondisi naik 5.',60,{bahagia:5,sehat:5,pintar:5,tampang:5}],
  ['tonik2','🔋','Tonik pengalaman besar','Memberi 500 XP.',120,{xp:500}]
@@ -26700,7 +26702,7 @@ const tkOwnN=a=>a.filter(x=>expOwn(x.id)).length+'/'+a.length;
   return _gv(v)}}
 gmRender=function(v){
   const isT=TKT.some(t=>t[0]===v),mm=gmCtx==='mm';
-  const tabs=isT?'<div class="tk-tabs" role="tablist">'+TKT.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===v}" class="tk-t${t[0]===v?' on':''}${t[0]==='daily'&&dailyReady()?' dot':''}" data-gm="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</div>':'';
+  const tabs=isT?'<div class="tk-tabs" role="tablist">'+TKT.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===v}" class="tk-t${t[0]===v?' on':''}${t[0]==='daily'&&(dailyReady()||tkPending())?' dot':''}" data-gm="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</div>':'';
   if(v==='home'){const body=gemHTML();
     if(mm)$('#mmList').innerHTML='<div class="tk-top"><div class="tk-h"><button type="button" class="tk-back" data-mm="back" aria-label="Kembali">‹</button><h3>Gems</h3></div></div>'+body;
     else{openSheet('event','💎 Gems',body,true);return}
@@ -27297,6 +27299,302 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){closeP
 $('#ageBtn').addEventListener('click',()=>{if(!cur&&!evNow)ageUp()});
 $('#menuBtn').addEventListener('click',()=>{newAsk=false;menuView='main';showTab('menu')});
 document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{if(cur)return;if(b.dataset.tab==='job')jobView='menu';if(b.dataset.tab==='aset')asetView='menu';if(b.dataset.tab==='act')actView='menu';showTab(b.dataset.tab)}));
+
+
+/* ===================== v133: tugas harian, kode hadiah, chat ===================== */
+/* ---- kode hadiah: setiap kode ditandatangani Ed25519 ---- */
+/* Game hanya menyimpan KUNCI PUBLIK. Kunci privat ada di alat pembuat kode dan tidak boleh masuk ke game atau GitHub. */
+/* Tempel kunci publik (64 karakter hex) dari Liku-Redeem-Tool.html di bawah ini. */
+const RD_PUB='PASTE_PUBLIC_KEY_HERE';
+/* ---- Ed25519 (pure JS, BigInt). Verify is used by the game; sign is used only by the generator tool. ---- */
+const RDX=(()=>{
+const M64=(1n<<64n)-1n,P=(1n<<255n)-19n,L=(1n<<252n)+27742317777372353535851937790883648493n;
+const mod=(a,m=P)=>{const r=a%m;return r>=0n?r:r+m};
+const pw=(b,e,m=P)=>{let r=1n;b=mod(b,m);while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const inv=a=>pw(a,P-2n);
+const root=(n,k)=>{let x=1n<<(BigInt(n.toString(2).length)/BigInt(k)+1n);for(;;){const y=((BigInt(k)-1n)*x+n/(x**(BigInt(k)-1n)))/BigInt(k);if(y>=x)return x;x=y}};
+const PR=[];for(let n=2;PR.length<80;n++){if(PR.every(p=>n%p))PR.push(n)}
+const K=PR.map(p=>root(BigInt(p)<<192n,3)&M64);
+const H0=PR.slice(0,8).map(p=>root(BigInt(p)<<128n,2)&M64);
+const rotr=(x,n)=>((x>>n)|(x<<(64n-n)))&M64;
+function sha512(m){
+  const len=m.length,pl=((len+17+127)>>7)<<7,b=new Uint8Array(pl);b.set(m);b[len]=0x80;
+  const bits=BigInt(len)*8n;for(let i=0;i<8;i++)b[pl-1-i]=Number((bits>>BigInt(8*i))&255n);
+  const H=H0.slice();
+  for(let o=0;o<pl;o+=128){
+    const W=[];for(let t=0;t<16;t++){let v=0n;for(let j=0;j<8;j++)v=(v<<8n)|BigInt(b[o+t*8+j]);W.push(v)}
+    for(let t=16;t<80;t++){
+      const a=W[t-15],c=W[t-2];
+      const s0=rotr(a,1n)^rotr(a,8n)^(a>>7n),s1=rotr(c,19n)^rotr(c,61n)^(c>>6n);
+      W.push((W[t-16]+s0+W[t-7]+s1)&M64);
+    }
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<80;t++){
+      const S1=rotr(e,14n)^rotr(e,18n)^rotr(e,41n),ch=(e&f)^((M64^e)&g);
+      const t1=(h+S1+ch+K[t]+W[t])&M64;
+      const S0=rotr(a,28n)^rotr(a,34n)^rotr(a,39n),mj=(a&bb)^(a&c)^(bb&c);
+      const t2=(S0+mj)&M64;
+      h=g;g=f;f=e;e=(d+t1)&M64;d=c;c=bb;bb=a;a=(t1+t2)&M64;
+    }
+    [a,bb,c,d,e,f,g,h].forEach((v,i)=>{H[i]=(H[i]+v)&M64});
+  }
+  const out=new Uint8Array(64);
+  H.forEach((v,i)=>{for(let j=0;j<8;j++)out[i*8+j]=Number((v>>BigInt(8*(7-j)))&255n)});
+  return out;
+}
+const D=mod(-121665n*inv(121666n)),SQ1=pw(2n,(P-1n)/4n);
+function recX(y,s){
+  const y2=y*y%P,x2=mod((y2-1n)*inv(D*y2+1n));
+  if(x2===0n)return s?null:0n;
+  let x=pw(x2,(P+3n)/8n);
+  if(mod(x*x-x2)!==0n)x=x*SQ1%P;
+  if(mod(x*x-x2)!==0n)return null;
+  if(Number(x&1n)!==s)x=P-x;
+  return x;
+}
+const le=(u8)=>{let v=0n;for(let i=u8.length-1;i>=0;i--)v=(v<<8n)|BigInt(u8[i]);return v};
+const leb=(v,n)=>{const o=new Uint8Array(n);for(let i=0;i<n;i++){o[i]=Number(v&255n);v>>=8n}return o};
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o};
+const Gy=mod(4n*inv(5n)),Gx=recX(Gy,0);
+const G=[Gx,Gy,1n,Gx*Gy%P],ZERO=[0n,1n,1n,0n];
+function add(p,q){
+  const A=mod((p[1]-p[0])*(q[1]-q[0])),B=mod((p[1]+p[0])*(q[1]+q[0])),C=mod(p[3]*2n*D*q[3]),Dd=mod(p[2]*2n*q[2]);
+  const E=B-A,F=Dd-C,Gg=Dd+C,Hh=B+A;
+  return [mod(E*F),mod(Gg*Hh),mod(F*Gg),mod(E*Hh)];
+}
+function mul(p,s){let r=ZERO,q=p;while(s>0n){if(s&1n)r=add(r,q);q=add(q,q);s>>=1n}return r}
+function enc(p){const zi=inv(p[2]),x=p[0]*zi%P,y=p[1]*zi%P;return leb(y|((x&1n)<<255n),32)}
+function dec(u8){
+  if(u8.length!==32)return null;
+  let y=le(u8);const s=Number(y>>255n);y&=(1n<<255n)-1n;if(y>=P)return null;
+  const x=recX(y,s);if(x===null)return null;
+  return [x,y,1n,x*y%P];
+}
+const eq=(p,q)=>mod(p[0]*q[2]-q[0]*p[2])===0n&&mod(p[1]*q[2]-q[1]*p[2])===0n;
+function expand(seed){
+  const h=sha512(seed),a0=h.slice(0,32);a0[0]&=248;a0[31]&=127;a0[31]|=64;
+  return {a:le(a0),prefix:h.slice(32)};
+}
+function verify(sig,msg,pk){
+  if(!sig||sig.length!==64||!pk||pk.length!==32)return false;
+  const A=dec(pk),R=dec(sig.slice(0,32));if(!A||!R)return false;
+  const S=le(sig.slice(32));if(S>=L)return false;
+  const k=le(sha512(cat(sig.slice(0,32),pk,msg)))%L;
+  return eq(mul(G,S),add(R,mul(A,k)));
+}
+return {verify};
+})();
+
+/* ---- Format kode hadiah: 7 byte data + 64 byte tanda tangan, ditulis base32 ---- */
+const RD_AL='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const RD_TAG=new TextEncoder().encode('LIKU-RD1');
+const RD_EPOCH=Date.UTC(2025,0,1);
+const rdHex=u8=>[...u8].map(b=>b.toString(16).padStart(2,'0')).join('');
+const rdUnhex=h=>{h=String(h||'').trim().toLowerCase();if(!/^([0-9a-f]{2})+$/.test(h))return null;const o=new Uint8Array(h.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(h.substr(i*2,2),16);return o};
+function rdB32(u8){let b=0,n=0,s='';for(const x of u8){b=(b<<8)|x;n+=8;while(n>=5){s+=RD_AL[(b>>(n-5))&31];n-=5;b&=(1<<n)-1}}if(n)s+=RD_AL[(b<<(5-n))&31];return s}
+function rdUnB32(s,nBytes){let b=0,n=0;const o=[];for(const c of s){const k=RD_AL.indexOf(c);if(k<0)return null;b=(b<<5)|k;n+=5;if(n>=8){o.push((b>>(n-8))&255);n-=8;b&=(1<<n)-1}}return o.length>=nBytes?new Uint8Array(o.slice(0,nBytes)):null}
+/* data: jenis 2 bit, jumlah 12 bit, ext 6 bit, serial 20 bit, hari kedaluwarsa 16 bit (0 = tanpa batas) */
+const rdMsg=d=>{const m=new Uint8Array(RD_TAG.length+7);m.set(RD_TAG);m.set(d,RD_TAG.length);return m};
+function rdParse(code,pk){
+  const t=String(code||'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+  if(t.length!==114)return null;
+  const all=rdUnB32(t,71);if(!all)return null;
+  const d=all.slice(0,7);
+  if(!RDX.verify(all.slice(7),rdMsg(d),pk))return null;
+  let p=0n;for(const x of d)p=(p<<8n)|BigInt(x);
+  const kind=Number((p>>54n)&3n),val=Number((p>>42n)&4095n),ext=Number((p>>36n)&63n),ser=Number((p>>16n)&1048575n),exp=Number(p&65535n);
+  if(val<1)return null;
+  return {kind,val,ext,ser,exp,key:kind+'.'+val+'.'+ext+'.'+ser};
+}
+const RD_PK=(()=>{const k=rdUnhex(RD_PUB);return k&&k.length===32?k:null})();
+const rdRead=code=>RD_PK?rdParse(code,RD_PK):null;
+const rdDay=()=>Math.floor((Date.now()-RD_EPOCH)/864e5);
+function rdExpTxt(r){
+  if(!r.exp)return '';
+  const d=new Date(RD_EPOCH+r.exp*864e5).toISOString().slice(0,10);
+  return r.exp<rdDay()?' (kedaluwarsa '+d+')':' (berlaku sampai '+d+')';
+}
+function rdWhat(r){
+  const it=r.ext>0?GITEM[r.ext-1]:null;
+  if(r.kind===0)return r.val+' 💎';
+  if(r.kind===1)return r.val+' XP';
+  if(r.kind===2)return it?it[2]+' ×'+r.val:null;
+  if(r.kind===3)return r.val+' 💎'+(it?' dan '+it[2]:'');
+  return null;
+}
+function rdUse(s){
+  const r=rdRead(s);
+  if(!r||(r.kind>=2&&r.ext>0&&!GITEM[r.ext-1])||(r.kind===2&&r.ext===0))return {ok:0,t:'Kode tidak valid. Periksa lagi penulisannya.'};
+  if(r.exp&&rdDay()>r.exp)return {ok:0,t:'Kode ini sudah kedaluwarsa.'};
+  AG.rdm=AG.rdm||{};
+  if(AG.rdm[r.key])return {ok:0,t:'Kode ini sudah kamu tukarkan.'};
+  const it=r.ext>0?GITEM[r.ext-1]:null;
+  if(r.kind===2||r.kind===3){
+    const have=(AG.inv&&AG.inv[it?it[0]:''])||0,q=r.kind===2?r.val:1;
+    if(it&&have+q>9)return {ok:0,t:'Tasmu penuh untuk '+it[2]+' (maksimal 9). Pakai dulu, lalu coba lagi.'};
+  }
+  AG.rdm[r.key]=1;
+  if(r.kind===0||r.kind===3)gemAdd(r.val,true);
+  if(r.kind===1)xpAdd(r.val,true);
+  if(it)invAdd(it[0],r.kind===2?r.val:1);
+  asave();try{gemUI()}catch(e){}
+  gainT('Kode diterima: '+rdWhat(r));
+  return {ok:1,t:'Kode diterima: '+rdWhat(r)+'.'};
+}
+
+/* ---- tugas harian ---- */
+const TK_POOL=[
+ ['baru',0,'Mulai satu hidup baru',1],
+ ['pakai',0,'Pakai 1 item dari tas',1],
+ ['kej3',0,'Hadapi 3 kejadian',3],
+ ['thn8',0,'Jalani 8 tahun hidup',8],
+ ['thn20',1,'Jalani 20 tahun hidup',20],
+ ['kej10',1,'Hadapi 10 kejadian',10],
+ ['usia30',1,'Capai usia 30 tahun',1],
+ ['pita',1,'Raih 1 pita baru',1],
+ ['thn40',2,'Jalani 40 tahun hidup',40],
+ ['capai2',2,'Raih 2 pencapaian baru',2],
+ ['akhir',2,'Akhiri satu hidup',1],
+ ['usia60',2,'Capai usia 60 tahun',1]
+];
+const TK_R=[2,3,5],TK_BONUS=4,TK_BXP=10,TK_XP=3;
+let tkMsg='',tkOk=1;
+function tkDay(){
+  const d=gmDay();
+  if(!AG.tasks||AG.tasks.d!==d){
+    let h=0;for(const c of d+'t')h=(h*31+c.charCodeAt(0))>>>0;
+    const rnd=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};
+    const ids=[0,1,2].map(t=>{const l=TK_POOL.filter(x=>x[1]===t);return l[Math.floor(rnd()*l.length)][0]});
+    AG.tasks={d,ids,p:{},c:{},b:0};asave();
+  }
+  return AG.tasks;
+}
+function tkAdd(id,n){
+  const t=tkDay();if(t.ids.indexOf(id)<0||t.c[id])return;
+  const x=TK_POOL.find(q=>q[0]===id);t.p[id]=Math.min(x[3],(t.p[id]||0)+(n==null?1:n));
+  asave();try{gemUI()}catch(e){}
+}
+function tkPending(){
+  const t=tkDay();
+  if(t.ids.some(i=>!t.c[i]&&(t.p[i]||0)>=TK_POOL.find(q=>q[0]===i)[3]))return true;
+  return t.ids.every(i=>t.c[i])&&!t.b;
+}
+function tkRow(id){
+  const t=tkDay(),x=TK_POOL.find(q=>q[0]===id),p=t.p[id]||0,done=p>=x[3],cl=!!t.c[id],r=TK_R[x[1]];
+  const pc=Math.round(Math.min(1,p/x[3])*100);
+  const btn=cl?'<button type="button" class="btn" disabled>Diambil</button>'
+    :done?`<button type="button" class="btn" data-tk="claim" data-i="${id}">Ambil</button>`
+    :`<button type="button" class="btn" disabled>${p}/${x[3]}</button>`;
+  return `<div class="row gm-r"><span class="em" aria-hidden="true">${['🌱','⭐','🔥'][x[1]]}</span><div class="rt"><h3>${esc(x[2])}</h3><p>${cl?'Selesai':'Hadiah '+r+' 💎 dan '+TK_XP+' XP'}</p><div class="achbar"><i style="width:${pc}%"></i></div></div>${btn}</div>`;
+}
+function tkHTML(){
+  const t=tkDay(),n=t.ids.filter(i=>t.c[i]).length;
+  let h=`<h4 class="tk-gh">Tugas hari ini<small>${n}/3</small></h4>`+t.ids.map(tkRow).join('');
+  if(n===3)h+=`<div class="row gm-r"><span class="em" aria-hidden="true">🎁</span><div class="rt"><h3>Bonus semua tugas</h3><p>${TK_BONUS} 💎 dan ${TK_BXP} XP</p></div>${t.b?'<button type="button" class="btn" disabled>Diambil</button>':'<button type="button" class="btn" data-tk="bonus">Ambil</button>'}</div>`;
+  h+='<h4 class="tk-gh">Kode hadiah</h4><div class="rd-b"><input id="rdIn" class="inp" type="text" placeholder="Tempel kode hadiah" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="160" enterkeyhint="done"><button type="button" class="btn" data-tk="redeem">Tukar</button></div>';
+  if(tkMsg)h+=`<p class="rd-m" style="color:var(--${tkOk?'good':'bad'})" role="status">${esc(tkMsg)}</p>`;
+  tkMsg='';
+  return h;
+}
+{const _g=gmView;gmView=function(v){
+  const h=_g(v);if(v!=='daily')return h;
+  const k='<div class="stack"><button class="btn ghost" data-a="jtut" data-v="daily">',i=h.lastIndexOf(k),x=tkHTML();
+  return i<0?h+x:h.slice(0,i)+x+h.slice(i);
+}}
+document.addEventListener('click',e=>{
+  const b=e.target instanceof Element&&e.target.closest('[data-tk]');if(!b)return;
+  const a=b.dataset.tk,t=tkDay();
+  if(a==='claim'){
+    const id=b.dataset.i,x=TK_POOL.find(q=>q[0]===id);
+    if(!x||t.ids.indexOf(id)<0||t.c[id]||(t.p[id]||0)<x[3])return;
+    t.c[id]=1;const r=TK_R[x[1]];gemAdd(r,true);xpAdd(TK_XP,true);asave();gemUI();
+    gainT('Tugas selesai: +'+r+' 💎 +'+TK_XP+' XP');gmRender('daily');return}
+  if(a==='bonus'){
+    if(t.b||!t.ids.every(i=>t.c[i]))return;
+    t.b=1;gemAdd(TK_BONUS,true);xpAdd(TK_BXP,true);asave();gemUI();
+    gainT('Bonus tugas: +'+TK_BONUS+' 💎 +'+TK_BXP+' XP');gmRender('daily');return}
+  if(a==='redeem'){
+    const r=rdUse((document.getElementById('rdIn')||{}).value);tkMsg=r.t;tkOk=r.ok;gmRender('daily')}
+});
+/* kait: pantau kemajuan tugas */
+yearHook(()=>{if(!S)return;['thn8','thn20','thn40'].forEach(i=>tkAdd(i));if(S.age>=30)tkAdd('usia30');if(S.age>=60)tkAdd('usia60')});
+{const _n=newLife;newLife=function(){const r=_n.apply(this,arguments);tkAdd('baru');return r}}
+{const _e=showEvent;showEvent=function(){const r=_e.apply(this,arguments);tkAdd('kej3');tkAdd('kej10');return r}}
+{const _d=showDeath;showDeath=function(){if(S&&!S._tkd){S._tkd=1;tkAdd('akhir')}return _d.apply(this,arguments)}}
+{const _a=gnAch;gnAch=function(){tkAdd('capai2');return _a.apply(this,arguments)}}
+{const _r=gnRib;gnRib=function(got,nw){const r=_r.apply(this,arguments);if(nw&&nw.length)tkAdd('pita',nw.length);return r}}
+{const _i=invAdd;invAdd=function(id,n){const r=_i.apply(this,arguments);if(n<0)tkAdd('pakai');return r}}
+{const _u=gemUI;gemUI=function(){_u();if(tkPending())['menuBtn','mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('dot')})}}
+{const st=document.createElement('style');st.textContent='.rd-b{display:flex;gap:8px;margin:6px 0}.rd-b .inp{flex:1;min-width:0;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.rd-b .btn{flex:none;width:auto!important;min-width:76px}.rd-m{margin:4px 0 0;font-weight:700;font-size:14px}'+
+'.ch-log{display:flex;flex-direction:column;gap:6px;height:52vh;overflow-y:auto;padding:4px 2px}.ch-m{max-width:86%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.35;white-space:pre-wrap;word-break:break-word}.ch-m.b{align-self:flex-start;background:var(--chrome);color:var(--ink)}.ch-m.u{align-self:flex-end;background:var(--blue);color:var(--onblue)}.ch-in{display:flex;gap:6px;margin-top:8px}.ch-in input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}.ch-in .btn{flex:none;width:auto!important;min-width:72px}';
+document.head.appendChild(st)}
+
+/* ---- chat (pemandu): menu tersembunyi ---- */
+/* Ganti CHAT_KEY sebelum rilis. Perintah baru bekerja setelah kalimat ini diketik persis. */
+const CHAT_KEY='pemandu buka jalur cepat';
+let chatLog=[],chatOpen=0,chatUnlocked=false,chatTip=0;
+const CHAT_TIPS=['Jaga empat kondisimu: bahagia, sehat, pintar, dan tampang. Kalau salah satunya terlalu rendah, hidupmu ikut terganggu.','Pendidikan membuka pekerjaan yang lebih baik. Jangan buru-buru kalau modalnya belum siap.','Hubungan keluarga perlu dirawat. Sesekali luangkan waktu untuk mereka.','Tidak semua uang harus dihabiskan. Tabungan menolongmu saat kejadian tak terduga.','Pencapaian dan pita memberi gems. Kumpulkan sebanyak mungkin di semua hidupmu.'];
+function chatSay(w,t){chatLog.push({w,t});if(chatLog.length>80)chatLog.shift()}
+function chatLogHTML(){return chatLog.map(m=>`<div class="ch-m ${m.w}">${esc(m.t)}</div>`).join('')}
+function chatHTML(){
+  if(!chatOpen){chatOpen=1;chatSay('b','Halo! Aku Pemandu, asisten panduan Liku-Liku. Ketik "mulai" untuk panduan singkat, atau "tips" untuk saran bermain.')}
+  return `<div class="ch-log" id="chLog">${chatLogHTML()}</div><div class="ch-in"><input id="chIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tulis pesan…" enterkeyhint="send"><button type="button" class="btn" data-chat="send">Kirim</button></div>`;
+}
+function chatHelp(q){
+  if(/^(mulai|panduan|bantuan|help|tolong)$/.test(q))return 'Selamat datang di Liku-Liku! Setiap tahun kamu menjalani satu babak hidup. Pilih dengan bijak saat ada kejadian, dan jaga empat kondisimu. Ketik "tips", "gems", "tugas", atau "toko" kalau ingin tahu lebih banyak.';
+  if(q==='tips')return CHAT_TIPS[chatTip++%CHAT_TIPS.length];
+  if(/^gems?$/.test(q))return 'Gems didapat dari pencapaian baru, pita baru, naik level, hadiah harian, dan tugas harian. Pakai di Toko untuk membuka fitur, item, dan kustomisasi.';
+  if(/^tugas/.test(q))return 'Setiap hari ada tiga tugas baru. Selesaikan semuanya untuk mendapat bonus. Lihat di Toko, tab Harian.';
+  if(q==='toko')return 'Toko ada di menu utama. Di sana ada ekspansi, item sekali pakai, tas, dan hadiah harian.';
+  if(/^(kode|redeem)/.test(q))return 'Punya kode hadiah? Masukkan di Toko, tab Harian, bagian Kode hadiah.';
+  if(/^(level|xp)$/.test(q))return 'XP didapat dari pencapaian, pita, dan setiap tahun yang kamu jalani. Tiap naik level kamu mendapat gems.';
+  if(/^(halo|hai|hi|p|hello)$/.test(q))return 'Halo juga! Ada yang bisa kubantu? Ketik "mulai" untuk panduan singkat.';
+  if(/terima kasih|makasih|thanks/.test(q))return 'Sama-sama! Semoga hidupmu seru.';
+  return 'Hmm, aku belum paham maksudmu. Coba ketik "mulai" atau "tips".';
+}
+const CHAT_LIST='Perintah:\ngems N · xp N · uang N\nstat bahagia|sehat|pintar|tampang N\nmax · umur N · lompat N\nekspansi buka|kunci · latar\nharian reset · tugas reset|selesai\ntoko ganti · tas isi|kosong\ncek KODE\nkejadian ID\njalankan AKSI [x]\nkunci';
+function chatNum(s){const n=Number(s);return isFinite(n)?n:NaN}
+function chatCmd(raw){
+  let tk=raw.trim().split(/\s+/),c=tk[0].toLowerCase(),a=tk.slice(1);
+  if(c==='daftar')return CHAT_LIST;
+  if(c==='kunci'){chatUnlocked=false;return 'Baik, jalur cepat ditutup lagi.'}
+  if(!S)return 'Mulai hidup dulu.';
+  const need=n=>isNaN(n)?'Angkanya belum benar.':'';
+  if(c==='gems'){const n=chatNum(a[0]);if(isNaN(n))return need(n);gemAdd(Math.round(n),true);return 'Gems sekarang '+(AG.gem||0)+'.'}
+  if(c==='xp'){const n=chatNum(a[0]);if(isNaN(n))return need(n);xpAdd(Math.round(n),true);return 'XP total '+(AG.xp||0)+', level '+gnLvl(AG.xp||0).L+'.'}
+  if(c==='uang'){const n=chatNum(a[0]);if(isNaN(n))return need(n);S.money+=n;dbgApply();return 'Uang sekarang '+rp(S.money)+'.'}
+  if(c==='stat'){const k=(a[0]||'').toLowerCase(),n=chatNum(a[1]);if(!(k in S.stats)||isNaN(n))return 'Format: stat bahagia|sehat|pintar|tampang N';S.stats[k]=Math.max(0,Math.min(100,Math.round(n)));dbgApply();return k+' jadi '+S.stats[k]+'.'}
+  if(c==='max'){DBGA.max();return 'Semua kondisi penuh.'}
+  if(c==='umur'){const n=Math.max(0,Math.min(120,Math.round(chatNum(a[0]))));if(isNaN(n))return need(n);S.age=n;if(!S.log.length||S.log[S.log.length-1].age!==n)S.log.push({age:n,items:[]});dbgApply();return 'Umur jadi '+n+'.'}
+  if(c==='lompat'){const n=Math.round(chatNum(a[0]));if(isNaN(n)||n<1)return need(NaN);dbgYears(Math.min(n,120));return 'Melompat '+n+' tahun.'}
+  if(c==='ekspansi'){if(a[0]==='buka'){DBGA.expall();return 'Semua ekspansi terbuka.'}if(a[0]==='kunci'){DBGA.expnone();return 'Semua ekspansi dikunci.'}return 'Format: ekspansi buka|kunci'}
+  if(c==='latar'){DBGA.explat();return 'Empat latar terbuka.'}
+  if(c==='harian'){AG.daily={};asave();gemUI();return 'Hadiah harian bisa diambil lagi.'}
+  if(c==='tugas'){if(a[0]==='reset'){AG.tasks=null;tkDay();gemUI();return 'Tugas hari ini diacak ulang.'}if(a[0]==='selesai'){const t=tkDay();t.ids.forEach(i=>{t.p[i]=TK_POOL.find(q=>q[0]===i)[3]});asave();gemUI();return 'Semua tugas selesai, tinggal diambil.'}return 'Format: tugas reset|selesai'}
+  if(c==='toko'){AG.shop=null;asave();return 'Stok toko diganti saat dibuka lagi.'}
+  if(c==='tas'){if(a[0]==='isi'){DBGA.bagfill();return 'Tas terisi.'}if(a[0]==='kosong'){DBGA.bagclr();return 'Tas kosong.'}return 'Format: tas isi|kosong'}
+  if(c==='kode')return 'Kode dibuat di Liku-Redeem-Tool.html (di luar game), bukan di sini.';
+  if(c==='cek'){const r=rdRead(a.join(' '));if(!r)return 'Kode tidak valid.';const w=rdWhat(r);return w?(AG.rdm&&AG.rdm[r.key]?'Valid, sudah ditukar: ':'Valid, belum ditukar: ')+w+rdExpTxt(r):'Valid, tapi isinya tidak dikenal.'}
+  if(c==='kejadian'){dbgEv=a[0]||'';if(!EV.find(x=>x.id===dbgEv))return 'ID kejadian tidak ditemukan.';DBGA.ev();return 'Kejadian dipicu.'}
+  if(c==='jalankan'){const f=DBGA[a[0]];if(!f)return 'Aksi tidak ada: '+Object.keys(DBGA).join(', ');dbgLast='';try{f({x:a[1]})}catch(er){return 'Gagal: '+er.message}return dbgLast||'Selesai.'}
+  return null;
+}
+function chatRefresh(){const l=document.getElementById('chLog');if(l){l.innerHTML=chatLogHTML();l.scrollTop=l.scrollHeight}}
+function chatSend(){
+  const inp=document.getElementById('chIn');if(!inp)return;
+  const raw=inp.value.trim();if(!raw)return;
+  inp.value='';chatSay('u',raw);
+  const q=raw.toLowerCase();let rep;
+  if(q===CHAT_KEY){chatUnlocked=true;rep='Oke, jalur cepat terbuka. Ketik "daftar" untuk melihat perintah.'}
+  else if(chatUnlocked){let r=null;try{r=chatCmd(raw)}catch(er){r='Gagal: '+er.message}rep=r==null?chatHelp(q):r}
+  else rep=chatHelp(q);
+  chatSay('b',rep);chatRefresh();
+  const i2=document.getElementById('chIn');if(i2)i2.focus();
+}
+sBody.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-chat]');if(b&&b.dataset.chat==='send'){e.preventDefault();chatSend()}});
+sBody.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='chIn'){e.preventDefault();chatSend()}});
+window.__t133={rdRead,rdUse,tkDay,tkAdd,TK_POOL};
+
 
 /* ---------- mulai ---------- */
 initStats();
