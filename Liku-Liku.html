@@ -27305,7 +27305,7 @@ document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{if(c
 /* ---- kode hadiah: setiap kode ditandatangani Ed25519 ---- */
 /* Game hanya menyimpan KUNCI PUBLIK. Kunci privat ada di alat pembuat kode dan tidak boleh masuk ke game atau GitHub. */
 /* Tempel kunci publik (64 karakter hex) dari Liku-Redeem-Tool.html di bawah ini. */
-const RD_PUB='PASTE_PUBLIC_KEY_HERE';
+const RD_PUB='7f1eb225efd0df080de439f7752ec83828a8e76441fb7ff43505a2cafcc983d1';
 /* ---- Ed25519 (pure JS, BigInt). Verify is used by the game; sign is used only by the generator tool. ---- */
 const RDX=(()=>{
 const M64=(1n<<64n)-1n,P=(1n<<255n)-19n,L=(1n<<252n)+27742317777372353535851937790883648493n;
