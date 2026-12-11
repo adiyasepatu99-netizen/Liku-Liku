@@ -2558,7 +2558,8 @@ function feedUI(){
   shown=idx;
   requestAnimationFrame(()=>feed.scrollTo({top:feed.scrollHeight,behavior:(first||RM)?'auto':'smooth'}));
 }
-function render(){headUI();statsUI();feedUI();if(typeof achCheck==='function')achCheck()}
+function bootErr(w,e){try{window.__bootErr=(window.__bootErr||[]).concat([w+': '+e.message]);localStorage.setItem('likuliku.err',w+': '+e.message+' | '+(e.stack||'').split('\n').slice(0,3).join(' / '));if(document.getElementById('bootErr'))return;const d=document.createElement('div');d.id='bootErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:400;background:#7a1f1f;color:#fff;border-radius:12px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif';d.textContent='Galat ('+w+'): '+e.message+'. Ketuk untuk menutup.';d.onclick=()=>d.remove();document.body.appendChild(d)}catch(x){}}
+function render(){[headUI,statsUI,feedUI].forEach(f=>{try{f()}catch(e){bootErr(f.name,e)}});try{if(typeof achCheck==='function')achCheck()}catch(e){bootErr('achCheck',e)}}
 
 /* ---------- sheet ---------- */
 function openSheet(kind,title,html,dismiss){
@@ -2586,7 +2587,7 @@ const TABS={
   aset:{t:()=>asetView.startsWith('prop_')?'Rumah':asetView==='invd'?((INST_BY[invSel]||{}).n||'Investasi'):(shopT43(asetView)||AT[asetView]||'Aset'),h:()=>asetRouter()},
   rel:{t:'Hubungan',h:()=>relHTML()},
   act:{t:()=>({bpjs:'BPJS dan pensiun',sm:'Media sosial',kes:'Kesehatan',krim:'Kriminal',bd:'Kursus bela diri',kursusmusik:'Kursus alat musik'})[actView]||GT[actView]||'Aktivitas',h:()=>actView==='sm'?smHTML():actView==='bpjs'?bpjsHTML():actView==='kes'?kesHTML():actView==='krim'?krimHTML():actView==='bd'?bdHTML():actView==='kursusmusik'?kursusMusikHTML():GT[actView]?judiHTML(actView):actHTML()},
-  menu:{t:()=>menuView==='ach'?'Pencapaian':menuView==='dbg'?'Chat':'Tentang hidupmu',h:()=>menuView==='ach'?achHTML():menuView==='dbg'?chatHTML():menuHTML()}
+  menu:{t:()=>menuView==='ach'?'Pencapaian':menuView==='dbg'?(dbgOn?'Debug':'Konsol'):'Tentang hidupmu',h:()=>menuView==='ach'?achHTML():menuView==='dbg'?chatHTML():menuHTML()}
 };
 function showTab(n,keep){
   tab=n;const t=TABS[n],ti=typeof t.t==='function'?t.t():t.t;
@@ -3427,13 +3428,8 @@ function asetHTML(){
   h+=`<button class="opt" data-a="av" data-v="tokoacc" ${S.age<12?'disabled data-age=1':''}><span class="em${S.age<12?' off':''}" aria-hidden="true">🕶️</span><span class="rt"><h3>Toko aksesoris</h3><p>Kacamata dan topi untuk dipakai.</p></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   h+='<h4 class="grp-h">🔨 Lelang dan barang bekas</h4>';
   h+=optA('bekas','♻️','Pasar barang bekas','Barang murah dengan kondisi beragam.');
-  h+=optA('lelang_reg','🔨','Lelang rakyat','Barang antik dan unik.');
-  h+=optA('lelang_lux','🏛️','Balai lelang elit','Barang langka bernilai tinggi.');
-  h+=optA('curio','🕰️','Toko barang antik','Pusaka dan barang unik dari berbagai zaman.');
-  h+=optA('gelap','🕶️','Pasar hitam (pasar gelap)','Pedagang barang terlarang yang bekerja diam-diam.');
-  h+=gudangRow81();
-  h+=optA('museum','🏛️','Museum pribadi','Pamerkan koleksimu dan dapatkan pemasukan.');
-  h+=optA('koleksi','🗃️','Ringkasan koleksi','Jumlah, nilai, dan progres koleksimu.');
+  h+=optA('hub_lelang','🔨','Lelang','Lelang rakyat, balai elit, dan lelang gudang.');
+  h+=optA('hub_koleksi','🏺','Koleksi','Barang antik, pasar hitam, museum, dan ringkasan.');
   h+='<h4 class="grp-h">🏦 Bank</h4>';
   h+=optA('bank','🏦','Bank','Deposito, pinjaman, dan KPR');
   h+='<h4 class="grp-h">📈 Investasi</h4>';
@@ -8092,7 +8088,7 @@ sTitle.addEventListener('click',()=>{
   dbgTaps++;clearTimeout(dbgTm);dbgTm=setTimeout(()=>dbgTaps=0,2500);
   if(dbgTaps>=7){dbgTaps=0;menuView='dbg';showTab('menu',false)}
 });
-function dbgOpen(){if(!S)return;menuView='dbg';if(!cur||cur.kind!=='tab')openSheet('tab','Chat','',true);tab='menu';showTab('menu',false)}
+function dbgOpen(){if(!S)return;menuView='dbg';if(!cur||cur.kind!=='tab')openSheet('tab',dbgOn?'Debug':'Konsol','',true);tab='menu';showTab('menu',false)}
 const dN=(k,l,v,mn,mx)=>`<label class="dbg-f"><span>${l}</span><input type="number" inputmode="numeric" data-dbg="${k}" min="${mn}" max="${mx}" value="${v}"></label>`;
 const dB=(k,l,x)=>`<button class="btn dbg-b" data-a="dbg" data-k="${k}"${x?' data-x="'+x+'"':''}>${l}</button>`;
 function dbgHTML(){
@@ -8849,7 +8845,7 @@ function shop43(v){
   return null;
 }
 const shopT43_o=v=>({perhiasan:'Toko perhiasan',penampungan:'Penampungan hewan',bekas:'Pasar barang bekas',lelang_reg:'Lelang rakyat',lelang_lux:'Balai lelang elit',elk_rakit:'PC rakit sendiri'})[v]||(/^elk_/.test(v)?((ELK[v.split('_')[1]]||{}).n+' '+TN[v.split('_')[2]]):/^hewan_/.test(v)?'Toko '+((spOf(v.slice(6))||{n:'hewan'}).n.toLowerCase()):'');
-const asetBack43=v=>/^elk_(hp|tab|lap|pc)_/.test(v)?'elektronik':/^elk_(cpu|ram|sto|gpu)_/.test(v)?'elk_rakit':v==='elk_rakit'?'elektronik':/^hewan_/.test(v)?'hewan':({kendaraan:'hub_kend',pesawat:'hub_kend',kapal:'hub_kend',hewan:'hub_hewan',penampungan:'hub_hewan'})[v]||null;
+const asetBack43=v=>/^elk_(hp|tab|lap|pc)_/.test(v)?'elektronik':/^elk_(cpu|ram|sto|gpu)_/.test(v)?'elk_rakit':v==='elk_rakit'?'elektronik':/^hewan_/.test(v)?'hewan':({kendaraan:'hub_kend',pesawat:'hub_kend',kapal:'hub_kend',hewan:'hub_hewan',penampungan:'hub_hewan',lelang_reg:'hub_lelang',lelang_lux:'hub_lelang',gudang:'hub_lelang',curio:'hub_koleksi',gelap:'hub_koleksi',museum:'hub_koleksi',koleksi:'hub_koleksi'})[v]||null;
 const HM44={
   petbuy:d=>{const s=spOf(d.sp),b=s&&s.br[+d.i];if(!b)return;
     if(S.age<8){popT='Toko hewan';out('Kamu masih terlalu kecil untuk membeli hewan sendiri.','plain');return}
@@ -25289,7 +25285,7 @@ if(!gdTm)gdTm=setInterval(gdTick,250);
 window.__t117={GD,gdTick,gdStart,get gd(){return S&&S.gpd},cur:gdCur,ctx:gCtx,at:gAt};
 
 /* ===== v118: lewati tutorial, deskripsi menu Pekerjaan, splash, cek pembaruan ===== */
-const APP_VER=137;
+const APP_VER=140;
 const UPD_REPO='OWNER/REPO';
 let tutSkipAll=false;
 /* --- deskripsi menu Pekerjaan (bukan lagi "Mulai umur N tahun") --- */
@@ -25842,11 +25838,11 @@ function xpAdd(n,quiet){
   if(!n)return;AG.xp=(AG.xp||0)+n;
   const a=gnLvl(AG.xp-n).L,b=gnLvl(AG.xp).L;
   if(!quiet)gainT('+'+n+' XP');
-  for(let L=a+1;L<=b;L++){const g=gnLvGem(L);AG.gem=(AG.gem||0)+g;if(!quiet)gainT('Naik ke level '+L+' · +'+g+' 💎')}
+  for(let L=a+1;L<=b;L++){const g=gnLvGem(L);AG.gem=(AG.gem||0)+g;if(!quiet)gainT('+'+g+' 💎')}
   AG.lv=b;asave();gemUI();
 }
-function gnAch(i){const t=Math.min(5,Math.max(1,tierOf(i))),r=GN_ACH[t];AG.gem=(AG.gem||0)+r[0];asave();gainT('Pencapaian: +'+r[0]+' 💎 +'+r[1]+' XP');xpAdd(r[1],true);
-  const a=gnLvl((AG.xp||0)-r[1]).L,b=gnLvl(AG.xp||0).L;if(b>a)gainT('Naik ke level '+b);gemUI()}
+function gnAch(i){const t=Math.min(5,Math.max(1,tierOf(i))),r=GN_ACH[t];AG.gem=(AG.gem||0)+r[0];asave();gainT('+'+r[0]+' 💎');gainT('+'+r[1]+' XP');xpAdd(r[1],true);
+  const a=gnLvl((AG.xp||0)-r[1]).L,b=gnLvl(AG.xp||0).L;if(b>a)gainT('⭐ '+b);gemUI()}
 function gnRib(got,nw){
   let g=0,x=0;got.forEach(id=>{const r=RIB.find(q=>q[0]===id);if(!r)return;const t=Math.min(3,Math.max(1,r[5]));if(nw.includes(id)){g+=GN_RIB[t][0];x+=GN_RIB[t][1]}else x+=GN_RIBX[t]});
   const a=gnLvl(AG.xp||0).L;AG.gem=(AG.gem||0)+g;AG.xp=(AG.xp||0)+x;
@@ -25897,7 +25893,7 @@ mmEl.addEventListener('click',e=>{const b=e.target.closest('#mmGem,#mmLvl');if(!
 {const _o=openMM;openMM=function(){const r=_o.apply(this,arguments);gemUI();return r}}
 {const _r=render;render=function(){const r=_r.apply(this,arguments);gemUI();return r}}
 gemUI();
-if(AG.gxNote){const n=AG.gxNote;AG.gxNote=0;asave();setTimeout(()=>gainT('Hadiah lama: +'+n.g+' 💎 +'+n.x+' XP'),1800)}
+if(AG.gxNote){const n=AG.gxNote;AG.gxNote=0;asave();setTimeout(()=>gainT('+'+n.g+' 💎 +'+n.x+' XP'),1800)}
 window.__t127={gemAdd,xpAdd,gnLvl,gnRib,gnAch,gemHTML,lvlHTML,GN_ACH};
 
 /* ===================== v128: tier item kustomisasi ===================== */
@@ -25979,7 +25975,7 @@ const GITEM=[
 ];
 const GI=id=>GITEM.find(x=>x[0]===id);
 const gmDay=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const GDAILY=[{g:3},{g:3},{g:5,i:'karung1'},{g:5},{g:6,i:'kopi'},{g:8},{g:12,i:'tonik'}];
+const GDAILY=[{g:3},{g:3},{g:5,i:'karung1'},{g:5},{g:6,i:'liburan'},{g:8},{g:12,i:'tonik'}];
 const gmStreakNow=()=>{const d=AG.daily||{};return d.last===gmDay()?d.streak:d.last===gmDay(-1)?d.streak:0};
 const dailyReady=()=>!(AG.daily&&AG.daily.last===gmDay());
 function invAdd(id,n){AG.inv=AG.inv||{};AG.inv[id]=(AG.inv[id]||0)+n;if(AG.inv[id]<=0)delete AG.inv[id];asave()}
@@ -26039,7 +26035,7 @@ document.addEventListener('click',e=>{
     const st=AG.daily||{last:'',streak:0};const ns=st.last===gmDay(-1)?st.streak+1:1;const d=GDAILY[(ns-1)%7];
     AG.daily={last:gmDay(),streak:ns};gemAdd(d.g,true);let txt='Hari ke-'+(((ns-1)%7)+1)+': +'+d.g+' 💎';
     if(d.i){invAdd(d.i,1);txt+=' dan '+GI(d.i)[2]}
-    asave();gmMsg=txt+'.';gainT(txt);gemUI();gmRender('daily');return}
+    asave();gmMsg=txt+'.';gainT('+'+d.g+' 💎'+(d.i?' '+GI(d.i)[1]:''));gemUI();gmRender('daily');return}
   if(a==='buy'){
     const x=GI(b.dataset.i),sh=shopToday();if(!x)return;
     if(!(sh.s[x[0]]>0)){gmMsg='Stok '+x[2]+' habis hari ini.';gmRender('shop');return}
@@ -26109,7 +26105,7 @@ function expBuy(id){
   const x=EXPI(id);if(!x)return;
   if(expOwn(id)){adClose();return}
   if((AG.gem||0)<x.price){expAd(id,'Gems belum cukup. Butuh '+x.price+', kamu punya '+(AG.gem||0)+'.');return}
-  AG.exp=AG.exp||{};AG.exp[id]=1;gemAdd(-x.price,true);asave();adClose();gainT('Ekspansi dibuka: '+x.n);
+  AG.exp=AG.exp||{};AG.exp[id]=1;gemAdd(-x.price,true);asave();adClose();gainT('−'+x.price+' 💎');
   expUnmark();try{if(typeof pathLock==='function')pathLock()}catch(e){}try{if(S&&typeof refreshTab==='function')refreshTab()}catch(e){}
   if(document.getElementById('gmExp'))gmRender('exp');
 }
@@ -27192,10 +27188,504 @@ Object.assign(DBGA,{
 const PKE=[[/^paket|membuka semua|terbuka sekaligus/i,'🎁'],[/setelah pensiun/i,'🏁'],[/turnamen|olimpiade|juara|penghargaan|podium/i,'🏆'],[/pelatih|kursus|pelatihan/i,'🧑‍🏫'],[/agen rahasia|sandi|penyamaran|operasi|intelijen/i,'🕵️'],[/agen|transfer|kontrak|royalti|penerbit/i,'📝'],[/esport|game/i,'🎮'],[/racing|balap|karting/i,'🏎️'],[/atlet|olahraga|cabang|klub/i,'🏅'],[/aktor|film|audisi|figuran/i,'🎬'],[/musik|lagu|album|konser|rekaman|alat/i,'🎵'],[/buku|menulis/i,'📚'],[/influencer|media sosial|akun|pengikut|kolaborasi/i,'📱'],[/monetisasi|penghasilan|pendapatan|sewa|keuntungan|uang/i,'💰'],[/properti|rumah|tanah|ruko/i,'🏠'],[/kebun binatang|hewan|satwa/i,'🦁'],[/asn|polri|tni|pangkat|golongan|pensiun|seragam|abdi/i,'🎖️'],[/astronot|luar angkasa/i,'🚀'],[/politik|partai|kampanye|jabatan|pidato/i,'🏛️'],[/usaha|toko|kaki lima|bisnis|franchise|pemasaran/i,'🏪'],[/mafia|jalanan|geng|wilayah|sekte|ritual|pengikut ajaran|bandar|jaringan/i,'🕶️'],[/judi|kasino|taruhan/i,'🎰'],[/saham|obligasi|reksa|kripto|portofolio|penasihat/i,'📈'],[/vip|elite|perkumpulan|berpengaruh/i,'🥂'],[/pesawat/i,'✈️'],[/kapal/i,'🛥️'],[/mancing|burung/i,'🎣'],[/berkemah|mendaki/i,'⛺'],[/gua|snorkeling|off-road/i,'🧭'],[/lelang|antik|museum|pasar hitam|gudang/i,'🔨'],[/latar|istana|keluarga|keabadian|rapalan|jamu|gaib/i,'👑'],[/syarat|pencapaian/i,'🔓'],[/paket|sekaligus|hemat|terbuka/i,'🎁'],[/risiko|polisi|penjara|hukum|ketahuan/i,'⚠️']];
 const pkEm=(t,d)=>{for(const [r,e] of PKE)if(r.test(t))return e;return d};
 {const _a=expAd;expAd=function(id,msg){_a(id,msg);const d=document.getElementById('expAd'),x=EXPI(id);if(!d||!x)return;
-  d.querySelectorAll('.ad-b li').forEach(li=>{const t=li.textContent;li.innerHTML='<span class="pk-e" aria-hidden="true">'+pkEm(t,x.e)+'</span>'+esc(t)});
+  d.querySelectorAll('.ad-b li').forEach(li=>{const t=li.textContent;li.innerHTML='<span class="pk-t">'+esc(t)+'</span><span class="pk-e" aria-hidden="true">'+pkEm(t,x.e)+'</span>'});
   const pk=d.querySelector('.ad-pk');if(pk){const b=pk.querySelector('button'),n=pk.querySelector('b').textContent.replace('🎁','').trim();
     const nb=document.createElement('button');nb.type='button';nb.className='btn ghost ad-pkb';nb.dataset.ad='buy';nb.dataset.i=b.dataset.i;nb.textContent='🎁 Beli paket '+n+' · '+b.textContent.replace(/.*·\s*/,'');pk.replaceWith(nb)}}}
-{const st=document.createElement('style');st.textContent='.ad-b li::before{content:none!important}.ad-b li{padding-left:34px!important}.pk-e{position:absolute;left:2px;top:5px;font-size:18px;line-height:1.3}.ad-pkb{margin-top:8px}';document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent='.ad-b li{display:flex;align-items:flex-start;gap:8px;padding-left:26px!important}.pk-t{flex:1;min-width:0}.pk-e{flex:none;font-size:18px;line-height:1.3}.ad-pkb{margin-top:8px}';document.head.appendChild(st)}
+
+/* ===================== v138: hub lelang dan koleksi, daftar dipotong ===================== */
+Object.assign(HUBA,{
+ hub_lelang:{t:'Lelang',m:[['lelang_reg','🔨','Lelang rakyat',()=>'Barang antik dan unik.'],['lelang_lux','🏛️','Balai lelang elit',()=>'Barang langka bernilai tinggi.'],['gudang','📦','Lelang gudang',()=>'Tawar isi gudang tanpa tahu isinya.']]},
+ hub_koleksi:{t:'Koleksi',m:[['curio','🕰️','Toko barang antik',()=>'Pusaka dan barang unik dari berbagai zaman.'],['gelap','🕶️','Pasar hitam (pasar gelap)',()=>'Pedagang barang terlarang yang bekerja diam-diam.'],['museum','🏛️','Museum pribadi',()=>'Pamerkan koleksimu dan dapatkan pemasukan.'],['koleksi','🗃️','Ringkasan koleksi',()=>'Jumlah, nilai, dan progres koleksimu.']]}
+});
+Object.assign(AT,{hub_lelang:'Lelang',hub_koleksi:'Koleksi dan barang langka'});
+Object.assign(AVX,{hub_lelang:'lelang',hub_koleksi:'lelang'});
+const MLK={lelang_reg:5,lelang_lux:5,curio:4,gelap:4,gudang:5};
+let mlOpen={};
+function mlTrim(h,keep,key){
+  const t=document.createElement('template');t.innerHTML=h;
+  const it=[...t.content.children].filter(e=>e.matches('.opt,.row'));
+  if(it.length<=keep+1)return h;
+  const d=document.createElement('details');d.className='mlist';d.dataset.k=key;if(mlOpen[key])d.open=true;
+  const s=document.createElement('summary');s.textContent='Lihat '+(it.length-keep)+' lainnya';d.appendChild(s);
+  it.slice(keep).forEach(e=>d.appendChild(e));
+  it[keep-1].after(d);
+  const w=document.createElement('div');w.appendChild(t.content);return w.innerHTML;
+}
+{const _r=asetRouter;asetRouter=function(){
+  if(asetView==='hub_lelang')return HUBA.hub_lelang.m.map(x=>x[0]==='gudang'?gudangRow81():optA(x[0],x[1],x[2],x[3]())).join('');
+  const h=_r(),k=MLK[asetView];return k&&typeof h==='string'?mlTrim(h,k,asetView):h}}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('mlist'))mlOpen[d.dataset.k]=d.open},true);
+{const st=document.createElement('style');st.textContent='.mlist{margin:6px 0}.mlist>summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;padding:12px;border:1.5px solid var(--line);border-radius:12px;color:var(--blue);background:var(--card);margin:8px 0}.mlist>summary::-webkit-details-marker{display:none}.mlist[open]>summary{margin-bottom:0}';document.head.appendChild(st)}
+
+/* ===================== v138: Produser musik 2.0 ===================== */
+const PDS=[['Kamar rekaman rumahan',0,0,0],['Studio kecil',150e6,3,8e6],['Studio profesional',600e6,7,30e6],['Studio besar',2.5e9,12,110e6],['Studio legendaris',9e9,18,320e6]];
+const PDT=[['eng','🎧','Teknisi rekaman','Merapikan hasil rekaman.',36e6],['arr','🎹','Penata musik','Menggarap aransemen lagu.',48e6],['pr','📣','Manajer promosi','Mengurus radio dan media.',54e6]];
+const pdx=()=>{const p=S.prd;if(!p)return null;if(!p.x)p.x={std:0,eng:0,arr:0,pr:0,lb:null,n1:0,t10:0,aw:0,alb:0,pl:0};return p.x};
+const pdqb=()=>{const X=pdx();return PDS[X.std][2]+(X.eng?3:0)+(X.arr?4:0)};
+const pdSal=(t,X)=>Math.round(t[4]*(1+X.std*.4)/1e5)*1e5;
+const pdNoMoney=(k,price)=>{mzUndo(k);out('Uangmu belum cukup. Biayanya '+rp(price)+'.','plain');mzDone()};
+Object.assign(mzFmt,{pdpro:rp,pdlbs:rp});
+Object.assign(IE,{pdlatih:'🎤',pdalbum:'💿',pdteken:'🏷️'});
+Object.assign(JT,{pdstd:'Studio dan staf',pdlbl:'Label musik'});
+Object.assign(OKBACK,{pdstd:'prd',pdlbl:'prd'});
+function pdStdHTML(){
+  const p=S.prd,X=pdx(),s=PDS[X.std];
+  let h=`<div class="cur"><h3>🏢 ${s[0]}</h3><p>Biaya tahunan ${rp(s[3]+PDT.reduce((a,t)=>a+(X[t[0]]?pdSal(t,X):0),0))}</p>${bzW('Mutu rekaman',Math.min(100,pdqb()*4),'var(--s2)')}</div>`;
+  h+='<h4 class="grp-h">🏗️ Studio</h4>';
+  h+=X.std<4?mzRow('Tingkatkan studio',PDS[X.std+1][0]+' · '+rp(PDS[X.std+1][1]),'pdup','Bangun','🏗️'):'<div class="row"><span class="em" aria-hidden="true">🏆</span><div class="rt"><h3>Studio tertinggi</h3><p>Tidak ada yang lebih megah.</p></div></div>';
+  h+='<h4 class="grp-h">👥 Staf</h4>'+PDT.map(t=>mzRow(t[2],t[3]+' '+rp(pdSal(t,X))+' per tahun.','pdstf',X[t[0]]?'Pecat':'Rekrut',t[1],'','',`data-id="${t[0]}"`).replace('data-k="pdstf"  ','data-k="pdstf" ')).join('');
+  return h;
+}
+function pdLblHTML(){
+  const p=S.prd,X=pdx(),b=X.lb;
+  if(!b)return '<div class="cur"><h3>🏷️ Labelmu sendiri</h3><p>Teken artis binaanmu dan nikmati hasil karya mereka.</p></div>'+mzRow('Dirikan label','Biaya '+rp(1.2e9)+'.','pdlbf','Dirikan','🏷️');
+  const sg=p.cl.filter(c=>c.sg);
+  let h=`<div class="cur"><h3>🏷️ ${esc(b.n)}</h3><p>${sg.length} artis diteken</p>${bzW('Reputasi label',b.rep,'var(--s3)')}</div>`;
+  h+=mzRow('Promosikan label','Iklan, festival, dan pemutaran radio.','pdlbp','Atur','📢');
+  h+=sg.length?sg.map(c=>`<div class="row"><span class="em" aria-hidden="true">🎤</span><div class="rt"><h3>${esc(c.name)}</h3><p>Ketenaran ${c.fame} · ${esc(c.genre)}</p></div></div>`).join(''):'<p class="note">Belum ada artis yang diteken. Buka Artis binaan untuk meneken seseorang.</p>';
+  return h;
+}
+function pdHitHTML2(){
+  const p=S.prd,X=pdx();if(!p.hits.length)return '<p class="note">Belum ada proyek.</p>';
+  const rows=p.hits.slice().reverse().map(h=>`<div class="row"><span class="em" aria-hidden="true">${h.k==='alb'?'💿':h.pk===1?'🥇':h.pk<=10?'🏆':h.q>=70?'📀':h.q>=45?'🎵':'📉'}</span><div class="rt"><h3>${esc(h.n)}</h3><p>${esc(h.a)} · umur ${h.y} · ${h.q>=88?'Hit besar':h.q>=70?'Hit':h.q>=45?'Lumayan':'Gagal'}${h.pk&&h.pk<=40?' · puncak #'+h.pk:''}${h.roy>0?' · royalti '+rp(h.roy)+' per tahun':''}</p></div></div>`).join('');
+  return `<div class="cur"><h3>📊 Tangga lagu</h3><p>${X.n1} nomor satu · ${X.t10} masuk sepuluh besar · ${X.alb} album</p></div>`+rows;
+}
+function pdClHTML2(){
+  const p=S.prd,X=pdx();if(!p.cl.length)return '<p class="note">Belum ada artis binaan. Cari artis berbakat dulu.</p>';
+  return p.cl.map(x=>{pdMeta(x);if(x.sg)x.meta+=' · Dalam labelmu';return pRow('prd',x,[['ngobrol','Ngobrol'],['makan','Ajak makan siang',40e3],['pdgarap','Garap lagu'],['pdlatih','Latih bakat'],['pdalbum','Rilis album'],X.lb&&!x.sg?['pdteken','Teken di labelmu']:null,['pdputus','Putus kerja sama']].filter(Boolean))}).join('');
+}
+Object.assign(mzViews,{pdstd:pdStdHTML,pdlbl:pdLblHTML,pdhit:pdHitHTML2,pdcl:pdClHTML2});
+{const _h=mzViews.prd;mzViews.prd=function(){let h=_h();if(!S.prd||S.age<18)return h;const X=pdx(),i=h.indexOf('data-v="pdhit"');if(i<0)return h;const j=h.indexOf('</button>',i)+9;
+  const n=PDT.filter(t=>X[t[0]]).length;
+  return h.slice(0,j)+optE('pdstd','🏢','Studio dan staf',PDS[X.std][0]+' · '+n+' staf')+optE('pdlbl','🏷️','Label musik',X.lb?X.lb.n:'Belum punya label')+h.slice(j)}}
+Object.assign(MZA,{
+ pdup:d=>{const p=S.prd,X=pdx();if(!p||X.std>=4)return;popT='Tingkatkan studio';
+  if(!mzOnce('pdup','Tingkatkan studio','Kamu sudah membangun studio tahun ini.'))return mzDone();
+  const c=PDS[X.std+1][1];if(S.money<c)return pdNoMoney('pdup',c);
+  X.std++;out('Pembangunan selesai. Kamu kini punya '+PDS[X.std][0].toLowerCase()+'.','key',{money:-c,bahagia:5});mzDone()},
+ pdstf:d=>{const p=S.prd,X=pdx(),t=PDT.find(q=>q[0]===d.id);if(!p||!t)return;popT=t[2];
+  if(!mzOnce('pdst'+t[0],t[2],'Kamu sudah mengurus staf ini tahun ini.'))return mzDone();
+  if(X[t[0]]){X[t[0]]=0;out(t[2]+' diberhentikan.','plain',{bahagia:-1})}else{X[t[0]]=1;out(t[2]+' bergabung dengan timmu.','good',{bahagia:2})}mzDone()},
+ pdlbf:d=>{const p=S.prd,X=pdx();if(!p||X.lb)return;popT='Dirikan label';
+  if(p.lvl<3){out('Kamu belum cukup dikenal untuk membuka label. Capailah jabatan produser senior dulu.','plain');return}
+  if(!mzOnce('pdlbf','Dirikan label','Kamu sudah mengurus label tahun ini.'))return mzDone();
+  const c=1.2e9;if(S.money<c)return pdNoMoney('pdlbf',c);
+  X.lb={n:pick(['Nada','Irama','Gema','Swara','Kidung'])+' '+pick(['Records','Musik','Entertainment','Nusantara']),rep:15};aflag('pdlbl');
+  out('Kamu mendirikan label '+X.lb.n+'.','key',{money:-c,bahagia:8});mzDone()},
+ pdlbp:d=>{const X=pdx();if(!X||!X.lb)return;MZD={pdlbs:100e6};
+  mzSheet('📢 Promosikan label',mzSl('💵','Anggaran promosi','pdlbs',20e6,400e6,10e6,100e6,'')+`<button class="choice" data-a="mz" data-k="pdlbg"><span class="ltr">A.</span><span>Jalankan promosi</span></button>`)},
+ pdlbg:d=>{const X=pdx();if(!X||!X.lb)return;closeSheet();popT='Promosikan label';
+  if(!mzOnce('pdlbp','Promosikan label','Kamu sudah mempromosikan label tahun ini.'))return mzDone();
+  const c=MZD.pdlbs||100e6;if(S.money<c)return pdNoMoney('pdlbp',c);
+  const g=Math.min(20,Math.max(1,Math.round(c/20e6)));X.lb.rep=clamp(X.lb.rep+g);
+  out('Kampanye label berjalan. Reputasi '+X.lb.n+' naik '+g+' poin.','good',{money:-c,bahagia:2});mzDone()}
+});
+{const _p=MZA.pw;MZA.pw=function(d){_p(d);const b=sBody.querySelector('[data-k="pgo"]');if(!b)return;MZD.pdpro=0;
+  b.insertAdjacentHTML('beforebegin',mzSl('📣','Anggaran promosi','pdpro',0,MZD.mx,1e6,0,''))}}
+MZA.pgo=function(d){
+  const p=S.prd,x=p&&p.cl.find(y=>y.id===MZD.cid);if(!x)return;closeSheet();popT='Garap lagu';
+  if(!mzOnce('pdg'+x.id,'Garap lagu','Kamu sudah menggarap lagu untuk '+x.short+' tahun ini.'))return mzDone();
+  const X=pdx(),bud=MZD.pdbud,mx=MZD.mx,pro=MZD.pdpro||0,nm=(MZD.nm||'').trim()||'Tanpa Judul';
+  if(S.money<pro)return pdNoMoney('pdg'+x.id,pro);
+  const q=clamp(Math.round(p.sk*.45+x.tal*.3+(bud/mx)*20+rnd(-10,12)+pdqb()));
+  const fee=Math.round((6e6*(p.lvl+1)+bud*.12)/1e5)*1e5;
+  const score=q+(pro/mx)*14+(X.pr?8:0)+x.fame*.08,pk=Math.max(1,Math.round(101-score));
+  x.fame=clamp(x.fame+Math.round(q/15));x.bond=clamp(x.bond+3);p.act=1;
+  const roy=q>=88?Math.round(fee*1.2/1e5)*1e5:q>=70?Math.round(fee*.6/1e5)*1e5:q>=45?Math.round(fee*.15/1e5)*1e5:0;
+  p.hits.push({n:nm,a:x.name,q,y:S.age,roy,pk});
+  const ch=pk<=40?' Debut di posisi #'+pk+' tangga lagu.':' Lagu itu tidak masuk tangga lagu.';
+  if(pk<=40)p.rep=clamp(p.rep+1);if(pk<=10){X.t10++;p.rep=clamp(p.rep+2);if(X.t10>=3)aflag('pdt10')}if(pk===1){X.n1++;p.rep=clamp(p.rep+3);aflag('pdn1')}
+  const mn=fee-pro;
+  if(q>=88){p.rep=clamp(p.rep+8);p.big=(p.big||0)+1;out('"'+nm+'" garapanmu bersama '+x.short+' meledak! Kamu menerima '+rp(fee)+'.'+ch,'good',{money:mn,bahagia:7})}
+  else if(q>=70){p.rep=clamp(p.rep+4);out('"'+nm+'" menjadi hit. Kamu menerima '+rp(fee)+'.'+ch,'good',{money:mn,bahagia:4})}
+  else if(q>=45){p.rep=clamp(p.rep+1);out('"'+nm+'" diterima cukup baik. Kamu menerima '+rp(fee)+'.'+ch,'plain',{money:mn,bahagia:1})}
+  else{p.rep=clamp(p.rep-3);out('"'+nm+'" gagal di pasaran. Atasanmu tidak senang.'+ch,'bad',{money:Math.round(fee/2)-pro,bahagia:-3})}
+  mzDone();
+};
+const PDA={
+ pdlatih:x=>{const p=S.prd;popT='Latih bakat';
+  if(!mzOnce('pdl'+x.id,'Latih bakat','Kamu sudah melatih '+x.short+' tahun ini.'))return mzDone();
+  const c=4e6*(p.lvl+1);if(S.money<c)return pdNoMoney('pdl'+x.id,c);
+  const g=rnd(2,5);x.tal=clamp(x.tal+g);x.bond=clamp(x.bond+2);out('Kamu mendatangkan pelatih vokal untuk '+x.short+'. Bakatnya naik '+g+' poin.','good',{money:-c,bahagia:1});mzDone()},
+ pdalbum:x=>{const p=S.prd,X=pdx();popT='Rilis album';
+  if(x.fame<15){out(x.short+' belum cukup dikenal untuk merilis album. Garap beberapa lagu dulu.','plain');return}
+  if(x.la!=null&&S.age-x.la<2){out('Album terakhir '+x.short+' baru dirilis. Beri waktu dua tahun.','plain');return}
+  if(!mzOnce('pda'+x.id,'Rilis album','Kamu sudah mengurus album untuk '+x.short+' tahun ini.'))return mzDone();
+  const c=60e6*(p.lvl+1);if(S.money<c)return pdNoMoney('pda'+x.id,c);
+  const q=clamp(Math.round(p.sk*.35+x.tal*.35+x.fame*.15+pdqb()+10+rnd(-12,12))),u=Math.round(q/100*Math.pow(x.fame+10,1.6)*180*(.8+Math.random()*.4));
+  const rev=Math.round(u*(x.sg?10e3:4e3)/1e5)*1e5,nm=pick(MZAL1)+' '+pick(MZAL2);
+  x.la=S.age;x.fame=clamp(x.fame+Math.round(q/12));x.bond=clamp(x.bond+3);X.alb++;p.act=1;
+  p.hits.push({n:nm,a:x.name,q,y:S.age,roy:0,k:'alb',pk:Math.max(1,Math.round(101-q-(X.pr?8:0)))});
+  if(q>=80){p.rep=clamp(p.rep+5);aflag('pdalb')}else if(q>=60)p.rep=clamp(p.rep+2);else if(q<40)p.rep=clamp(p.rep-2);
+  out('Album "'+nm+'" milik '+x.short+' terjual '+u.toLocaleString('id-ID')+' keping. '+(q>=80?'Para kritikus memujinya.':q>=55?'Sambutannya cukup baik.':'Penjualannya lesu.')+' Bagianmu '+rp(rev)+'.',q>=55?'good':'bad',{money:rev-c,bahagia:q>=55?5:-2});mzDone()},
+ pdteken:x=>{popT='Teken artis';x.sg=1;x.bond=clamp(x.bond+5);out(x.name+' menandatangani kontrak dengan '+pdx().lb.n+'.','good',{bahagia:2});mzDone()}
+};
+{const _d=doP;doP=function(d){
+  if(d.g==='prd'&&S.prd&&PDA[d.k]){const x=S.prd.cl.find(y=>y.id===d.id);if(x){PDA[d.k](x);return}}
+  return _d(d)}}
+yearHook(()=>{const p=S.prd;if(!p||!S.alive)return;const X=pdx();
+  let c=PDS[X.std][3];PDT.forEach(t=>{if(X[t[0]])c+=pdSal(t,X)});
+  if(c){S.money-=c;L('Biaya studio dan staf tahun ini '+rp(c)+'.','money')}
+  if(X.lb){const sg=p.cl.filter(q=>q.sg);let inc=-30e6;
+    sg.forEach(q=>{inc+=Math.round((q.fame*1.2e6+q.tal*.15e6)*(1+X.lb.rep/150)/1e5)*1e5-18e6});
+    X.lb.rep=clamp(X.lb.rep+sg.filter(q=>q.fame>=50).length-1);
+    S.money+=inc;L((inc>=0?'Label '+X.lb.n+' menghasilkan ':'Label '+X.lb.n+' merugi ')+rp(Math.abs(inc))+' tahun ini.','money')}
+  if(p.cl.some(q=>q.fame>=85))aflag('pdstar');
+  p.cl.forEach(q=>{if(q.sg)q.bond=clamp(q.bond+1)})});
+function pdEv(){const p=S.prd;if(!p||S.age<18||S.prison||Math.random()>.1)return null;const X=pdx(),cl=p.cl;
+  const L1=[];
+  if(p.rep>=35&&S.age-X.pl>=3)L1.push(()=>{X.pl=S.age;return {id:'pd_award',min:0,max:200,w:1,t:'Nominasi Anugerah Musik',x:'Namamu masuk nominasi produser terbaik tahun ini.',c:[
+    ['Hadiri malam penghargaan',()=>{if(Math.random()<.35+p.rep/200){const g=50e6*(p.lvl+1);X.aw++;p.rep=clamp(p.rep+8);aflag('pdaw');out('Namamu dibacakan sebagai produser terbaik!','key',{money:g,bahagia:9})}else{p.rep=clamp(p.rep+1);out('Penghargaan jatuh ke orang lain, tetapi kamu pulang membawa banyak relasi baru.','plain',{bahagia:1})}}],
+    ['Lewatkan acaranya',()=>out('Kamu memilih tinggal di studio.','plain',{bahagia:0})]]}});
+  if(p.hits.length>=2)L1.push(()=>({id:'pd_plagiat',min:0,max:200,w:1,t:'Tuduhan Plagiat',x:'Seorang musisi menuduh salah satu lagu garapanmu menjiplak karyanya.',c:[
+    ['Bantah di media',()=>{if(Math.random()<.5){p.rep=clamp(p.rep+2);out('Bantahanmu meyakinkan publik.','good',{bahagia:2})}else{p.rep=clamp(p.rep-6);out('Bantahanmu runtuh setelah bukti dibuka.','bad',{money:-100e6,bahagia:-5})}}],
+    ['Bayar damai',()=>{p.rep=clamp(p.rep-1);out('Kasusnya selesai diam-diam dengan uang damai.','plain',{money:-80e6*(p.lvl+1),bahagia:-2})}]]}));
+  const lv=cl.filter(q=>q.fame>=40&&q.bond<55&&!q.sg);
+  if(lv.length)L1.push(()=>{const q=pick(lv);return {id:'pd_pindah',min:0,max:200,w:1,t:q.short+' Ingin Pindah',x:q.name+' mendapat tawaran dari label lain dan mulai ragu bertahan denganmu.',c:[
+    ['Naikkan bagi hasilnya',()=>{q.bond=clamp(q.bond+15);out(q.short+' setuju bertahan.','good',{money:-30e6,bahagia:1})}],
+    ['Biarkan pergi',()=>{p.cl=p.cl.filter(y=>y!==q);p.rep=clamp(p.rep-2);out(q.name+' pindah ke label lain.','bad',{bahagia:-3})}]]}});
+  if(cl.length)L1.push(()=>{const q=pick(cl);return {id:'pd_viral',min:0,max:200,w:1,t:'Lagu Viral',x:'Lagu lama '+q.name+' mendadak viral di media sosial.',c:[
+    ['Rilis ulang secepatnya',()=>{q.fame=clamp(q.fame+8);const g=Math.round((10e6+q.fame*.8e6)/1e5)*1e5;out('Rilis ulang itu menyedot jutaan pendengar.','good',{money:g-10e6,bahagia:4})}],
+    ['Biarkan mengalir sendiri',()=>{q.fame=clamp(q.fame+3);out('Popularitasnya naik sedikit, lalu mereda.','plain',{bahagia:1})}]]}});
+  if(p.rep>=30)L1.push(()=>({id:'pd_film',min:0,max:200,w:1,t:'Tawaran Musik Film',x:'Rumah produksi film meminta kamu menggarap musik latar proyek besar.',c:[
+    ['Terima tawarannya',()=>{p.rep=clamp(p.rep+3);out('Musik filmnya digarap larut malam, tetapi hasilnya memuaskan.','good',{money:80e6*(p.lvl+1),bahagia:-1})}],
+    ['Tolak dengan sopan',()=>out('Kamu fokus pada artis binaanmu.','plain',{bahagia:0})]]}));
+  return L1.length?pick(L1)():null}
+Object.assign(EVE,{pd_award:'🏆',pd_plagiat:'⚖️',pd_pindah:'🚪',pd_viral:'📱',pd_film:'🎬'});
+{const _pe=pickEvent;pickEvent=function(){return pdEv()||_pe()}}
+{const _b=back77;back77=function(){if(tab==='job'&&(jobView==='pdstd'||jobView==='pdlbl')){jobView='prd';showTab('job',false);return true}return _b()}}
+JTUT.prd=(JTUT.prd||'')+' Studio dan staf menaikkan mutu rekaman, tetapi memakan biaya tiap tahun. Setiap lagu garapan masuk tangga lagu, dan anggaran promosi membantunya naik. Artis bisa dilatih dan dibantu merilis album. Setelah menjadi produser senior kamu bisa mendirikan label sendiri dan meneken artis binaan.';
+JTUT.pdstd='Tingkatkan studio untuk mutu rekaman yang lebih baik. Staf membantu kualitas dan promosi, dan gajinya dibayar tiap tahun.';
+JTUT.pdlbl='Label sendiri menghasilkan uang dari artis yang kamu teken. Reputasi label naik lewat promosi dan artis yang terkenal.';
+[['Musik','🏢','Studio impian','Memiliki studio legendaris.',()=>!!S.prd&&!!S.prd.x&&S.prd.x.std>=4,4],
+ ['Musik','🥇','Nomor satu','Lagu garapanmu menduduki puncak tangga lagu.',()=>aF('pdn1'),4],
+ ['Musik','🔟','Langganan sepuluh besar','Tiga lagu garapanmu masuk sepuluh besar.',()=>aF('pdt10'),3],
+ ['Musik','🏷️','Bos label','Mendirikan label musik sendiri.',()=>aF('pdlbl'),3],
+ ['Musik','🌟','Pencetak bintang','Artis binaanmu mencapai ketenaran 85.',()=>aF('pdstar'),4],
+ ['Musik','🎼','Produser terbaik','Memenangkan penghargaan produser terbaik.',()=>aF('pdaw'),4],
+ ['Musik','💿','Album gemilang','Merilis album artis binaan yang dipuji kritikus.',()=>aF('pdalb'),3]].forEach(x=>ACH.push(x));
+{const _d=dbgHTML;dbgHTML=function(){let h=_d();if(dbgT!=='fit')return h;return h.replace('<h4 class="grp-h">Pencapaian</h4>','<h4 class="grp-h">Produser 2.0</h4><div class="dbg-g">'+dB('pdrep','Reputasi 100')+dB('pdstd','Studio terbaik')+dB('pdart','Tiga artis bintang')+dB('pdlb','Dirikan label')+dB('pdrs','Reset tahunan produser')+'</div><h4 class="grp-h">Pencapaian</h4>')}}
+Object.assign(DBGA,{
+ pdrep:()=>{if(S.prd){S.prd.rep=100;S.prd.lvl=4;S.prd.sk=100;dbgApply()}else dbgMsg('Jadi produser dulu.')},
+ pdstd:()=>{if(S.prd){pdx().std=4;PDT.forEach(t=>pdx()[t[0]]=1);dbgApply()}else dbgMsg('Jadi produser dulu.')},
+ pdart:()=>{if(S.prd){for(let i=0;i<3&&S.prd.cl.length<6;i++){const a=pdMkCl();a.fame=88;a.tal=90;S.prd.cl.push(a)}dbgApply()}else dbgMsg('Jadi produser dulu.')},
+ pdlb:()=>{if(S.prd){pdx().lb={n:'Nada Records',rep:40};aflag('pdlbl');dbgApply()}else dbgMsg('Jadi produser dulu.')},
+ pdrs:()=>{Object.keys(S.done).forEach(q=>{if(/^pd/.test(q))delete S.done[q]});dbgApply()}
+});
+
+/* ===================== v138: chatbot (tombol di menu, saran ketik, bantuan publik) ===================== */
+HM54.chatbot=()=>dbgOpen();
+{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">',i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="chatbot">🖥️ Konsol</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
+const CH_AL={usaha:['usaha','bisnis','kaki lima'],prop:['properti','bisnis properti'],zoo:['kebun binatang','zoo'],abdi:['abdi negara','asn','pns','polri','tni'],astro:['astronot'],politik:['politik','politisi'],spy:['agen','agensi','spy','intelijen'],akt:['aktor','akting'],mus:['musisi','musik'],prd:['produser','produser musik'],pen:['penulis','penulis buku'],infl:['influencer','kreator','media sosial'],ath:['atlet'],es:['esport','e-sport'],rc:['racing','balap'],maf:['mafia'],dlr:['bandar','dealer'],sh:['jalanan'],cult:['sekte'],bj:['bandar judi','judi','kasino'],
+ lelang:['lelang','koleksi','museum'],invest:['investasi','saham'],elite:['elite'],alam:['alam','alam terbuka']};
+const CH_FT={invest:'Aset › Investasi',elite:'Aktivitas › Aktivitas elite, dan Aset › Kendaraan (pesawat dan kapal)',alam:'Aktivitas › Alam terbuka',lelang:'Aset › Lelang dan Koleksi'};
+const CH_GEN=['help','ekspansi','latar','gems','level','tugas','toko','kode','tips','mulai'];
+const CH_ALL=()=>{const a=[];Object.keys(CH_AL).forEach(k=>CH_AL[k].forEach(n=>a.push([n,k])));return a};
+function chSection(k){const s=JSEC.find(x=>x[2].includes(k));return s?s[1]:null}
+function chTopic(k){
+  const career=!!CBL[k],id=career?'c_'+k:k,x=EXPI(id);if(!x)return null;
+  const own=expOwn(id),[d,l]=exdOf(x),L=[];
+  L.push(x.e+' '+x.n+'\n'+d);
+  if(own)L.push('Status: sudah terbuka.');
+  else{let p='Harga: '+x.price+' 💎.';if(career&&x.pack){const pk=EXPI(x.pack);p+=' Paket '+pk.n+' ('+pk.price+' 💎) membuka semua karier sejenis.'}L.push(p)}
+  L.push('Beli di: Toko › tab Ekspansi, atau ketuk barisnya yang berlabel Ekspansi.');
+  if(career){const s=chSection(k);L.push('Tempatnya: tab Pekerjaan'+(s?' › '+s:'')+'.')}
+  else if(CH_FT[k])L.push('Tempatnya: '+CH_FT[k]+'.');
+  L.push('Isinya:\n'+l.filter(t=>!/^Paket /.test(t)).slice(0,5).map(t=>'• '+t).join('\n'));
+  if(JTUT[k]&&career)L.push('Tombol Tutorial di dalam karier menjelaskan caranya.');
+  return L.join('\n');
+}
+const CH_HELP='Perintah yang bisa kamu ketik:\n• Karier: mafia, aktor, musisi, produser, influencer, penulis, atlet, esport, racing, astronot, politik, abdi negara, agen, usaha, properti, zoo, sekte, bandar, bandar judi\n• Fitur: lelang, investasi, elite, alam, ekspansi, latar\n• Umum: gems, level, tugas, toko, kode, tips, mulai';
+{const _h=chatHelp;chatHelp=function(q){
+  q=(q||'').trim().toLowerCase();
+  if(q==='help'||q==='?'||q==='bantuan'||q==='perintah')return CH_HELP;
+  if(q==='ekspansi')return 'Ekspansi dibuka dengan gems di Toko, tab Ekspansi. Ada karier spesial, paket karier, dan fitur seperti lelang, investasi, gaya elite, dan alam. Ketik nama kariernya untuk melihat detail.';
+  if(q==='latar')return 'Latar spesial dibuka lewat pencapaian tertentu, lalu dibeli dengan gems di Toko › tab Ekspansi. Latar dipilih saat membuat hidup baru.';
+  const all=CH_ALL();let m=all.find(a=>a[0]===q);
+  if(!m&&q.length>=3)m=all.find(a=>a[0].startsWith(q));
+  if(m){const t=chTopic(m[1]);if(t)return t}
+  return _h(q)}}
+{const _c=chatCmd;chatCmd=function(raw){if(raw.trim().toLowerCase()==='aksi')return 'Aksi untuk "jalankan AKSI":\n'+Object.keys(DBGA).join(', ');const t=raw.trim().split(/\s+/);if(t.length===1&&['toko','tugas','harian','kode','ekspansi','latar','kunci'].includes(t[0].toLowerCase())&&t[0].toLowerCase()!=='kunci')return null;return _c(raw)}}
+function chSuggest(v){
+  v=(v||'').trim().toLowerCase();
+  const pub=['help'].concat(CH_ALL().map(a=>a[0]),CH_GEN.slice(1));
+  const seen=new Set(),uniq=pub.filter(x=>!seen.has(x)&&seen.add(x));
+  if(!v)return ['help','mafia','influencer','produser','astronot','lelang','investasi','alam','gems','tugas','toko'];
+  return uniq.filter(x=>x!==v&&x.includes(v)).sort((a,b)=>(b.startsWith(v)-a.startsWith(v))).slice(0,8);
+}
+function chSgHTML(v){return chSuggest(v).map(x=>`<button type="button" class="ch-sgb" data-chat="sg" data-q="${esc(x)}">${esc(x)}</button>`).join('')}
+{const _ch=chatHTML;chatHTML=function(){const h=_ch(),i=h.indexOf('<div class="ch-in">');return i<0?h:h.slice(0,i)+'<div class="ch-sg" id="chSg">'+chSgHTML('')+'</div>'+h.slice(i)}}
+sBody.addEventListener('click',e=>{const b=e.target instanceof Element&&e.target.closest('[data-chat="sg"]');if(!b)return;e.preventDefault();const i=document.getElementById('chIn');if(i){i.value=b.dataset.q;chatSend()}const s=document.getElementById('chSg');if(s)s.innerHTML=chSgHTML('')});
+sBody.addEventListener('input',e=>{if(e.target&&e.target.id==='chIn'){const s=document.getElementById('chSg');if(s)s.innerHTML=chSgHTML(e.target.value)}});
+{const st=document.createElement('style');st.textContent='.ch-sg{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;margin-top:6px;scrollbar-width:none}.ch-sg::-webkit-scrollbar{display:none}.ch-sgb{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}.ch-sg:empty{display:none}.ch-in{margin-top:4px!important}';document.head.appendChild(st)}
+{const _s=chatSend;chatSend=function(){_s();const s=document.getElementById('chSg');if(s)s.innerHTML=chSgHTML('')}}
+
+/* ===================== v139: konsol polos, kata kunci membuka panel debug ===================== */
+const DBG_KEY='lik335!553';
+let dbgOn=false,dbgBusy=0,csLog=[],dbgCl=[],dbgSnap=null,dbgQ='';
+const csLines=a=>a.map(t=>`<div${t.startsWith('> ')?' class="u"':''}>${esc(t)}</div>`).join('');
+function csHTML(){
+  if(!csLog.length)csLog.push('Konsol Liku-Liku v'+APP_VER,'Ketik help untuk daftar perintah.');
+  return `<div class="cs"><div class="cs-log" id="csLog">${csLines(csLog)}</div><div class="cs-in"><span aria-hidden="true">&gt;</span><input id="csIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Perintah" enterkeyhint="send"></div></div>`;
+}
+chatHTML=function(){return dbgOn?dbgHTML():csHTML()};
+function csSend(){
+  const i=document.getElementById('csIn');if(!i)return;const raw=i.value.trim();if(!raw)return;i.value='';
+  if(raw===DBG_KEY){dbgOn=true;csLog=[];menuView='dbg';showTab('menu',false);return}
+  csLog.push('> '+raw);
+  let r='';try{r=chatHelp(raw.toLowerCase())}catch(e){r=''}
+  if(!r||/^Hmm, aku belum paham/.test(r))r='Perintah tidak dikenal: '+raw+'. Ketik help.';
+  csLog.push(r);if(csLog.length>120)csLog.splice(0,csLog.length-120);
+  const l=document.getElementById('csLog');if(l){l.innerHTML=csLines(csLog);l.scrollTop=l.scrollHeight}i.focus();
+}
+function dbgCmdSend(){
+  const i=document.getElementById('dbgCi');if(!i)return;const raw=i.value.trim();if(!raw)return;i.value='';
+  dbgCl.push('> '+raw);let r=null;try{r=chatCmd(raw)}catch(e){r='Gagal: '+e.message}
+  dbgCl.push(r==null?'Perintah tidak dikenal. Ketik daftar.':r);if(dbgCl.length>150)dbgCl.splice(0,dbgCl.length-150);
+  const l=document.getElementById('dbgCl');if(l){l.innerHTML=csLines(dbgCl);l.scrollTop=l.scrollHeight}
+  const j=document.getElementById('dbgCi');if(j)j.focus();
+  setTimeout(()=>{const k=document.getElementById('dbgCi');if(k)k.focus();const l2=document.getElementById('dbgCl');if(l2)l2.scrollTop=l2.scrollHeight},120);
+}
+sBody.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target)return;if(e.target.id==='csIn'){e.preventDefault();csSend()}else if(e.target.id==='dbgCi'){e.preventDefault();dbgCmdSend()}});
+const dbgSkip=k=>k==='tab'||String(DBGA[k]).indexOf('.x')>=0||String(DBGA[k]).indexOf('dbgJump')>=0;
+function dbgAksiList(q){const ks=Object.keys(DBGA).filter(k=>!dbgSkip(k)&&(!q||k.toLowerCase().includes(q.toLowerCase())));return ks.length?'<div class="dbg-g">'+ks.map(k=>dB(k,esc(k))).join('')+'</div>':'<p class="note">Tidak ada aksi yang cocok.</p>'}
+sBody.addEventListener('input',e=>{if(e.target&&e.target.id==='dbgQ'){dbgQ=e.target.value;const l=document.getElementById('dbgAl');if(l)l.innerHTML=dbgAksiList(dbgQ)}});
+DBG_TABS.splice(DBG_TABS.length-1,0,['aksi','Aksi'],['cmd','Perintah']);
+function dbgStrip(){const s=S.stats,l=gnLvl(AG.xp||0);
+  return `<div class="dbg-st"><b>${esc(S.name||'')}</b> · ${S.age} th · ${rp(S.money)}<br>😊 ${s.bahagia} · ❤️ ${s.sehat} · 🧠 ${s.pintar} · ✨ ${s.tampang} · 💎 ${AG.gem||0} · Lv ${l.L}${S.alive?'':' · meninggal'}</div><div class="dbg-g">`+dB('snap','Simpan snapshot')+dB('snapr','Pulihkan snapshot')+'</div>'+(dbgSnap?`<p class="note">Snapshot: umur ${dbgSnap.age}, ${rp(dbgSnap.money)}.</p>`:'');
+}
+{const _d=dbgHTML;dbgHTML=function(){
+  if(!S)return '';
+  const tabs='<div class="ftabs dbg-tabs">'+DBG_TABS.map(t=>`<button type="button" class="chip${dbgT===t[0]?' on':''}" data-a="dbg" data-k="tab" data-x="${t[0]}">${t[1]}</button>`).join('')+'</div>';
+  const nt='<p class="note">Menu debug. Perubahan langsung memengaruhi save.</p>';
+  let h;
+  if(dbgT==='aksi')h=nt+tabs+`<label class="dbg-f wide"><span>Cari aksi (${Object.keys(DBGA).filter(k=>!dbgSkip(k)).length})</span><input id="dbgQ" type="search" autocomplete="off" value="${esc(dbgQ)}"></label><div id="dbgAl">${dbgAksiList(dbgQ)}</div><p class="note" id="dbgMsg">${esc(dbgLast)}</p>`;
+  else if(dbgT==='cmd'){if(!dbgCl.length)dbgCl.push('Ketik daftar untuk melihat perintah.');h=nt+tabs+`<div class="cs"><div class="cs-log" id="dbgCl">${csLines(dbgCl)}</div><div class="cs-in"><span aria-hidden="true">&gt;</span><input id="dbgCi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Perintah" enterkeyhint="send"></div></div>`}
+  else h=_d().replace('<div class="ftabs">','<div class="ftabs dbg-tabs">');
+  const i=h.indexOf('</p>');return i<0?h:h.slice(0,i+4)+dbgStrip()+h.slice(i+4)}}
+Object.assign(DBGA,{
+ snap:()=>{dbgSnap=JSON.parse(JSON.stringify(S));dbgApply()},
+ snapr:()=>{if(!dbgSnap){dbgMsg('Belum ada snapshot.');return}dbgLoad(JSON.parse(JSON.stringify(dbgSnap)));menuView='dbg';showTab('menu',false)}
+});
+const dbgUcSet=()=>{if(dbgOn&&cur&&cur.kind==='tab'&&menuView==='dbg'){dbgOn=false;csLog=[];dbgCl=[]}};sClose.addEventListener('click',dbgUcSet,true);scrim.addEventListener('click',e=>{if(e.target===scrim)dbgUcSet()},true);
+{const _o=openMM;openMM=function(){dbgOn=false;csLog=[];dbgCl=[];dbgSnap=null;return _o.apply(this,arguments)}}
+{const _n=newLife;newLife=function(){dbgOn=false;return _n.apply(this,arguments)}}
+{const st=document.createElement('style');st.textContent='.cs-log{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--chrome);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;height:48vh;overflow-y:auto;white-space:pre-wrap;word-break:break-word}.cs-log .u{opacity:.65}.cs-in{display:flex;gap:6px;align-items:center;margin-top:8px;font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}.cs-in input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.dbg-st{font-size:13px;line-height:1.6;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0}.dbg-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none}.dbg-tabs::-webkit-scrollbar{display:none}.dbg-tabs .chip{flex:none}';document.head.appendChild(st)}
+
+/* ===================== v140: Penulis buku 2.0 ===================== */
+const PNTOP=['Gramedika Pustaka','Bentang Sinar'];
+const PNAG=['Dian Prameswari','Hendra Wijaya','Sari Kusumawati','Bima Pratama','Laras Anggraini'];
+const PNSN=['Saga','Trilogi','Kronik','Semesta','Dunia'];
+const pnx=()=>{const p=S.pen;if(!p)return null;if(!p.x)p.x={ag:null,ct:{roy:1,adv:1,left:0,due:0},ser:[],pj:null,sr:(p.st&&p.st.roy)||0,ns:0};return p.x};
+const pnSer=id=>pnx().ser.find(s=>s.id===id);
+const pnIsTop=()=>!!S.pen&&PNTOP.includes(S.pen.pub);
+const pxRow=(t,p,k,lab,e,why,id)=>`<div class="row"><span class="em" aria-hidden="true">${e}</span><div class="rt"><h3>${t}</h3><p>${p}</p></div><button class="btn" data-a="pnx" data-k="${k}"${id!=null?' data-id="'+id+'"':''} ${why?'data-soft=1 data-why="'+esc(why)+'"':''}>${lab}</button></div>`;
+const pnNoMoney=c=>{out('Uangmu belum cukup. Biayanya '+rp(c)+'.','plain');pnDone()};
+Object.assign(JT,{pnpj:'Proyek buku',pnser:'Seri dan dunia cerita',pnpub:'Penerbit dan kontrak',pnag:'Agen sastra'});
+Object.assign(OKBACK,{pnpj:'pen',pnser:'pen',pnpub:'pen',pnag:'pen'});
+const PJST=['','Susun kerangka','Tulis draf','Revisi naskah','Terbitkan'];
+function pnPjHTML(){
+  const p=S.pen,X=pnx(),pj=X.pj;
+  if(!pj)return '<div class="cur"><h3>📝 Proyek buku</h3><p>Dari kerangka sampai terbit, buku yang digarap bertahap bermutu lebih tinggi.</p></div>'+pxRow('Mulai proyek baru','Tentukan judul dan seri.','pjnew','Mulai','📝');
+  const s=pj.ser?pnSer(pj.ser):null;
+  const nm=['','Kerangka','Draf','Revisi','Siap terbit'][pj.st];
+  let h=`<div class="cur"><h3>📖 ${esc(pj.n)}</h3><p>${pj.g}${s?' · '+esc(s.n)+' jilid '+(s.vol.length+1):''} · tahap ${pj.st}/4: ${nm}</p>`+bzW('Mutu naskah',Math.min(100,Math.round(pj.q)),'var(--s2)')+stressBar()+'</div>';
+  const lab=['','Susun','Tulis','Revisi','Terbitkan'][pj.st],ic=['','🗂️','✍️','🔍','📚'][pj.st];
+  h+=pxRow(PJST[pj.st],['','Riset dan rancang alur cerita.','Tuangkan cerita ke halaman.','Rapikan naskah bersama penyunting.','Pilih jumlah halaman dan promosi.'][pj.st],'pjst',lab,ic);
+  h+=pxRow('Simpan di laci','Naskah ini ditinggalkan.','pjdrop','Tinggalkan','🗄️');
+  return h;
+}
+function pnSerHTML(){
+  const X=pnx(),p=S.pen;
+  let h='<div class="cur"><h3>🌌 Dunia cerita</h3><p>Seri membangun penggemar yang menunggu jilid berikutnya.</p></div>'+pxRow('Rintis seri baru','Beri nama dunia ceritamu.','sernew','Rintis','🌌');
+  if(!X.ser.length)return h+'<p class="note">Belum ada seri.</p>';
+  return h+X.ser.map(s=>`<div class="cur"><h3>${s.done?'🏁':'🌌'} ${esc(s.n)}</h3><p>${s.g} · ${s.vol.length} jilid${s.done?' · tamat':s.fin?' · jilid terakhir diumumkan':''}</p>`+bzW('Penggemar',s.fans,'var(--s3)')+'</div>'
+   +(s.done?'':pxRow('Acara penggemar','Temu penggemar seri ini.','serfan','Gelar','🎪',s.vol.length?'':'Seri ini belum punya jilid terbit.',s.id)
+   +(s.fin?'':pxRow('Umumkan jilid terakhir','Tutup ceritanya dengan megah.','serfin','Umumkan','🔚',s.vol.length>=2?'':'Seri butuh minimal dua jilid sebelum ditutup.',s.id)))).join('');
+}
+function pnPubHTML(){
+  const p=S.pen,X=pnx(),c=X.ct;
+  if(!p.pub)return '<div class="cur"><h3>🏢 Terbit mandiri</h3><p>Kamu menerbitkan sendiri bukumu.</p></div>'+pxRow('Kirim naskah ke penerbit','Coba tembus penerbit.','sub','Kirim','📨');
+  let h=`<div class="cur"><h3>🏢 ${esc(p.pub)}${pnIsTop()?' · papan atas':''}</h3><p>Bonus royalti ×${c.roy.toFixed(2)}${c.left>0?' · '+c.left+' buku tersisa sampai umur '+c.due:''}</p></div>`;
+  h+=pxRow('Negosiasi kontrak','Minta royalti lebih baik.','pncn','Ajukan','🤝',p.bk.length?'':'Terbitkan satu buku dulu sebelum bernegosiasi.');
+  h+=pxRow('Kontrak tiga buku','Uang muka besar, ada tenggat.','pnmb','Tanda tangan','📑',c.left>0?'Kontrak tiga bukumu masih berjalan.':p.fame<20?'Ketenaranmu belum cukup untuk kontrak sebesar ini.':'');
+  h+=pxRow('Ganti penerbit','Cari rumah terbit baru.','pnsw','Cari','🔄',c.left>0?'Selesaikan dulu kewajiban kontrakmu.':p.fame<25?'Ketenaranmu belum cukup untuk dilirik penerbit lain.':'');
+  h+=pxRow('Terbit mandiri','Putus dengan penerbit.','pnind','Putus','🚪',c.left>0?'Selesaikan dulu kewajiban kontrakmu.':'');
+  return h;
+}
+function pnAgHTML(){
+  const p=S.pen,X=pnx(),a=X.ag;
+  if(!a)return '<div class="cur"><h3>🤝 Agen sastra</h3><p>Agen mencarikan penerbit dan peluang.</p></div>'+pxRow('Cari agen','Kirim naskah dan profilmu.','pnagh','Cari','🔎',p.fame>=12?'':'Agen baru tertarik pada penulis yang sudah dikenal.');
+  return `<div class="cur"><h3>🤝 ${esc(a.n)}</h3><p>Bersama sejak umur ${a.y}</p></div>`+pxRow('Minta agen mencari peluang','Hak terjemahan dan film.','pnagt','Minta','📞')+pxRow('Berhenti dengan agen','Kembali mengurus sendiri.','pnagf','Berhenti','🚪');
+}
+Object.assign(pnViews,{pnpj:pnPjHTML,pnser:pnSerHTML,pnpub:pnPubHTML,pnag:pnAgHTML});
+{const _h=pnViews.pen;pnViews.pen=function(){let h=_h();if(!S.pen||S.age<14)return h;const X=pnx();
+  let i=h.indexOf('data-v="pnbk"');if(i>=0){i=h.indexOf('</button>',i)+9;h=h.slice(0,i)+optE('pnpj','📝','Proyek buku',X.pj?esc(X.pj.n)+' · tahap '+X.pj.st+'/4':'Belum ada proyek')+optE('pnser','🌌','Seri dan dunia cerita',X.ser.length+' seri')+h.slice(i)}
+  i=h.indexOf('data-v="pninfo"');if(i>=0){i=h.indexOf('</button>',i)+9;h=h.slice(0,i)+'<h4 class="grp-h">🏢 Penerbitan</h4>'+optE('pnpub','🏢','Penerbit dan kontrak',S.pen.pub||'Terbit mandiri')+optE('pnag','🤝','Agen sastra',X.ag?X.ag.n:'Belum punya agen')+h.slice(i)}
+  return h}}
+{const _b=pnViews.pnbk;pnViews.pnbk=function(){return _b().replace('Tulis buku baru','Tulis cepat')}}
+const pnPjSheet=()=>{const p=S.pen,X=pnx();
+  mzSheet('📝 Proyek buku baru',`<div class="fld"><label for="pjNm">Judul buku</label><input class="inp" id="pjNm" maxlength="34" value="${esc(pick(PNJ1)+' '+pick(PNJ2))}" autocomplete="off"></div><p class="ev-text">Masuk seri mana?</p>`
+   +`<button class="choice" data-a="pnx" data-k="pjmk" data-id="-"><span class="ltr">A.</span><span>Buku mandiri</span></button>`
+   +X.ser.filter(s=>!s.done).map((s,i)=>`<button class="choice" data-a="pnx" data-k="pjmk" data-id="${s.id}"><span class="ltr">${String.fromCharCode(66+i)}.</span><span>${esc(s.n)} · jilid ${s.vol.length+1}</span></button>`).join(''))};
+const PNX={
+ pjnew:()=>{const X=pnx();if(X.pj){out('Kamu masih punya naskah yang belum terbit.','plain');return pnDone()}pnPjSheet()},
+ pjmk:d=>{const p=S.pen,X=pnx();if(X.pj)return;const nm=((document.getElementById('pjNm')||{}).value||'').trim()||'Tanpa Judul';closeSheet();popT='Proyek buku';
+  const s=d.id==='-'?null:pnSer(d.id);X.pj={n:nm,g:s?s.g:p.genre,ser:s?s.id:null,st:1,q:0,pe:0};
+  out('Kamu membuka berkas baru untuk "'+nm+'".'+(s?' Dunia '+s.n+' sudah menunggu.':''),'key',{bahagia:2});pnDone()},
+ pjdrop:()=>{const X=pnx();if(!X.pj)return;popT='Simpan di laci';out('Naskah "'+X.pj.n+'" masuk laci. Mungkin suatu hari kamu membukanya lagi.','plain',{bahagia:-1});X.pj=null;pnDone()},
+ pjst:()=>{const p=S.pen,X=pnx(),pj=X.pj;if(!pj)return;popT=PJST[pj.st];
+  if(pj.st===4){return PNX.pjpub()}
+  if(S.done.pwst){out('Kamu sudah mengerjakan naskah tahun ini. Beri otakmu istirahat.','plain');return pnDone()}
+  if(pj.st===3){return pnEdSheet()}
+  S.done.pwst=1;p.act=1;const s=pj.ser?pnSer(pj.ser):null;
+  if(pj.st===1){const g=rnd(8,14)+Math.round(p.sk*.15)+(s&&s.vol.length?3:0);pj.q+=g;pj.st=2;out('Kerangka "'+pj.n+'" selesai. Alurnya mulai terlihat.','good',{bahagia:2})}
+  else{const blok=Math.random()<.15+(S.stress||0)/400;
+    if(blok){pj.q+=2;S.stress=clamp((S.stress||0)+6);out('Kamu menatap layar kosong sepanjang tahun. Blok penulis menghantam, dan draf belum juga selesai.','bad',{bahagia:-3})}
+    else{pj.q+=Math.round(p.sk*.35)+rnd(2,12);pj.st=3;S.stress=clamp((S.stress||0)+4);out('Halaman terakhir draf kamu ketik pada dini hari. Draf "'+pj.n+'" selesai.','good',{bahagia:3})}}
+  pnDone()},
+ edpick:d=>{const p=S.pen,X=pnx(),pj=X.pj;if(!pj||pj.st!==3)return;closeSheet();popT='Revisi naskah';
+  if(S.done.pwst){out('Kamu sudah mengerjakan naskah tahun ini.','plain');return pnDone()}
+  const rk=pnRk(),c=Math.max(2e6,Math.round(PNADV[rk]*.1/1e5)*1e5);
+  if(d.id==='b'){if(S.money<c)return pnNoMoney(c);S.done.pwst=1;pj.q+=rnd(14,20);out('Penyunting lepas menandai ratusan catatan. Naskahmu jauh lebih tajam.','good',{money:-c,bahagia:2})}
+  else if(d.id==='c'){if(!p.pub){out('Hanya penulis yang terikat penerbit yang bisa memakai penyunting penerbit.','plain');return pnDone()}S.done.pwst=1;pj.q+=rnd(12,18);pj.pe=1;out('Penyunting '+p.pub+' membimbingmu bab demi bab.','good',{bahagia:2})}
+  else{S.done.pwst=1;pj.q+=rnd(6,10)+Math.round(p.sk*.05);out('Kamu merevisi sendiri sambil membaca keras-keras di malam hari.','plain',{bahagia:1})}
+  p.act=1;pj.st=4;S.stress=clamp((S.stress||0)+3);pnDone()},
+ pjpub:()=>{const p=S.pen,pj=pnx().pj;if(!pj)return;const mx=Math.max(2e6,Math.round(3e6*(pnRk()+1)*(pnRk()+1)/1e6)*1e6);
+  MZD={pnpage:pnIdeal(pj.g),pnbud:0,mx};
+  mzSheet('📚 Terbitkan: '+esc(pj.n),`<p class="ev-text">Naskah siap dicetak.</p>`+mzSl('📄','Jumlah halaman','pnpage',80,700,20,MZD.pnpage,'')+mzSl('📣','Biaya promosi','pnbud',0,mx,5e5,0,'')+`<button class="choice" data-a="pnx" data-k="pjgo"><span class="ltr">A.</span><span>Terbitkan</span></button>`)},
+ pjgo:()=>{const p=S.pen,X=pnx(),pj=X.pj;if(!pj||pj.st!==4)return;closeSheet();popT='Peluncuran buku';
+  if(S.done.pwbk){out('Kamu sudah menerbitkan buku tahun ini. Naskah berikutnya masih di kepala.','plain');return pnDone()}
+  const bud=MZD.pnbud||0,mx=MZD.mx||1,pg=MZD.pnpage||pnIdeal(pj.g);
+  if(S.money<bud){out('Uangmu belum cukup untuk biaya promosi sebesar '+rp(bud)+'.','plain');return pnDone()}
+  S.done.pwbk=1;
+  const s=pj.ser?pnSer(pj.ser):null,fin=!!(s&&s.fin);
+  const q=clamp(Math.round(pj.q+p.sk*.2+rnd(-6,6)-Math.abs(pg-pnIdeal(pj.g))/25+(p.hot===pj.g?5:0)+(pj.pe?3:0)));
+  const sb=s?Math.min(18,Math.round(s.fans/5))+(fin?6:0):0;
+  const pop=clamp(Math.round(q+rnd(-16,12)+(p.fame-30)/5+(bud/mx)*8+sb));
+  const rk=pnRk(),ct=X.ct;
+  const b={n:pj.n,g:pj.g,pg,y:S.age,q,pop,tot:0,pr:1+(bud/mx)*.6,ser:s?s.id:null,vol:s?s.vol.length+1:0};
+  const u=pnSales(b,0);b.tot=u;
+  const roy=Math.round(u*(p.pub?8e3:3e4)/1e5)*1e5;
+  let adv=0;if(p.pub){if(ct.left>0){ct.left--}else adv=Math.round(PNADV[rk]*(.7+q/200)*(X.ag?1.35:1)/1e5)*1e5}
+  let back=0;
+  if(s){s.vol.forEach(i=>{const o=p.bk[i];if(o){const e=Math.round(o.tot*.08);o.tot+=e;back+=Math.round(e*(p.pub?8e3:3e4)/1e5)*1e5}});
+    s.vol.push(p.bk.length);b.si=p.bk.length;s.fans=clamp(s.fans+(pop>=60?Math.round(pop/8):pop>=38?3:-3)+(fin?4:0));s.ly=S.age;
+    if(fin){s.done=1;pnFame(3);if(s.vol.length>=3)aflag('pnend')}}
+  p.bk.push(b);p.st.roy=(p.st.roy||0)+roy+adv+back;
+  const df=pop>=60?Math.round(pop/12):pop>=38?1:-2;pnFame(df);
+  const cm=pop>=60?pick(PNCMT.pos):pop>=38?pick(PNCMT.neu):pick(PNCMT.neg);
+  const st=3;S.stress=clamp((S.stress||0)+st);X.pj=null;
+  chg({money:roy+adv+back-bud,bahagia:pop>=60?5:pop>=38?1:-3});
+  L('Bukumu "'+b.n+'" terbit dan terjual '+u.toLocaleString('id-ID')+' eksemplar pada tahun pertama.'+(adv?' Uang muka '+rp(adv)+'.':'')+' Royalti '+rp(roy)+'.'+(back?' Jilid sebelumnya laris lagi: '+rp(back)+'.':''),'money');
+  mzSheet('📚 Peluncuran: '+esc(b.n),`<p class="ev-text">${esc(cm)}</p>`+bzS('Kualitas naskah',q,'var(--s2)',q)+bzS('Sambutan pembaca',pop,pop>=60?'var(--s3)':pop>=38?'var(--s2)':'var(--bad)',pop)
+   +`<p class="note">Terjual ${u.toLocaleString('id-ID')} eksemplar${pnCert(u)?' ('+pnCert(u)+')':''} · ${adv?'Uang muka '+rp(adv)+' · ':''}Royalti ${rp(roy)}${back?' · Jilid lama '+rp(back):''}${bud?' · Promosi −'+rp(bud):''}</p><p class="note">Ketenaran ${df>=0?'+':'−'}${Math.abs(df)}${s?' · Penggemar seri '+s.fans:''}</p>`+closeBtn());
+  SND.play(pop>=60?'good':pop<38?'bad':'plain');pnDone()},
+ sernew:()=>{mzSheet('🌌 Seri baru',`<div class="fld"><label for="srNm">Nama dunia cerita</label><input class="inp" id="srNm" maxlength="30" value="${esc(pick(PNJ1)+' '+pick(PNSN))}" autocomplete="off"></div><button class="choice" data-a="pnx" data-k="sermk"><span class="ltr">A.</span><span>Rintis seri</span></button>`)},
+ sermk:()=>{const p=S.pen,X=pnx();const nm=((document.getElementById('srNm')||{}).value||'').trim();closeSheet();popT='Seri baru';if(!nm)return;
+  X.ns++;X.ser.push({id:'s'+X.ns+'_'+S.age,n:nm,g:p.genre,vol:[],fans:0,fin:0,done:0,ly:S.age});out('Kamu merintis dunia cerita "'+nm+'". Jilid pertamanya menunggu ditulis lewat proyek buku.','key',{bahagia:3});pnDone()},
+ serfan:d=>{const p=S.pen,s=pnSer(d.id);if(!s)return;popT='Acara penggemar';
+  if(S.done['pwf'+s.id]){out('Kamu sudah menggelar acara untuk seri ini tahun ini.','plain');return pnDone()}
+  const c=5e6*(pnRk()+1);if(S.money<c)return pnNoMoney(c);S.done['pwf'+s.id]=1;
+  const g=rnd(5,12);s.fans=clamp(s.fans+g);pnFame(1);if(s.fans>=80)aflag('pnfan');
+  out('Penggemar '+s.n+' datang berkostum tokoh favorit mereka. Penggemar seri bertambah '+g+'.','good',{money:-c,bahagia:3});pnDone()},
+ serfin:d=>{const s=pnSer(d.id);if(!s)return;popT='Jilid terakhir';s.fin=1;out('Kamu mengumumkan jilid terakhir '+s.n+'. Pembaca gempar.','key',{bahagia:2});pnDone()},
+ pncn:()=>{const p=S.pen,X=pnx(),c=X.ct;popT='Negosiasi kontrak';
+  if(S.done.pwng){out('Kamu sudah bernegosiasi tahun ini.','plain');return pnDone()}
+  S.done.pwng=1;const ch=.35+(X.ag?.25:0)+p.fame/250;
+  if(Math.random()<ch){const g=+(.1+Math.random()*.1).toFixed(2);c.roy=Math.min(1.5,+(c.roy+g).toFixed(2));out('Penerbit mengalah. Bonus royaltimu kini ×'+c.roy.toFixed(2)+'.','good',{bahagia:4})}
+  else if(Math.random()<.2){pnFame(-1);out('Penerbit tersinggung oleh permintaanmu dan hubungan kalian mendingin.','bad',{bahagia:-3})}
+  else out('Penerbit menolak dengan sopan. Mungkin tahun depan.','plain',{bahagia:-1});pnDone()},
+ pnmb:()=>{const p=S.pen,X=pnx(),c=X.ct;popT='Kontrak tiga buku';
+  if(c.left>0){out('Kontrak tiga bukumu masih berjalan.','plain');return pnDone()}
+  if(p.fame<20){out('Ketenaranmu belum cukup untuk kontrak sebesar ini.','plain');return pnDone()}
+  if(S.done.pwmb){out('Kamu sudah mengurus kontrak tahun ini.','plain');return pnDone()}
+  S.done.pwmb=1;const adv=Math.round(PNADV[pnRk()]*2.4*(X.ag?1.3:1)/1e5)*1e5;
+  c.left=3;c.due=S.age+6;p.st.roy=(p.st.roy||0)+adv;aflag('pnmb');
+  out('Kamu menandatangani kontrak tiga buku dengan '+p.pub+'. Uang muka '+rp(adv)+', tenggat umur '+c.due+'.','key',{money:adv,bahagia:6});pnDone()},
+ pnsw:()=>{const p=S.pen,X=pnx(),c=X.ct;popT='Ganti penerbit';
+  if(c.left>0||p.fame<25){out(c.left>0?'Selesaikan dulu kewajiban kontrakmu.':'Ketenaranmu belum cukup untuk dilirik penerbit lain.','plain');return pnDone()}
+  if(S.done.pwsw){out('Kamu sudah mencari penerbit baru tahun ini.','plain');return pnDone()}
+  S.done.pwsw=1;
+  if(Math.random()<.3+p.fame/200+(X.ag?.2:0)){const pool=(p.fame>=45?PNTOP:PNPUB).filter(x=>x!==p.pub);p.pub=pick(pool.length?pool:PNPUB);c.roy=1;c.adv=1;if(pnIsTop())aflag('pntop');out(p.pub+' memboyongmu dengan sambutan hangat.','key',{bahagia:6})}
+  else out('Belum ada penerbit lain yang menawarkan kontrak.','plain',{bahagia:-1});pnDone()},
+ pnind:()=>{const p=S.pen,X=pnx();popT='Terbit mandiri';
+  if(X.ct.left>0){out('Selesaikan dulu kewajiban kontrakmu.','plain');return pnDone()}
+  out('Kamu berpisah baik-baik dengan '+p.pub+' dan kembali menerbitkan sendiri.','plain',{bahagia:-1});p.pub='';X.ct={roy:1,adv:1,left:0,due:0};pnDone()},
+ pnagh:()=>{const p=S.pen,X=pnx();popT='Cari agen';
+  if(p.fame<12){out('Agen baru tertarik pada penulis yang sudah dikenal.','plain');return pnDone()}
+  if(S.done.pwag){out('Kamu sudah melamar ke agen tahun ini.','plain');return pnDone()}
+  S.done.pwag=1;
+  if(Math.random()<.45+p.fame/200){X.ag={n:pick(PNAG),y:S.age};aflag('pnag');out(X.ag.n+' bersedia menjadi agen sastramu.','key',{bahagia:5})}
+  else out('Agen-agen sibuk dan belum tertarik padamu.','plain',{bahagia:-2});pnDone()},
+ pnagt:()=>{const p=S.pen,X=pnx();if(!X.ag)return;popT='Peluang dari agen';
+  if(S.done.pwagt){out('Agenmu masih menunggu kabar dari tahun ini.','plain');return pnDone()}
+  S.done.pwagt=1;const r=Math.random(),rk=pnRk();
+  if(r<.4){const g=Math.round(rnd(20e6,120e6)*(rk+1)/1e6)*1e6;pnFame(2);p.st.roy=(p.st.roy||0)+g;out('Penerbit asing membeli hak terjemahan bukumu seharga '+rp(g)+'.','good',{money:g,bahagia:5})}
+  else if(r<.7&&p.bk.length){const g=Math.round(30e6*(rk+1)/1e6)*1e6;p.st.roy=(p.st.roy||0)+g;out('Sebuah rumah produksi membeli opsi film bukumu seharga '+rp(g)+'.','good',{money:g,bahagia:4})}
+  else out('Agenmu menghubungi banyak pihak, tetapi belum ada kabar baik.','plain');pnDone()},
+ pnagf:()=>{const X=pnx();popT='Berhenti dengan agen';out('Kamu berpisah dengan agenmu.','plain',{bahagia:-1});X.ag=null;pnDone()}
+};
+const pnEdSheet=()=>{const p=S.pen,rk=pnRk(),c=Math.max(2e6,Math.round(PNADV[rk]*.1/1e5)*1e5);
+  mzSheet('🔍 Revisi naskah','<p class="ev-text">Siapa yang membantumu merevisi?</p>'
+   +`<button class="choice" data-a="pnx" data-k="edpick" data-id="a"><span class="ltr">A.</span><span>Revisi sendiri</span></button>`
+   +`<button class="choice" data-a="pnx" data-k="edpick" data-id="b"><span class="ltr">B.</span><span>Penyunting lepas · ${rp(c)}</span></button>`
+   +(p.pub?`<button class="choice" data-a="pnx" data-k="edpick" data-id="c"><span class="ltr">C.</span><span>Penyunting ${esc(p.pub)}</span></button>`:''))};
+HM54.pnx=d=>PNX[d.k]&&PNX[d.k](d);
+yearHook(()=>{const p=S.pen;if(!p||!S.alive)return;const X=pnx(),c=X.ct;
+  const d=(p.st.roy||0)-(X.sr||0);
+  if(d>0){const adj=Math.round(d*(c.roy*(X.ag?.88:1)-1)/1e4)*1e4;if(adj){S.money+=adj;p.st.roy+=adj;L((adj>0?'Bonus royalti kontrak ':'Komisi agen ')+rp(Math.abs(adj))+' tahun ini.','money')}}
+  X.sr=p.st.roy;
+  if(c.left>0&&S.age>=c.due){const pen=Math.round(PNADV[pnRk()]*1.4/1e5)*1e5;S.money-=pen;c.left=0;c.roy=1;L('Kamu melanggar tenggat kontrak tiga buku. '+p.pub+' menagih pengembalian '+rp(pen)+' dan memutus kerja sama.','bad');p.pub=''}
+  X.ser.forEach(s=>{if(!s.done&&S.age-(s.ly||S.age)>=3&&s.fans>0)s.fans=clamp(s.fans-2)});
+  if(X.pj){X.pj.idle=(X.pj.idle||0)+(S.done.pwst?0:1);}
+});
+function pnEv(){const p=S.pen;if(!p||S.age<14||S.prison||Math.random()>.1)return null;const X=pnx(),E=[];
+  if(X.pj&&X.pj.st>=2)E.push(()=>({id:'pn_blok',min:0,max:200,w:1,t:'Blok Penulis',x:'Kursor di layar berkedip tanpa ada satu pun kalimat yang terasa benar.',c:[
+    ['Istirahat seminggu',()=>{S.stress=clamp((S.stress||0)-10);out('Kamu berjalan-jalan dan pulang dengan kepala lebih ringan.','good',{bahagia:3})}],
+    ['Paksa terus menulis',()=>{S.stress=clamp((S.stress||0)+8);X.pj.q=Math.max(0,X.pj.q-3);out('Kalimat-kalimat yang kamu paksa lahir terasa hambar.','bad',{bahagia:-3})}]]}));
+  if(p.bk.length)E.push(()=>({id:'pn_krit',min:0,max:200,w:1,t:'Kritik Pedas',x:'Seorang kritikus terkenal menulis ulasan yang menguliti bukumu.',c:[
+    ['Balas di media sosial',()=>{if(Math.random()<.4){pnFame(2);out('Balasanmu cerdas dan banyak pembaca membelamu.','good',{bahagia:2})}else{pnFame(-3);out('Balasanmu memicu perdebatan yang merugikanmu.','bad',{bahagia:-4})}}],
+    ['Abaikan saja',()=>out('Kamu menutup ulasan itu dan kembali menulis.','plain',{bahagia:-1})]]}));
+  if(p.bk.length>=2)E.push(()=>({id:'pn_plag',min:0,max:200,w:1,t:'Tuduhan Menjiplak',x:'Seorang penulis menuduh salah satu bukumu meniru karyanya.',c:[
+    ['Bantah dengan bukti',()=>{if(Math.random()<.55){pnFame(2);out('Catatan penulisanmu membuktikan keasliannya.','good',{bahagia:3})}else{pnFame(-5);out('Buktimu lemah dan publik meragukanmu.','bad',{money:-60e6,bahagia:-5})}}],
+    ['Minta maaf dan damai',()=>{pnFame(-1);out('Kasus selesai dengan uang damai.','plain',{money:-40e6*(pnRk()+1),bahagia:-2})}]]}));
+  if(p.pub)E.push(()=>({id:'pn_pub',min:0,max:200,w:1,t:'Penerbit Terguncang',x:p.pub+' dikabarkan kesulitan keuangan dan telat membayar penulis.',c:[
+    ['Bertahan dan menunggu',()=>out('Pembayaran akhirnya cair, walau terlambat.','plain',{money:-5e6,bahagia:-2})],
+    ['Pindah terbit mandiri',()=>{if(X.ct.left>0){out('Kontrak tiga bukumu masih mengikatmu, jadi kamu terpaksa bertahan.','bad',{bahagia:-3})}else{p.pub='';X.ct={roy:1,adv:1,left:0,due:0};out('Kamu melepas diri dan menerbitkan sendiri.','plain',{bahagia:0})}}]]}));
+  const sf=X.ser.filter(s=>s.fans>=10);
+  if(sf.length)E.push(()=>{const s=pick(sf);return {id:'pn_fan',min:0,max:200,w:1,t:'Surat dari Penggemar',x:'Sekelompok penggemar '+s.n+' mengirim surat, gambar, dan teori tentang jilid berikutnya.',c:[
+    ['Balas satu per satu',()=>{s.fans=clamp(s.fans+4);out('Para penggemar menyebarkan balasanmu ke mana-mana.','good',{bahagia:4})}],
+    ['Simpan untuk dibaca nanti',()=>out('Surat-surat itu menumpuk di laci.','plain')]]}});
+  if(p.fame>=25&&p.pub&&!pnIsTop()&&X.ct.left===0)E.push(()=>({id:'pn_tawar',min:0,max:200,w:1,t:'Tawaran Penerbit Besar',x:pick(PNTOP)+' menawarkan kontrak untuk buku-bukumu berikutnya.',c:[
+    ['Terima dan pindah',()=>{p.pub=pick(PNTOP);X.ct.roy=1;aflag('pntop');out('Kamu bergabung dengan '+p.pub+'.','key',{money:Math.round(PNADV[pnRk()]/1e5)*1e5,bahagia:7})}],
+    ['Tetap setia',()=>out('Kamu menolak dengan hormat.','plain',{bahagia:1})]]}));
+  return E.length?pick(E)():null}
+Object.assign(EVE,{pn_blok:'🧱',pn_krit:'🗞️',pn_plag:'⚖️',pn_pub:'🏢',pn_fan:'💌',pn_tawar:'🏛️'});
+{const _pe=pickEvent;pickEvent=function(){return pnEv()||_pe()}}
+JTUT.pen=(JTUT.pen||'')+' Proyek buku menggarap naskah bertahap: kerangka, draf, revisi, lalu terbit. Setiap tahap hanya satu kali setahun, tetapi mutunya lebih tinggi daripada menulis cepat. Seri membangun penggemar, dan penerbit atau agen mengatur kontrakmu.';
+Object.assign(JTUT,{
+ pnpj:'Satu proyek hanya bisa digarap satu tahap per tahun. Kerangka dan draf menambah mutu naskah. Revisi bisa dilakukan sendiri, dengan penyunting lepas yang berbayar, atau dengan penyunting penerbit. Blok penulis bisa menunda drafmu, terutama jika stresmu tinggi.',
+ pnser:'Masukkan proyek ke dalam seri. Jilid berikutnya lebih laris jika penggemar seri banyak, dan jilid lama ikut terjual lagi. Acara penggemar menambah penggemar. Jilid terakhir yang diumumkan memberi dorongan penutup, dan seri tamat membuka pencapaian.',
+ pnpub:'Penerbit membayar uang muka dan royalti. Negosiasi bisa menaikkan bonus royalti. Kontrak tiga buku memberi uang muka besar, tetapi tiga buku harus terbit sebelum tenggat atau kamu mengembalikan uang. Penerbit papan atas membayar lebih baik.',
+ pnag:'Agen menaikkan uang muka dan peluang negosiasi, serta mencari hak terjemahan dan film. Sebagai imbalan, ia mengambil komisi dari penghasilan buku.'});
+ACH.push(
+ ['Penulis','🌌','Dunia cerita','Menerbitkan tiga jilid dalam satu seri.',()=>!!S.pen&&S.pen.x&&S.pen.x.ser.some(s=>s.vol.length>=3),3],
+ ['Penulis','🔚','Tamat gemilang','Menamatkan seri sepanjang tiga jilid atau lebih.',()=>aF('pnend'),4],
+ ['Penulis','💌','Penggemar setia','Seri dengan penggemar mencapai 80.',()=>aF('pnfan'),3],
+ ['Penulis','🤝','Punya agen','Menggandeng agen sastra.',()=>aF('pnag'),2],
+ ['Penulis','📑','Kontrak besar','Menandatangani kontrak tiga buku.',()=>aF('pnmb'),3],
+ ['Penulis','🏛️','Penerbit papan atas','Bergabung dengan penerbit papan atas.',()=>aF('pntop')||(!!S.pen&&pnIsTop()),4]);
+{const _d=dbgHTML;dbgHTML=function(){let h=_d();if(dbgT!=='fit')return h;return h.replace('<h4 class="grp-h">Pencapaian</h4>','<h4 class="grp-h">Penulis 2.0</h4><div class="dbg-g">'+dB('pnrep','Ketenaran 80')+dB('pnpj','Naskah siap terbit')+dB('pnsr','Seri tiga jilid')+dB('pnag','Punya agen')+dB('pntp','Penerbit papan atas')+dB('pnrs','Reset tahunan penulis')+'</div><h4 class="grp-h">Pencapaian</h4>')}}
+Object.assign(DBGA,{
+ pnrep:()=>{if(S.pen){S.pen.fame=80;S.pen.sk=90;dbgApply()}else dbgMsg('Jadi penulis dulu.')},
+ pnpj:()=>{if(S.pen){const X=pnx();X.pj={n:'Naskah Uji',g:S.pen.genre,ser:null,st:4,q:60,pe:0};dbgApply()}else dbgMsg('Jadi penulis dulu.')},
+ pnsr:()=>{if(S.pen){const X=pnx();X.ns++;const s={id:'s'+X.ns+'_d',n:'Saga Uji',g:S.pen.genre,vol:[],fans:60,fin:0,done:0,ly:S.age};for(let i=0;i<3;i++){s.vol.push(S.pen.bk.length);S.pen.bk.push({n:'Jilid '+(i+1),g:s.g,pg:300,y:S.age-3+i,q:70,pop:70,tot:6000,pr:1,ser:s.id,vol:i+1})}X.ser.push(s);dbgApply()}else dbgMsg('Jadi penulis dulu.')},
+ pnag:()=>{if(S.pen){pnx().ag={n:'Dian Prameswari',y:S.age};aflag('pnag');dbgApply()}else dbgMsg('Jadi penulis dulu.')},
+ pntp:()=>{if(S.pen){S.pen.pub='Gramedika Pustaka';aflag('pntop');dbgApply()}else dbgMsg('Jadi penulis dulu.')},
+ pnrs:()=>{Object.keys(S.done).forEach(q=>{if(/^pw/.test(q))delete S.done[q]});dbgApply()}
+});
 
 ACT.find(x=>x.id==='game').hid=true;
 const H={
@@ -27438,7 +27928,7 @@ function rdUse(s){
   if(r.kind===1)xpAdd(r.val,true);
   if(it)invAdd(it[0],r.kind===2?r.val:1);
   asave();try{gemUI()}catch(e){}
-  gainT('Kode diterima: '+rdWhat(r));
+  {const _it=r.ext>0?GITEM[r.ext-1]:null;gainT(r.kind===0?'+'+r.val+' 💎':r.kind===1?'+'+r.val+' XP':r.kind===2?_it[1]+' ×'+r.val:'+'+r.val+' 💎 '+(_it?_it[1]:''))}
   return {ok:1,t:'Kode diterima: '+rdWhat(r)+'.'};
 }
 
@@ -27508,11 +27998,11 @@ document.addEventListener('click',e=>{
     const id=b.dataset.i,x=TK_POOL.find(q=>q[0]===id);
     if(!x||t.ids.indexOf(id)<0||t.c[id]||(t.p[id]||0)<x[3])return;
     t.c[id]=1;const r=TK_R[x[1]];gemAdd(r,true);xpAdd(TK_XP,true);asave();gemUI();
-    gainT('Tugas selesai: +'+r+' 💎 +'+TK_XP+' XP');gmRender('daily');return}
+    gainT('+'+r+' 💎 +'+TK_XP+' XP');gmRender('daily');return}
   if(a==='bonus'){
     if(t.b||!t.ids.every(i=>t.c[i]))return;
     t.b=1;gemAdd(TK_BONUS,true);xpAdd(TK_BXP,true);asave();gemUI();
-    gainT('Bonus tugas: +'+TK_BONUS+' 💎 +'+TK_BXP+' XP');gmRender('daily');return}
+    gainT('+'+TK_BONUS+' 💎 +'+TK_BXP+' XP');gmRender('daily');return}
   if(a==='redeem'){
     const r=rdUse((document.getElementById('rdIn')||{}).value);tkMsg=r.t;tkOk=r.ok;gmRender('daily')}
 });
@@ -27537,7 +28027,7 @@ const CHAT_TIPS=['Jaga empat kondisimu: bahagia, sehat, pintar, dan tampang. Kal
 function chatSay(w,t){chatLog.push({w,t});if(chatLog.length>80)chatLog.shift()}
 function chatLogHTML(){return chatLog.map(m=>`<div class="ch-m ${m.w}">${esc(m.t)}</div>`).join('')}
 function chatHTML(){
-  if(!chatOpen){chatOpen=1;chatSay('b','Halo! Aku Pemandu, asisten panduan Liku-Liku. Ketik "mulai" untuk panduan singkat, atau "tips" untuk saran bermain.')}
+  if(!chatOpen){chatOpen=1;chatSay('b','Halo! Aku Pemandu, asisten Liku-Liku. Ketik "help" atau "?" untuk bantuan.')}
   return `<div class="ch-log" id="chLog">${chatLogHTML()}</div><div class="ch-in"><input id="chIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tulis pesan…" enterkeyhint="send"><button type="button" class="btn" data-chat="send">Kirim</button></div>`;
 }
 function chatHelp(q){
@@ -27552,7 +28042,7 @@ function chatHelp(q){
   if(/terima kasih|makasih|thanks/.test(q))return 'Sama-sama! Semoga hidupmu seru.';
   return 'Hmm, aku belum paham maksudmu. Coba ketik "mulai" atau "tips".';
 }
-const CHAT_LIST='Perintah:\ngems N · xp N · uang N\nstat bahagia|sehat|pintar|tampang N\nmax · umur N · lompat N\nekspansi buka|kunci · latar\nharian reset · tugas reset|selesai\ntoko ganti · tas isi|kosong\ncek KODE\nkejadian ID\njalankan AKSI [x]\nkunci';
+const CHAT_LIST='Perintah:\ngems N · xp N · uang N\nstat bahagia|sehat|pintar|tampang N\nmax · umur N · lompat N\nekspansi buka|kunci · latar\nharian reset · tugas reset|selesai\ntoko ganti · tas isi|kosong\ncek KODE\nkejadian ID\njalankan AKSI [x]\naksi (daftar nama AKSI)\nkunci';
 function chatNum(s){const n=Number(s);return isFinite(n)?n:NaN}
 function chatCmd(raw){
   let tk=raw.trim().split(/\s+/),c=tk[0].toLowerCase(),a=tk.slice(1);
@@ -27598,13 +28088,14 @@ window.__t133={rdRead,rdUse,tkDay,tkAdd,TK_POOL};
 
 /* ---------- mulai ---------- */
 initStats();
-S=load();if(S)migrate();
-if(S){render();openMM()}else{
+S=load();try{if(S)migrate()}catch(e){bootErr('migrate',e)}
+if(S){render();try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}catch(x){}}}else{
   // data kosong sementara agar header tidak error di belakang layar awal
   S={v:1,name:'',g:'L',city:'',by:2026,age:0,money:0,wealth:1,stats:{bahagia:70,sehat:70,pintar:50,tampang:50,fame:0},fam:[],job:null,pension:0,edu:0,kuliah:false,assets:[],done:{},log:[],alive:true};
   headUI();statsUI();
   S=null;
-  openIntro();openMM();
+  try{openIntro()}catch(e){bootErr('intro',e)}
+  try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}catch(x){}}
 }
 })();
 </script>
