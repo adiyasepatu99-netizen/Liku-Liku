@@ -225,7 +225,7 @@
 .rb-s{width:54px;height:68px}.rb-c.lk{opacity:.75}
 .rb-new{position:absolute;top:6px;right:6px;font:700 9px/1 var(--fb);background:var(--blue);color:var(--onblue);padding:3px 6px;border-radius:99px;font-style:normal}
 .mm-h{margin:14px 0 4px;font:700 18px var(--fd)}
-</style><style>#setBox .grp-h{margin:24px 0 8px}#setBox .grp-h:first-child{margin-top:8px}#setBox .note{margin:4px 0 12px}#setBox>.btn{margin-bottom:12px}.set-r{display:flex;align-items:center;gap:14px;padding:6px 0 14px}.set-t{flex:1 1 0;min-width:0}.set-r h3{margin:0 0 2px;font:700 15px var(--fb)}.set-r p{margin:0;font-size:13px;color:var(--ink2);line-height:1.35}#setBox .set-r .btn{flex:none!important;width:auto!important;margin:0!important;min-width:84px;min-height:44px;padding:0 16px}</style></head><body>
+</style><style>#setBox .grp-h{margin:24px 0 8px}#setBox .grp-h:first-child{margin-top:8px}#setBox .note{margin:4px 0 12px}#setBox>.btn{margin-bottom:12px}.set-r{display:flex;align-items:center;gap:14px;padding:6px 0 14px}.set-t{flex:1 1 0;min-width:0}.set-r h3{margin:0 0 2px;font:700 15px var(--fb)}.set-r p{margin:0;font-size:13px;color:var(--ink2);line-height:1.35}#setBox .set-r .btn{flex:none!important;width:auto!important;margin:0!important;min-width:84px;min-height:44px;padding:0 16px}</style></head><body><script>window.addEventListener('error',function(e){try{var m=(e.message||'galat')+' @'+(e.lineno||'?');localStorage.setItem('likuliku.err','js: '+m);if(window.__booted||document.getElementById('bootErr2'))return;var d=document.createElement('div');d.id='bootErr2';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:9999;background:#fff3f0;color:#7a1d10;border:2px solid #d9534f;border-radius:12px;padding:10px 12px;font:14px sans-serif';d.innerHTML='<b>Game gagal dimuat penuh.</b><br>'+m.replace(/</g,'&lt;')+'<br><button onclick="location.reload()" style="margin-top:6px;padding:6px 12px">Muat ulang</button>';document.body.appendChild(d)}catch(x){}});</script>
 <title>Liku-Liku</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -820,7 +820,6 @@ const BASE=[
   {key:'kurir',src:'kurir',e:'📦',ladder:[{t:'Kurir paket',pay:40e6},{t:'Koordinator kurir',pay:62e6},{t:'Kepala cabang ekspedisi',pay:88e6}],min:18,edu:2,ch:.8},
   {key:'satpam',src:'satpam',e:'🛡️',ladder:[{t:'Petugas keamanan (Satpam)',pay:38e6},{t:'Komandan regu (Danru)',pay:54e6},{t:'Kepala keamanan kawasan',pay:76e6}],min:18,edu:2,ch:.85},
   {key:'montir',src:'montir',e:'🔧',ladder:[{t:'Asisten montir bengkel',pay:36e6},{t:'Mekanik senior',pay:58e6},{t:'Kepala bengkel & pemilik usaha',pay:90e6}],min:18,edu:2,ch:.8},
-  {key:'koki',src:'koki',e:'🍳',ladder:[{t:'Asisten dapur warung makan',pay:34e6},{t:'Juru masak utama',pay:54e6},{t:'Kepala dapur restoran',pay:82e6}],min:18,edu:2,ch:.82},
   {key:'jahit',src:'jahit',e:'🧵',ladder:[{t:'Penjahit konveksi',pay:36e6},{t:'Kepala bagian pola & jahit',pay:56e6},{t:'Pemilik usaha konveksi',pay:86e6}],min:18,edu:2,ch:.85},
 
   // Lulusan SMA (edu: 3)
@@ -2365,7 +2364,7 @@ const HX={
     popT='Tarik dari penasihat';out('Kamu menarik '+rp(amt)+' dari dana kelolaan.','good',{money:amt});
     render();showTab('aset',true);save();
   },
-  actv:d=>{if(d.v==='bbsh'&&d.id)BBID=d.id;if(d.v==='sabung'){sbEntered=false;sbMatch=null}if(d.v==='bola'){bolaList=null;bolaSel=null}if(d.v==='sm')smView='menu';actView=d.v;showTab('act',false)},
+  actv:d=>{if(d.v==='bbsh'&&d.id)BBID=d.id;if(d.v==='sabung'){sbEntered=false;sbMatch=null;sbBusy=false}if(d.v==='bola'){bolaList=null;bolaSel=null}if(d.v==='sm')smView='menu';actView=d.v;showTab('act',false)},
   tkbuy:tokoBuy,tkwear:tokoWear,hcare:d=>berobatEvent(d.id),hsvc:d=>doSvcX(d),hins:doIns
 };
 
@@ -6358,7 +6357,7 @@ const gb=()=>S.gamb||(S.gamb={yr:{plays:0,net:0,cock:0,visits:0},ayam:null,tip:n
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const $$=id=>document.getElementById(id);
 const BETS=[5e4,5e5,5e6,5e7];
-let slotBet=5e5,slotBusy=false,bolaBusy=false,bolaSel=null,bolaBet=5e5,bolaList=null,sbBusy=false,sbBet=1e6,sbEntered=false,sbMatch=null;
+let slotBet=5e5,slotBusy=false,bolaBusy=false,bolaSel=null,bolaBet=5e5,bolaList=null,sbBusy=false,sbBusyT=0,sbBet=1e6,sbEntered=false,sbMatch=null;
 const judiRow=()=>`<h4 class="grp-h">🎰 Kasino dan judi</h4><button class="opt" data-a="actv" data-v="judi" ${S.age<18?'disabled data-age=1':''}><span class="em${S.age<18?' off':''}" aria-hidden="true">🎰</span><span class="rt"><h3>Kasino dan judi</h3><p>${S.age<18?'Mulai umur 18 tahun':'Slot, taruhan bola, dan sabung ayam'}</p></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
 const GT={judi:'Kasino dan judi',slot:'Mesin slot',bola:'Taruhan bola',sabung:'Sabung ayam'};
 function judiHTML(v){
@@ -6508,12 +6507,13 @@ function sbUndercover(){
   ]};
   EVE.orang_asing='🕵️';setTimeout(()=>showEvent(ev),0);
 }
-async function sbFight(own){
+async function sbFight(own){try{await sbFight0(own)}catch(e){sbBusy=false;sbSel=null;sbMatch=null;try{refreshTab()}catch(x){}}}
+async function sbFight0(own){
   if(sbBusy||S.prison||S.age<18)return;
   const g=gb();let sel=own?'own':sbSel;if(!sel)return;
   if(S.money<sbBet){popT='Sabung ayam';out('Uangmu tidak cukup untuk taruhan ini.','plain');return}
   if(own&&(!g.ayam||S.done.ayamcedera))return;
-  sbBusy=true;const bet=sbBet;S.money-=bet;
+  sbBusy=true;sbBusyT=Date.now();const bet=sbBet;S.money-=bet;
   let pa,pb,nameA,nameB,pick_;
   if(own){pa=g.ayam.pw;pb=rnd(40,85);nameA=g.ayam.n;nameB='Lawan';pick_='a'}
   else{pa=sbMatch.a.pw;pb=sbMatch.b.pw;nameA=sbMatch.a.n;nameB=sbMatch.b.n;pick_=sbSel}
@@ -6565,8 +6565,8 @@ Object.assign(BZ,{
   sbEntered=true;sbMatch=null;
   if(Math.random()<.2){sbMatch=sbNew();sbUndercover();return}
   refreshTab()},
- sbpick:d=>{if(sbBusy)return;sbSel=d.s;sbFight(false)},
- sbbet:d=>{if(sbBusy)return;sbBet=+d.v;refreshTab()},
+ sbpick:d=>{if(sbBusy&&Date.now()-sbBusyT<12000)return;sbBusy=false;sbSel=d.s;sbFight(false)},
+ sbbet:d=>{if(sbBusy&&Date.now()-sbBusyT<12000)return;sbBusy=false;sbBet=+d.v;refreshTab()},
  sbnext:()=>{sbMatch=null;refreshTab()},
  sbbuy:()=>{const g=gb();if(g.ayam||S.money<3e6)return;g.ayam={n:pick(AYAM),pw:rnd(45,65),w:0,l:0};popT='Ayam aduan';out('Kamu membeli seekor ayam aduan bernama '+g.ayam.n+'.','plain',{money:-3e6});rf()},
  sbtrain:()=>{const g=gb();if(!g.ayam)return;popT='Latih ayam';
@@ -22975,10 +22975,10 @@ function case8Open(x,ev){S.cs8=S.cs8||[];const o=S.cs8.find(c=>c.cid===x.id);
   if(o){o.ev=Math.min(99,o.ev+Math.round(ev/2));return o}
   const c={id:'c'+S.age+'_'+x.id,cid:x.id,n:x.n,ev:Math.min(95,Math.round(ev)),age:S.age};S.cs8.push(c);return c}
 /* ---------- jalannya aksi ---------- */
-let CR8=null,CR8T=null;
+let CR8=null,CR8T=null,NK8=0;
 function cr8Start(x,v,pl){
   const c=x.crime,t=TIER108[x.id]||1,kd=KIND108[x.id]||'curi',P=pl||{intel:0,gear:0,esc:0,ins:0};
-  const risk=crimeRisk(c)-crimBonus(c)+(v-50)/300+ht8()/400-P.intel*.05-P.gear*.04-(P.ins||0)*.05;
+  const risk=crimeRisk(c)+NK8-crimBonus(c)+(v-50)/300+ht8()/400-P.intel*.05-P.gear*.04-(P.ins||0)*.05;
   const pool=MOM108[kd].filter(m=>!m[2]||m[2].includes(x.id)),must=pool.filter(m=>m[2]),rest=pool.filter(m=>!m[2]).sort(()=>Math.random()-.5);
   const ms=must.concat(rest).slice(0,t).sort(()=>Math.random()-.5);
   CR8={x,c,t,v,P,plan:!!pl,risk,lm:(.75+v/200)*(1+P.gear*.05),heat:0,ev:0,ms,i:0,prev:''};cr8Show();
@@ -23548,7 +23548,7 @@ MOM108.palsu=[
   ['Perbaiki semalaman',R=>{R.lm*=.95;R.risk-=.02;return 'Kamu begadang membongkar printer sampai bisa jalan lagi.'}]]]];
 cr8Start=function(x,v,pl){
   const c=x.crime,t=TIER108[x.id]||1,kd=KIND108[x.id]||'curi',P=pl||{intel:0,gear:0,esc:0,ins:0};
-  const risk=crimeRisk(c)-crimBonus(c)+(v-50)/300+ht8()/400-P.intel*.05-P.gear*.04-(P.ins||0)*.05;
+  const risk=crimeRisk(c)+NK8-crimBonus(c)+(v-50)/300+ht8()/400-P.intel*.05-P.gear*.04-(P.ins||0)*.05;
   const pool=(MOM108[kd]||MOM108.curi).filter(m=>(!m[2]||m[2].includes(x.id))&&(!m[3]||m[3].includes(x.id))),must=pool.filter(m=>m[2]),rest=pool.filter(m=>!m[2]).sort(()=>Math.random()-.5);
   const ms=must.concat(rest).slice(0,t).sort(()=>Math.random()-.5);
   CR8={x,c,t,v,P,plan:!!pl,risk,lm:(.75+v/200)*(1+P.gear*.05),heat:0,ev:0,ms,i:0,prev:''};cr8Show();
@@ -25285,7 +25285,7 @@ if(!gdTm)gdTm=setInterval(gdTick,250);
 window.__t117={GD,gdTick,gdStart,get gd(){return S&&S.gpd},cur:gdCur,ctx:gCtx,at:gAt};
 
 /* ===== v118: lewati tutorial, deskripsi menu Pekerjaan, splash, cek pembaruan ===== */
-const APP_VER=143;
+const APP_VER=145;
 const UPD_REPO='OWNER/REPO';
 let tutSkipAll=false;
 /* --- deskripsi menu Pekerjaan (bukan lagi "Mulai umur N tahun") --- */
@@ -25890,8 +25890,8 @@ HM54.level=()=>{openSheet('event','⭐ Level',lvlHTML(),true)};
 mmEl.addEventListener('click',e=>{const b=e.target.closest('#mmGem,#mmLvl');if(!b)return;
   const back='<button class="btn ghost" data-mm="back">Kembali</button>',gm=b.id==='mmGem';
   $('#mmList').innerHTML=back+'<h3 class="mm-h">'+(gm?'💎 Gems':'⭐ Level')+'</h3>'+(gm?gemHTML():lvlHTML())+back;mmShow('list');mmEl.scrollTop=0});
-{const _o=openMM;openMM=function(){const r=_o.apply(this,arguments);gemUI();return r}}
-{const _r=render;render=function(){const r=_r.apply(this,arguments);gemUI();return r}}
+{const _o=openMM;openMM=function(){const r=_o.apply(this,arguments);try{gemUI()}catch(e){bootErr('gemUI',e)}return r}}
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{gemUI()}catch(e){bootErr('gemUI',e)}return r}}
 gemUI();
 if(AG.gxNote){const n=AG.gxNote;AG.gxNote=0;asave();setTimeout(()=>gainT('+'+n.g+' 💎 +'+n.x+' XP'),1800)}
 window.__t127={gemAdd,xpAdd,gnLvl,gnRib,gnAch,gemHTML,lvlHTML,GN_ACH};
@@ -26238,20 +26238,20 @@ ${pk&&!expOwn(pk.id)?`<div class="ad-pk"><b>🎁 ${esc(pk.n)}</b><span>${pk.f.le
 }}
 /* hub Toko */
 gmNav=function(){return ''};
-const TKT=[['exp','🧩','Ekspansi'],['shop','🧪','Item'],['bag','🎒','Tas'],['daily','🎁','Harian']];
+const TKT=[['exp','🧩','Ekspansi'],['shop','🧪','Item'],['bag','🎒','Tas']];
 gmT.exp=gmT.shop=gmT.bag=gmT.daily='🛒 Toko';
 gmRender=function(v){
   const isT=TKT.some(t=>t[0]===v);
   const tabs=isT?'<div class="cz-tabs" role="tablist">'+TKT.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===v}" class="cz-t${t[0]===v?' on':''}${t[0]==='daily'&&(dailyReady()||tkPending())?' dot':''}" data-gm="${t[0]}"><span aria-hidden="true">${t[1]}</span>${t[2]}</button>`).join('')+'</div>':'';
   const body=v==='home'?gemHTML():tabs+gmView(v);
   if(gmCtx==='mm'){const back='<button class="btn ghost" data-mm="back">Kembali</button>';
-    $('#mmList').innerHTML=back+'<h3 class="mm-h">'+(v==='home'?'💎 Gems':'🛒 Toko')+'</h3>'+body+back;mmShow('list');mmEl.scrollTop=0}
-  else openSheet('event',v==='home'?'💎 Gems':'🛒 Toko',body,true);
+    $('#mmList').innerHTML=back+'<h3 class="mm-h">'+(v==='home'?'💎 Gems':v==='daily'?'📋 Tugas harian':'🛒 Toko')+'</h3>'+body+back;mmShow('list');mmEl.scrollTop=0}
+  else openSheet('event',v==='home'?'💎 Gems':v==='daily'?'📋 Tugas harian':'🛒 Toko',body,true);
 };
 HM54.toko=()=>{gmCtx='sheet';gmRender('exp')};
 {const g=document.querySelector('.mm-grid');if(g&&!document.getElementById('mmShop')){const b=document.createElement('button');b.className='mm-tile';b.id='mmShop';b.type='button';b.innerHTML='<span class="mi" aria-hidden="true">🛒</span><b>Toko</b><small>Ekspansi, item, dan hadiah</small>';g.appendChild(b)}}
 mmEl.addEventListener('click',e=>{if(e.target.closest('#mmShop')){gmCtx='mm';gmRender('exp')}});
-{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);const row='<div class="stack"><button class="btn ghost" data-a="toko">🛒 Toko'+(dailyReady()||tkPending()?' 🔴':'')+'</button></div>';return i<0?h+row:h.slice(0,i)+row+h.slice(i)}}
+{const _m=menuHTML;menuHTML=function(){const h=_m(),k='<div class="stack"><button class="btn ghost" data-a="mainmenu">';const i=h.indexOf(k);return h}}
 {const _g=gemUI;gemUI=function(){_g();['hGem','mmGem'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('dot')});['menuBtn','mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.toggle('dot',dailyReady()||tkPending())})}}
 /* item baru */
 GITEM.push(
@@ -26703,10 +26703,10 @@ gmRender=function(v){
     if(mm)$('#mmList').innerHTML='<div class="tk-top"><div class="tk-h"><button type="button" class="tk-back" data-mm="back" aria-label="Kembali">‹</button><h3>Gems</h3></div></div>'+body;
     else{openSheet('event','💎 Gems',body,true);return}
     mmShow('list');mmEl.scrollTop=0;return}
-  const hd=mm?`<div class="tk-h"><button type="button" class="tk-back" data-mm="back" aria-label="Kembali">‹</button><h3>Toko</h3><span class="tk-gem">💎 ${AG.gem||0}</span></div>`:`<div class="tk-h tk-hs"><span class="tk-gem">Gemsmu 💎 ${AG.gem||0}</span></div>`;
+  const hd=mm?`<div class="tk-h"><button type="button" class="tk-back" data-mm="back" aria-label="Kembali">‹</button><h3>${v==='daily'?'Tugas harian':'Toko'}</h3><span class="tk-gem">💎 ${AG.gem||0}</span></div>`:`<div class="tk-h tk-hs"><span class="tk-gem">Gemsmu 💎 ${AG.gem||0}</span></div>`;
   const body=`<div class="tk-top">${hd}${tabs}</div>`+gmView(v);
   if(mm){$('#mmList').innerHTML=body;mmShow('list');mmEl.scrollTop=0}
-  else openSheet('event','🛒 Toko',body,true);
+  else openSheet('event',v==='daily'?'📋 Tugas harian':'🛒 Toko',body,true);
 };
 {const st=document.createElement('style');st.textContent=`
 #mm.mm-lst .intro-em,#mm.mm-lst h1,#mm.mm-lst .tagline,#mm .intro-em{display:none}
@@ -28410,6 +28410,419 @@ HM54.skok=()=>{const b=SKB[SKI],g=pcV('skg')||'cerah';if(!b)return;closeSheet();
 {const _ah=actHTML;actHTML=function(){let h=_ah();const rows=actOpt('bbs','💈','Barbershop','Potong dan warnai rambut',S.age<12)+actOpt('brj','☀️','Berjemur','Atur tempat dan lamanya',S.age<12)+actOpt('skn','🧴','Skincare','Rawat kulit dan wajah',S.age<12);
   const m='<button class="opt" data-a="actv" data-v="kes">';const i=h.indexOf(m);return i<0?h+rows:h.slice(0,i)+rows+h.slice(i)}}
 
+/* ===================== v144: kursus memasak & menyanyi, karier Koki ===================== */
+const SKT=[0,15,30,50,70,90];
+const SKD={mk:{n:'memasak',e:'🍳',min:10,lv:['Pemula','Dasar','Terampil','Mahir','Ahli','Master chef'],ttl:'Kursus memasak',sub:'Dari dapur rumah sampai sekolah kuliner.'},
+ ny:{n:'menyanyi',e:'🎤',min:8,lv:['Pemula','Dasar','Terampil','Mahir','Ahli','Diva'],ttl:'Kursus menyanyi',sub:'Dari kamar mandi sampai panggung.'}};
+const skl=()=>{if(!S.skl)S.skl={mk:0,ny:0};return S.skl};
+const sklLv=k=>{let r=0;SKT.forEach((t,i)=>{if(skl()[k]>=t)r=i});return SKD[k].lv[r]};
+const sklBar=k=>bzS('Kemampuan '+SKD[k].n,skl()[k],'var(--s3)',skl()[k]+'/100 · '+sklLv(k));
+let popBarX=null;
+{const _sp=showPop;showPop=function(a,b,c,d){_sp(a,b,c,d);if(popBarX){const f=$('#pFx');if(f)f.insertAdjacentHTML('beforeend','<div style="flex:0 0 100%;width:100%;margin-top:6px;text-align:left">'+popBarX+'</div>');popBarX=null}}}
+const SKC={
+ mk:[['lat','🏠','Latihan di dapur rumah',0,0,[3,6],'Kamu bereksperimen dengan bumbu di dapur rumah.'],
+     ['dsr','👩‍🍳','Kelas masak dasar',1e6,0,[6,10],'Kamu belajar teknik dasar: memotong, menumis, dan mengatur api.'],
+     ['lnj','🍲','Kelas masakan Nusantara',4e6,25,[8,13],'Kamu mendalami bumbu dasar dan masakan dari berbagai daerah.'],
+     ['pro','👨‍🍳','Sekolah kuliner profesional',15e6,55,[11,17],'Kamu digembleng chef profesional di dapur sekolah kuliner.']],
+ ny:[['lat','🛁','Latihan vokal di rumah',0,0,[3,6],'Kamu berlatih tangga nada sampai tetangga ikut hafal lagunya.'],
+     ['dsr','🎼','Les vokal dasar',1e6,0,[6,10],'Kamu belajar pernapasan dan menjaga nada.'],
+     ['lnj','🎶','Les vokal lanjutan',4e6,25,[8,13],'Kamu melatih jangkauan nada dan teknik vibrato.'],
+     ['pro','🎙️','Pelatih vokal profesional',15e6,55,[11,17],'Pelatih vokal profesional membongkar kebiasaan lamamu.']]
+};
+const SKL={mk:[['Lomba masak antar kampung','🥘',0,18,0],['Kompetisi masak provinsi','🍽️',30,34,1]],
+ ny:[['Lomba menyanyi antar kampung','🎤',0,18,0],['Festival menyanyi provinsi','🎶',30,34,1]]};
+const sklAfter=(k,g)=>{
+  if(k==='ny'){if(S.mus&&S.mus.sk!=null)S.mus.sk=clamp(S.mus.sk+Math.round(g/3));S.aks=clamp((S.aks||0)+Math.round(g/4))}
+  if(k==='mk'&&S.koki)S.koki.act=1;
+};
+function sklGain(k,g,msg,kind,fx){
+  const s=skl(),o=s[k];s[k]=clamp(o+g);const r=s[k]-o;
+  sklAfter(k,r);
+  if(k==='mk'&&s.mk>=90)aflag('mk90');if(k==='ny'&&s.ny>=90)aflag('ny90');
+  popBarX=sklBar(k);
+  out(msg+(r?' Kemampuan '+SKD[k].n+' naik '+r+' poin.':' Kemampuanmu sudah di puncak.'),kind||'good',fx);
+  rf();
+}
+const sklSoft=(attr,why)=>why?`data-soft=1 data-why="${esc(why)}"`:'';
+function sklRow(k){
+  const s=skl(),D=SKD[k];
+  let h=`<div class="cur"><h3>${D.e} ${D.ttl}</h3><p>${sklLv(k)}</p>${bzW('Kemampuan '+D.n,s[k],'var(--s3)')}</div>`;
+  h+='<h4 class="grp-h">📚 Kelas</h4>';
+  SKC[k].forEach((c,i)=>{
+    const why=s[k]<c[4]?'Butuh kemampuan '+D.n+' minimal '+c[4]+' untuk kelas ini.':(S.money<c[3]?'Uangmu belum cukup.':'');
+    h+=`<div class="row"><span class="em" aria-hidden="true">${c[1]}</span><div class="rt"><h3>${c[2]}</h3><p>${c[3]?rp(c[3]):'Gratis'}</p></div><button class="btn" data-a="sk4" data-k="cls" data-s="${k}" data-i="${i}" ${sklSoft('',why)}>${c[3]?'Ikut':'Latih'}</button></div>`;
+  });
+  h+='<h4 class="grp-h">🏆 Lomba</h4>';
+  SKL[k].forEach((c,i)=>{
+    const why=S.age<12?'Peserta minimal berumur 12 tahun.':s[k]<c[2]?'Butuh kemampuan '+D.n+' minimal '+c[2]+' untuk ikut.':'';
+    h+=`<div class="row"><span class="em" aria-hidden="true">${c[1]}</span><div class="rt"><h3>${c[0]}</h3><p>${i?'Saingannya lebih berat':'Untuk yang baru mencoba'}</p></div><button class="btn" data-a="sk4" data-k="lmb" data-s="${k}" data-i="${i}" ${sklSoft('',why)}>Ikut</button></div>`;
+  });
+  return h;
+}
+const SKA={
+ cls:d=>{
+  const k=d.s,i=+d.i,c=SKC[k][i],s=skl(),key='skl_'+k+'_'+c[0];
+  if(S.age<SKD[k].min)return;
+  popT=c[2];
+  if(S.done[key]){out('Tahun ini kamu sudah ikut "'+c[2].toLowerCase()+'". Beri waktu agar ilmunya mengendap.','plain');return}
+  if(s[k]<c[4]||S.money<c[3]){out(S.money<c[3]?'Uangmu belum cukup untuk biaya kelas ini.':'Kemampuanmu belum cukup untuk kelas ini.','plain');return}
+  S.done[key]=1;
+  const g=rnd(c[5][0],c[5][1]);
+  sklGain(k,g,c[6],'good',{money:-c[3],bahagia:k==='ny'?2:1,pintar:c[3]>=4e6?1:0});
+ },
+ lmb:d=>{
+  const k=d.s,i=+d.i,c=SKL[k][i],s=skl(),key='skl_lmb_'+k+'_'+i;
+  popT=c[0];
+  if(S.age<12||s[k]<c[2]){out('Kamu belum memenuhi syarat untuk ikut lomba ini.','plain');return}
+  if(S.done[key]){out('Tahun ini kamu sudah ikut lomba ini.','plain');return}
+  S.done[key]=1;
+  const sc=s[k]-c[4]*14+rnd(-22,22),n=SKD[k].n;
+  const pz=i?[18e6,3e6]:[3e6,5e5];
+  if(sc>=60){
+    if(k==='mk')aflag('mklmb');else aflag('nylmb');
+    if(S.mus&&S.mus.fame!=null)S.mus.fame=clamp(S.mus.fame+(i?4:2));
+    if(S.koki)S.koki.rep=clamp(S.koki.rep+(k==='mk'?(i?3:1):0));
+    const g=rnd(3,6);popBarX=null;
+    sklGain(k,g,'Kamu juara satu '+c[0].toLowerCase()+'. Hadiahnya '+rp(pz[0])+'.','good',{money:pz[0],bahagia:8});
+  }else if(sc>=42){
+    sklGain(k,rnd(2,4),'Kamu meraih juara harapan di '+c[0].toLowerCase()+'.','good',{money:pz[1],bahagia:3});
+  }else{
+    sklGain(k,rnd(1,3),'Kamu belum beruntung di '+c[0].toLowerCase()+', tetapi banyak belajar dari peserta lain.','plain',{bahagia:-1});
+  }
+ }
+};
+HM54.sk4=d=>SKA[d.k]&&SKA[d.k](d);
+V77.kmasak=()=>sklRow('mk');V77T.kmasak='Kursus memasak';
+V77.knyanyi=()=>sklRow('ny');V77T.knyanyi='Kursus menyanyi';
+const sklOpt=k=>{const D=SKD[k],off=S.age<D.min,v=k==='mk'?'kmasak':'knyanyi';
+  return `<button class="opt" data-a="actv" data-v="${v}" ${off?'disabled data-age=1':''}><span class="em${off?' off':''}" aria-hidden="true">${D.e}</span><span class="rt"><h3>${D.ttl}</h3><p>${D.sub}</p>${off?'':`<span class="lvl"><span>${sklLv(k)}</span><b>${skl()[k]}</b></span><span class="bar" style="--c:var(--s3)"><i style="width:${skl()[k]}%"></i></span>`}</span>${CHEV}</button>`};
+VR16.kmasak=()=>sklOpt('mk');VR16.knyanyi=()=>sklOpt('ny');
+M16.kmasak='kursus';M16.knyanyi='kursus';
+{const K=G16.kursus;K.sub='Akting, musik, memasak, menyanyi, dan bela diri.';K.tabs.splice(2,0,['Memasak','kmasak'],['Menyanyi','knyanyi']);K.names.push('Kursus memasak','Kursus menyanyi')}
+/* manfaat tahunan */
+yearHook(()=>{
+  if(!S.alive)return;const s=skl();
+  if(S.age>=14&&s.mk>=30){const sv=Math.round(s.mk*20e3);chg({money:sv});L('Masakan buatanmu sendiri menghemat uang makan sekitar '+rp(sv)+'.','good');if(s.mk>=50)chg({sehat:1})}
+  if(s.ny>=40)chg({bahagia:1});
+});
+ACH.push(['Pendidikan','🍳','Master chef rumahan','Kemampuan memasak mencapai 90.',()=>aF('mk90'),2],
+ ['Pendidikan','🎤','Suara emas','Kemampuan menyanyi mencapai 90.',()=>aF('ny90'),2],
+ ['Pendidikan','🥘','Juara lomba masak','Juara satu lomba masak.',()=>aF('mklmb'),1],
+ ['Pendidikan','🏅','Juara lomba menyanyi','Juara satu lomba menyanyi.',()=>aF('nylmb'),1]);
+
+/* ---------- Koki: karier khusus ---------- */
+const KKRK=['Asisten dapur','Juru masak','Chef de partie','Sous chef','Chef eksekutif','Chef bintang'];
+const KKT=[0,12,30,50,72,90],KKS=[0,10,30,50,70,85];
+const KKWP=['Warung makan','Restoran keluarga','Restoran hotel','Hotel bintang empat','Hotel bintang lima','Restoran milikmu'];
+const KKPAY=[36e6,54e6,84e6,130e6,240e6,500e6];
+const KKCU=[['nus','Nusantara',['Rendang','Soto','Gulai','Sate','Nasi liwet','Pepes ikan','Gudeg','Rawon','Ayam betutu']],
+ ['brt','Barat',['Steak','Pasta','Sup krim','Risotto','Ayam panggang','Burger gourmet']],
+ ['asi','Asia',['Ramen','Dimsum','Kari','Nasi goreng kimchi','Pad thai','Tempura']],
+ ['kue','Kue dan roti',['Roti sobek','Croissant','Tart buah','Brownies','Bolu gulung','Pastri keju']],
+ ['fus','Fusion',['Rendang taco','Sate truffle','Soto ramen','Nasi liwet risotto','Pizza balado']]];
+const KKSF=['Spesial','Saus Rahasia','Versi Modern','Andalan Dapur','Musiman'];
+const kkRk=()=>{const k=S.koki;let a=0,b=0;KKT.forEach((t,i)=>{if(k.rep>=t)a=i});KKS.forEach((t,i)=>{if(skl().mk>=t)b=i});return Math.min(a,b)};
+const kkBest=()=>{const m=S.koki.menu;return m.length?Math.max(...m.map(x=>x.q)):0};
+const kkDone=()=>{workStress();rf()};
+const kkBar=()=>{const k=S.koki;return bzW('Reputasi',k.rep,'var(--s3)')+bzW('Kemampuan memasak',skl().mk,'var(--s2)')+stressBar()};
+function kkHTML(){
+  if(S.age<17)return '<p class="note">Karier koki baru bisa dimulai umur 17 tahun.</p>';
+  const k=S.koki;
+  if(!k){
+    const why=S.job?'Tinggalkan pekerjaan biasamu dulu.':skl().mk<10?'Ikut kursus memasak dulu sampai kemampuanmu minimal 10.':'';
+    return '<div class="cur"><h3>👨‍🍳 Dunia dapur profesional</h3><p>Dari asisten dapur warung sampai chef bintang.</p></div>'+bizRow('🍳','Mulai bekerja di dapur','',`<button class="btn" data-a="kka" data-k="start" ${sklSoft('',why)}>Mulai</button>`)
+      +bizRow('🎓','Kursus memasak','',`<button class="btn" data-a="kka" data-k="kurs">Buka</button>`);
+  }
+  const r=kkRk(),pay=KKPAY[r];
+  let h=`<div class="cur"><h3>👨‍🍳 ${KKRK[r]}</h3><p>${KKWP[r]} · Gaji ${rp(pay)} per tahun</p>${kkBar()}</div>`;
+  h+='<h4 class="grp-h">🔥 Dapur</h4>'
+   +bizRow('🍳','Bertugas di dapur','',`<button class="btn" data-a="kka" data-k="shift">Lakukan</button>`)
+   +optE('kkmn','📖','Menu andalan',k.menu.length+' hidangan')
+   +optE('kkcp','🏆','Kompetisi masak',k.st.win+' kali juara');
+  h+='<h4 class="grp-h">📣 Sorotan</h4>'
+   +bizRow('📺','Tampil di acara masak televisi','',`<button class="btn" data-a="kka" data-k="tv" ${sklSoft('',r<3?'Pangkatmu belum cukup untuk diundang ke televisi.':'')}>Ikut</button>`)
+   +bizRow('🎓','Kursus memasak','',`<button class="btn" data-a="kka" data-k="kurs">Buka</button>`);
+  h+=kkQuit?`<div class="cur"><h3>🚪 Berhenti jadi koki?</h3><p>Kamu melepas celemek dan menutup kariermu di dapur.</p><button class="btn danger" data-a="kka" data-k="quit2">Ya, berhenti</button><button class="btn ghost" data-a="kka" data-k="quitno">Batal</button></div>`:bizRow('🚪','Berhenti jadi koki','',`<button class="btn" data-a="kka" data-k="quitq">Berhenti</button>`);
+  return h;
+}
+let kkQuit=false;
+function kkMnHTML(){
+  const k=S.koki;
+  let h=`<p class="note">Kuasai satu jenis masakan, lalu ciptakan hidangan baru di atasnya.</p>`+bizRow('🧑‍🍳','Racik hidangan baru','',`<button class="btn" data-a="kka" data-k="dish">Racik</button>`);
+  const cu=k.cu||{};
+  h+='<h4 class="grp-h">⭐ Penguasaan</h4>'+KKCU.map(c=>bzW(c[1],Math.min(100,(cu[c[0]]||0)*14),'var(--s3)')).join('');
+  if(!k.menu.length)return h+'<p class="note">Belum ada hidangan di menumu.</p>';
+  return h+'<h4 class="grp-h">📖 Menu</h4>'+k.menu.slice().sort((a,b)=>b.q-a.q).map(x=>`<div class="row"><span class="em" aria-hidden="true">${x.q>=80?'🌟':x.q>=60?'🍽️':'🍲'}</span><div class="rt"><h3>${esc(x.n)}</h3><p>${esc(x.c)} · dibuat umur ${x.y}</p>${bzS('Kualitas',x.q,'var(--s3)')}</div></div>`).join('');
+}
+Object.assign(mzFmt,{kkbud:rp});
+const KKCP=[['Lomba masak kampung','🥘',0,0,-12,2e6,[4,1]],['Kompetisi chef nasional','🍽️',30,40,14,15e6,[8,3]],['Festival kuliner internasional','🌏',60,65,26,80e6,[14,5]]];
+function kkCpHTML(){
+  const k=S.koki;
+  return '<p class="note">Tiap kompetisi bisa diikuti sekali setahun.</p>'+KKCP.map((c,i)=>{
+    const why=k.rep<c[2]?'Reputasimu belum cukup untuk kompetisi ini.':skl().mk<c[3]?'Kemampuan memasakmu belum cukup.':'';
+    return `<div class="row"><span class="em" aria-hidden="true">${c[1]}</span><div class="rt"><h3>${c[0]}</h3><p>Hadiah ${rp(c[5])}</p></div><button class="btn" data-a="kka" data-k="cp" data-i="${i}" ${sklSoft('',why)}>Ikut</button></div>`}).join('')
+   +`<p class="note">Total juara: ${k.st.win}. Acara televisi: ${k.st.tv}.</p>`;
+}
+const kkViews={koki:kkHTML,kkmn:kkMnHTML,kkcp:kkCpHTML};
+{const _jr=jobRouter;jobRouter=function(){if(!S.prison&&kkViews[jobView])return kkViews[jobView]();return _jr()}}
+Object.assign(JT,{koki:'Koki',kkmn:'Menu andalan',kkcp:'Kompetisi masak'});
+Object.assign(OKBACK,{kkmn:'koki',kkcp:'koki'});
+Object.assign(JTUT,{
+ koki:'Karier koki bertumpu pada reputasi dan kemampuan memasak. Kemampuan memasak dilatih lewat kursus memasak, bertugas di dapur, dan lomba. Pangkat ditentukan oleh yang terendah di antara reputasi dan kemampuan memasakmu. Gaji dibayar tiap tahun sesuai pangkat selama kamu tidak punya pekerjaan biasa. Reputasi turun pelan jika kamu tidak aktif setahun penuh.',
+ kkmn:'Setiap tahun kamu bisa meracik satu hidangan baru. Kualitasnya dipengaruhi kemampuan memasak, penguasaan jenis masakan, dan anggaran bahan. Hidangan berkualitas tinggi menaikkan reputasi, dan menu terbaikmu ikut menentukan peluang di kompetisi. Menu maksimal delapan hidangan.',
+ kkcp:'Kompetisi menguji kemampuan, reputasi, dan menu terbaikmu. Juara memberi hadiah uang dan reputasi. Kompetisi yang lebih besar butuh reputasi dan kemampuan lebih tinggi.'});
+CJOB.koki='c_koki';CBL.koki=['Koki','Dari asisten dapur sampai chef bintang'];
+EXP.push({id:'c_koki',e:'👨‍🍳',n:'Koki',tag:CBL.koki[1],price:250,f:[CBL.koki[1]],pack:'biz',sing:1});
+{CGRP.biz.push('koki');const pk=EXPI('biz'),sum=CGRP.biz.reduce((a,k)=>a+CPK(k,'biz'),0);
+ pk.price=Math.round(sum*.8/10)*10;pk.sum=sum;pk.tag='Paket '+CGRP.biz.length+' karier, lebih hemat dari satuan.';pk.f=CGRP.biz.map(k=>CBL[k][0]+': '+CBL[k][1]);
+ const ka=EXPI('karier_all');if(ka){const all=Object.keys(CGRP).reduce((a,g)=>a+CGRP[g].reduce((b,k)=>b+CPK(k,g),0),0);ka.sum=all;ka.price=Math.round(all*.75/10)*10;ka.f=Object.keys(CGRP).map(g=>EXPI(g).n+' ('+CGRP[g].length+' karier)')}
+ ALLC.push('c_koki')}
+OPE.koki='👨‍🍳';
+JSEC.forEach(s=>{if(s[1]==='Bisnis dan properti'&&!s[2].includes('koki'))s[2].push('koki')});
+{const _jm=jobMenuHTML;jobMenuHTML=function(){
+  let h=_jm();if(S.prison)return h;
+  if(S.koki){const r=kkRk(),c=actCard('koki','👨‍🍳','Koki',KKRK[r]+' · '+KKWP[r],S.koki.rep,'Reputasi');const k='<h4 class="grp-h">⭐ Yang sedang kamu jalani</h4>';
+    h=h.includes(k)?h.replace(k,k+c):k+c+h}
+  else{const o=opt('koki','','Koki',S.age<17?'Mulai umur 17 tahun':'Dapur warung sampai restoran bintang');
+    const a=h.indexOf('<button class="opt" data-a="jv" data-v="prop"');
+    if(a>=0)h=h.slice(0,a)+o+h.slice(a);else h+=o}
+  return h}}
+const KKA={
+ start:()=>{
+  if(S.koki||S.age<17||S.job||skl().mk<10)return;
+  popT='Mulai bekerja di dapur';
+  S.koki={rep:2,yrs:0,act:1,menu:[],cu:{},st:{win:0,tv:0}};aflag('kk1');jobView='koki';
+  out('Kamu melamar ke warung makan ramai di dekat rumah dan diterima sebagai asisten dapur. Hari pertamamu penuh bau bawang dan teriakan pesanan.','good',{bahagia:3});kkDone()},
+ shift:()=>{
+  const k=S.koki;popT='Bertugas di dapur';
+  if(S.done.kk_shift){out('Tahun ini kamu sudah menjalani shift dapur yang berat. Atur napasmu dulu.','plain');return}
+  S.done.kk_shift=1;k.act=1;
+  const r=kkRk(),g=rnd(2,5),rp2=rnd(1,3);k.rep=clamp(k.rep+rp2);
+  const o=skl().mk;skl().mk=clamp(o+g);popBarX=sklBar('mk');
+  out('Kamu menghabiskan banyak malam di '+KKWP[r].toLowerCase()+', mengatur api, memotong, dan menyajikan ratusan porsi. Kemampuan memasakmu naik '+(skl().mk-o)+' poin dan reputasimu naik '+rp2+'.','good',{sehat:-1});kkDone()},
+ kurs:()=>{actView='kmasak';showTab('act',false)},
+ dish:()=>{
+  const k=S.koki;
+  MZD={kkbud:1e6};
+  mzSheet('🧑‍🍳 Racik hidangan baru',`<p class="ev-text">Pilih jenis masakan dan anggaran bahan.</p>`+optS('kdC','Jenis masakan',KKCU.map(c=>[c[0],c[1]+' · penguasaan '+(k.cu[c[0]]||0)]),KKCU[0][0])
+   +mzSl('💰','Anggaran bahan','kkbud',2e5,5e6,1e5,MZD.kkbud,'')
+   +`<button class="choice" data-a="kka" data-k="dishgo"><span class="ltr">A.</span><span>Mulai memasak</span></button>`)},
+ dishgo:()=>{
+  const k=S.koki,cu=pcV('kdC')||'nus',bud=MZD.kkbud||1e6,c=KKCU.find(x=>x[0]===cu)||KKCU[0];
+  closeSheet();popT='Hidangan baru';
+  if(S.done.kk_dish){out('Tahun ini kamu sudah meracik hidangan baru.','plain');return}
+  if(S.money<bud){out('Uangmu belum cukup untuk membeli bahan sebanyak itu.','plain');return}
+  S.done.kk_dish=1;k.act=1;
+  const m=(k.cu[cu]||0);
+  const q=clamp(Math.round(skl().mk*.8+k.rep*.1+Math.min(m,5)*2.5+bud/5e6*14+rnd(-8,10)));
+  const nm=pick(c[2])+' '+pick(KKSF);
+  const it={n:nm,c:c[1],q,y:S.age};
+  if(k.menu.length>=8){const lo=k.menu.reduce((a,b)=>b.q<a.q?b:a);k.menu.splice(k.menu.indexOf(lo),1)}
+  k.menu.push(it);k.cu[cu]=m+1;
+  const rr=q>=70?3:1;k.rep=clamp(k.rep+rr);if(q>=80)aflag('kk80');
+  const g=rnd(1,3);skl().mk=clamp(skl().mk+g);popBarX=sklBar('mk');
+  out('Kamu menciptakan "'+nm+'". '+(q>=80?'Rasanya luar biasa dan seisi dapur bertepuk tangan.':q>=60?'Rasanya enak dan layak masuk menu.':'Rasanya belum matang, tetapi kamu belajar banyak.')+' Kualitas '+q+'/100.',q>=60?'good':'plain',{money:-bud,bahagia:q>=60?3:0});kkDone()},
+ cp:d=>{
+  const k=S.koki,i=+d.i,c=KKCP[i],key='kk_cp'+i;popT=c[0];
+  if(k.rep<c[2]||skl().mk<c[3]){out('Kamu belum memenuhi syarat untuk kompetisi ini.','plain');return}
+  if(S.done[key]){out('Tahun ini kamu sudah ikut kompetisi ini.','plain');return}
+  S.done[key]=1;k.act=1;
+  const sc=skl().mk*.6+k.rep*.25+kkBest()*.15+rnd(-18,18)-c[4];
+  if(sc>=55){k.st.win++;aflag('kkwin');k.rep=clamp(k.rep+c[6][0]);
+    out('Hidanganmu memukau para juri dan kamu menjadi juara. Hadiahnya '+rp(c[5])+'.','good',{money:c[5],bahagia:8})}
+  else if(sc>=40){k.rep=clamp(k.rep+c[6][1]);out('Kamu masuk final dan pulang dengan pujian dari juri.','good',{money:Math.round(c[5]/8),bahagia:3})}
+  else out('Kamu tersingkir di babak awal. Juri mencatat masakanmu kurang berani.','bad',{bahagia:-3});
+  kkDone()},
+ tv:()=>{
+  const k=S.koki;popT='Acara masak televisi';
+  if(kkRk()<3){out('Pangkatmu belum cukup untuk diundang ke televisi.','plain');return}
+  if(S.done.kk_tv){out('Tahun ini kamu sudah tampil di televisi.','plain');return}
+  S.done.kk_tv=1;k.act=1;k.st.tv++;
+  const ok=Math.random()<.4+skl().mk/200;
+  if(ok){k.rep=clamp(k.rep+4);out('Kamu memasak di depan kamera dengan tenang dan pemirsa menyukaimu.','good',{money:rnd(20,60)*1e6,bahagia:5})}
+  else{k.rep=clamp(k.rep-1);out('Kamu gugup di depan kamera dan sausmu gosong. Bayarannya tetap cair.','bad',{money:rnd(10,25)*1e6,bahagia:-2})}
+  kkDone()},
+ quitq:()=>{kkQuit=true;rf()},quitno:()=>{kkQuit=false;rf()},
+ quit2:()=>{kkQuit=false;popT='Berhenti jadi koki';S.koki=null;jobView='menu';out('Kamu melepas celemek untuk terakhir kalinya dan menutup pintu dapur.','plain',{bahagia:-2});kkDone()}
+};
+HM54.kka=d=>KKA[d.k]&&KKA[d.k](d);
+yearHook(()=>{
+  const k=S.koki;if(!k||!S.alive||S.age<17)return;
+  k.yrs++;const r=kkRk();
+  if(!S.job){const p=KKPAY[r];chg({money:p});L('Gaji sebagai '+KKRK[r].toLowerCase()+' di '+KKWP[r].toLowerCase()+': '+rp(p)+'.','good')}
+  const top=k.menu.filter(x=>x.q>=70).length;if(top)k.rep=clamp(k.rep+Math.min(3,top));
+  if(!k.act)k.rep=clamp(k.rep-2);k.act=0;
+  if(r>=5)aflag('kk5');
+});
+function kkEv(){
+  const k=S.koki;if(!k||S.age<17||Math.random()>.12)return null;const r=kkRk(),E=[],bs={min:17,max:100,w:1};
+  E.push(()=>({...bs,id:'kk_kritikus',t:'Kritikus Makanan',x:'Seorang kritikus makanan terkenal duduk di meja pojok restoran tempatmu bekerja.',c:[
+   ['Sajikan menu andalanmu',()=>{if(Math.random()<.35+kkBest()/180){k.rep=clamp(k.rep+7);out('Ulasannya memuji masakanmu setinggi langit.','good',{bahagia:5,money:rnd(1,4)*1e6})}else{k.rep=clamp(k.rep-3);out('Ia menulis bahwa masakanmu belum konsisten.','bad',{bahagia:-4})}}],
+   ['Masak seperti biasa',()=>{k.rep=clamp(k.rep+1);out('Ia mencicipi, mencatat, dan pergi tanpa komentar.','plain')}],
+   ['Minta rekan yang memasak',()=>{out('Rekanmu yang kebagian sorotan, bukan kamu.','plain',{bahagia:-1})}]]}));
+  E.push(()=>({...bs,id:'kk_api',t:'Minyak Terbakar',x:'Minyak di wajan tiba-tiba menyala besar saat jam makan siang.',c:[
+   ['Tutup wajan dengan tutup panci',()=>{k.rep=clamp(k.rep+2);out('Api padam seketika dan semua orang menarik napas lega.','good',{bahagia:2})}],
+   ['Siram dengan air',()=>{out('Api menyambar dan lenganmu melepuh.','bad',{sehat:-rnd(8,15),bahagia:-4,money:-rnd(2,6)*1e5})}],
+   ['Teriak dan evakuasi dapur',()=>{k.rep=clamp(k.rep-1);out('Semua selamat, tetapi pesanan jam makan siang terlambat.','plain',{bahagia:-1})}]]}));
+  E.push(()=>({...bs,id:'kk_rival',t:'Resep Dicuri',x:'Rekan sedapur tiba-tiba menyajikan hidangan yang sangat mirip racikanmu.',c:[
+   ['Tegur dengan baik-baik',()=>{if(Math.random()<.5){k.rep=clamp(k.rep+2);out('Ia mengaku dan meminta maaf.','good',{bahagia:2})}else out('Ia menyangkal dan suasana dapur jadi dingin.','bad',{bahagia:-3})}],
+   ['Lapor ke chef',()=>{k.rep=clamp(k.rep+1);out('Chef menengahi dan namamu dicatat sebagai pencipta hidangan itu.','good',{bahagia:1})}],
+   ['Biarkan saja',()=>{out('Kamu menelan kekesalanmu.','plain',{bahagia:-2})}]]}));
+  E.push(()=>({...bs,id:'kk_vip',t:'Tamu VIP',x:'Seorang tamu penting memesan hidangan yang tidak ada di menu dan hanya memberi waktu satu jam.',c:[
+   ['Terima tantangannya',()=>{if(Math.random()<.4+skl().mk/200){k.rep=clamp(k.rep+6);out('Tamu itu terkesan dan memberi tip besar.','good',{money:rnd(2,8)*1e6,bahagia:5})}else{k.rep=clamp(k.rep-3);out('Hidanganmu tidak sesuai selera sang tamu.','bad',{bahagia:-4})}}],
+   ['Tawarkan menu yang sudah ada',()=>{out('Tamu itu menerima dengan agak kecewa.','plain')}]]}));
+  E.push(()=>({...bs,id:'kk_bahan',t:'Pemasok Terlambat',x:'Pemasok bahan terlambat dan stok hampir habis sebelum jam sibuk.',c:[
+   ['Belanja sendiri ke pasar',()=>{out('Kamu berburu bahan sampai pasar hampir tutup dan dapur terselamatkan.','good',{money:-rnd(2,6)*1e5,bahagia:1,sehat:-1})}],
+   ['Ubah menu hari ini',()=>{if(Math.random()<.6){k.rep=clamp(k.rep+3);out('Menu dadakanmu justru laris.','good',{bahagia:3})}else out('Tamu bingung dengan menu yang berubah.','bad',{bahagia:-2})}]]}));
+  E.push(()=>({...bs,id:'kk_jari',t:'Jari Teriris',x:'Saat memotong bawang terburu-buru, pisau menggores jarimu.',c:[
+   ['Balut lalu lanjut kerja',()=>{out('Kamu lanjut memasak dengan jari berbalut plester.','plain',{sehat:-3,bahagia:-1})}],
+   ['Berhenti dan obati',()=>{out('Kamu mengobati lukanya dan beristirahat sebentar.','plain',{money:-5e4})}]]}));
+  if(r>=2)E.push(()=>({...bs,id:'kk_asing',t:'Tawaran dari Luar Negeri',x:'Seorang pemilik restoran dari luar negeri menawarimu bekerja di dapurnya selama setahun.',c:[
+   ['Ambil tawarannya',()=>{k.rep=clamp(k.rep+6);const o=skl().mk;skl().mk=clamp(o+rnd(3,6));out('Setahun di dapur asing membuka matamu pada teknik baru. Kamu pulang dengan tabungan dan pengalaman.','good',{money:rnd(20,60)*1e6,bahagia:-2})}],
+   ['Tolak, tetap di sini',()=>{out('Kamu memilih tetap di dapur yang kamu kenal.','plain')}]]}));
+  return pick(E)()}
+Object.assign(EVE,{kk_kritikus:'📝',kk_api:'🔥',kk_rival:'🥷',kk_vip:'🤵',kk_bahan:'🚚',kk_jari:'🩹',kk_asing:'✈️'});
+{const _pe=pickEvent;pickEvent=function(){return kkEv()||_pe()}}
+ACH.push(['Bisnis','👨‍🍳','Dapur pertamamu','Memulai karier sebagai koki.',()=>aF('kk1'),1],
+ ['Bisnis','🌟','Menu andalan','Menciptakan hidangan dengan kualitas 80 ke atas.',()=>aF('kk80'),2],
+ ['Bisnis','🏆','Juara dapur','Memenangkan kompetisi masak sebagai koki.',()=>aF('kkwin'),2],
+ ['Bisnis','⭐','Chef bintang','Mencapai pangkat tertinggi koki.',()=>aF('kk5'),3]);
+/* migrasi: pekerjaan biasa "koki" lama menjadi karier khusus */
+{const _mg=migrate;migrate=function(){_mg();
+  if(S.job&&S.job.key==='koki'){const lv=Math.min(2,S.job.lvl||0);
+    S.koki={rep:[8,24,44][lv],yrs:S.job.years||0,act:1,menu:[],cu:{},st:{win:0,tv:0}};
+    skl().mk=Math.max(skl().mk,[15,32,52][lv]);S.job=null;
+    AG.exp=AG.exp||{};if(!AG.exp.c_koki){AG.exp.c_koki=1;asave()}aflag('kk1')}
+  if(S.jobPool)S.jobPool=S.jobPool.filter(x=>x!=='koki');
+}}
+
+/* ===================== v145 ===================== */
+/* ---- popup hasil beli / tukar ---- */
+function buyPop(e,title,text,ok){
+  try{adClose()}catch(x){}
+  const d=document.createElement('div');d.id='expAd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);
+  const g=ok===false?['#8A3B3B','#C0654A']:['#2646C9','#8A4FFF'];
+  d.innerHTML=`<div class="ad-c"><div class="ad-top" style="--g1:${g[0]};--g2:${g[1]}"><div class="ad-e" aria-hidden="true">${e}</div><h3>${esc(title)}</h3></div><div class="ad-b"><p class="ad-s" style="font-size:15px;margin:6px 0 14px">${esc(text)}</p><button type="button" class="btn big" data-ad="x">Oke</button></div></div>`;
+  document.body.appendChild(d);
+}
+{const _eb=expBuy;expBuy=function(id){
+  const x=EXPI(id),had=x&&expOwn(id),g0=AG.gem||0;
+  _eb(id);
+  if(x&&!had&&expOwn(id)){
+    setTimeout(()=>buyPop('🎉',x.n+' terbuka',x.tag+' Berlaku di semua hidupmu. Sisa gems: '+(AG.gem||0)+' 💎.'),30)}
+}}
+{const _gr=gmRender;gmRender=function(v){
+  const m=gmMsg;
+  if(m&&v!=='home'){gmMsg='';const bad=/belum cukup|habis|penuh|sudah kamu ambil|hanya bisa/.test(m);
+    const ttl=bad?'Belum bisa':/masuk ke tas/.test(m)?'Item dibeli':/Hari ke-/.test(m)?'Hadiah harian':'Toko';
+    setTimeout(()=>buyPop(bad?'⚠️':/masuk ke tas/.test(m)?'🎒':'🎁',ttl,m,!bad),30)}
+  return _gr(v)}}
+{const _ru=rdUse;rdUse=function(s){const r=_ru(s);
+  if(r){setTimeout(()=>buyPop(r.ok?'🎁':'⚠️',r.ok?'Kode berhasil ditukar':'Kode belum bisa dipakai',r.t,!!r.ok),30)}
+  return r}}
+/* ---- tombol mengambang: Toko dan Tugas harian ---- */
+{
+  const st=document.createElement('style');
+  st.textContent='.fab{position:fixed;right:12px;z-index:30;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.2);font-size:21px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.fab[hidden]{display:none}.fab.dot::after{content:"";position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:var(--margin,#d9534f);border:2px solid var(--paper,#fff)}';
+  document.head.appendChild(st);
+  const mk=(id,em,lab)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='fab';b.setAttribute('aria-label',lab);b.textContent=em;b.hidden=true;document.body.appendChild(b);return b};
+  const fs=mk('fabShop','🛒','Toko'),fd=mk('fabDaily','📋','Tugas harian');
+  const shown=()=>{try{return !!(S&&S.alive!==false&&S.name)&&mmEl.hidden&&intro.hidden&&!(cur&&!scrim.hidden)&&!document.getElementById('expAd')}catch(e){return false}};
+  const upd=()=>{
+    const on=shown();fs.hidden=fd.hidden=!on;if(!on)return;
+    const nv=document.querySelector('nav.nav');let bt=130;if(nv){const r=nv.getBoundingClientRect();bt=Math.max(90,innerHeight-r.top+10)}
+    fs.style.bottom=(bt+54)+'px';fd.style.bottom=bt+'px';
+    let pd=false;try{pd=dailyReady()||tkPending()}catch(e){}fd.classList.toggle('dot',pd);
+  };
+  setInterval(upd,600);
+  fs.addEventListener('click',()=>{gmCtx='sheet';gmRender('exp')});
+  fd.addEventListener('click',()=>{gmCtx='sheet';gmRender('daily')});
+}
+/* ---- kriminal: persiapan berpilihan dan nekat ---- */
+const CPO={
+ intel:[['Intai sendiri','Gratis, tetapi kamu bisa dicurigai.',0,1,.15],['Bayar informan','Orang lokal membocorkan kebiasaan sasaran.',.5,1,.05],['Pantau dengan alat','Kamera kecil dan penyadap memberi gambaran lengkap.',1.4,2,.1]],
+ gear:[['Alat seadanya','Murah dan mudah didapat, tetapi mudah ketahuan.',.5,1,.1],['Alat standar','Cukup andal untuk kebanyakan aksi.',1,1,.04],['Alat profesional','Mahal, tetapi nyaris tanpa celah.',2.2,2,.02]],
+ esc:[['Rute sendiri','Menghafal jalan dan tempat bersembunyi.',.4,1,.08],['Kendaraan sewaan','Kendaraan siap menunggu di titik temu.',1,1,.04],['Sopir bayaran','Sopir lihai menunggu dengan mesin menyala.',2.2,2,.06]],
+ ins:[['Dekati pelan-pelan','Murah, tetapi lambat dan rawan bocor.',.6,1,.3],['Beri amplop','Imbalan yang jelas membuatnya tutup mulut.',1.5,1,.12],['Bayar mahal dan ancam','Ia patuh, tetapi dendam bisa muncul.',2.5,2,.2]]};
+const CPX={intel:3,gear:3,esc:3,ins:2};
+let CPK8=null;
+const cpOCost=(k,o,c)=>o[2]?Math.round(cpCost(k==='intel'?'gear':k,c)*o[2]/1e5)*1e5:0;
+{const _p=HM54.cr8p;HM54.cr8p=d=>{
+  const k=d.k;
+  if(CPO[k]){
+    const x=crX(S.cpCur),P=S.cp&&S.cp[S.cpCur];if(!x||!P)return;
+    popT=x.n;
+    if(S.prison){out('Kamu sedang di dalam sel.','plain');return}
+    if(S.done['cp'+k+x.id]){out('Persiapan itu sudah kamu lakukan tahun ini.','plain');return}
+    if(P[k]>=CPX[k]){out('Persiapan itu sudah lebih dari cukup.','plain');return}
+    const p=pr110(x.id,k),c=x.crime;CPK8=k;
+    openSheet('event',p[0]+' '+p[1],'<p class="ev-text">'+esc(p[2]||'Pilih caramu.')+'</p>'+CPO[k].map((o,i)=>{const cs=cpOCost(k,o,c);
+      return `<button class="choice" data-a="cr8o" data-i="${i}"><span class="ltr">${'ABC'[i]}.</span><span><b>${esc(o[0])}</b> · ${cs?rp(cs):'Gratis'}<br><small>${esc(o[1])}</small></span></button>`}).join(''),true);
+    return}
+  if(k==='go'){
+    const x=crX(S.cpCur),P=S.cp&&S.cp[S.cpCur];
+    if(x&&P&&!S.prison&&!S.done.tiarap8&&!S.done[x.id]){
+      const rd=rd8(P),mn=mn8(x.id);
+      if(rd<mn){popT=x.n;NK8=(mn-rd)/200;try{cr8Start(x,P.t.v,P)}finally{NK8=0}return}}
+  }
+  return _p(d)}}
+HM54.cr8o=d=>{
+  const k=CPK8,x=crX(S.cpCur),P=S.cp&&S.cp[S.cpCur];if(!k||!x||!P)return;
+  const o=CPO[k][+d.i];if(!o)return;closeSheet();CPK8=null;popT=x.n;
+  const c=x.crime,id=x.id,p=pr110(id,k),key='cp'+k+id;
+  if(S.done[key]){out('Persiapan itu sudah kamu lakukan tahun ini.','plain');return}
+  if(P[k]>=CPX[k]){out('Persiapan itu sudah lebih dari cukup.','plain');return}
+  const cost=cpOCost(k,o,c);if(S.money<cost){out('Uangmu belum cukup. Biayanya '+rp(cost)+'.','plain');return}
+  S.done[key]=1;S.money-=cost;
+  const add=Math.min(o[3],CPX[k]-P[k]),tn=P.t.n.toLowerCase(),tail=cost?' Biayanya '+rp(cost)+'.':'';
+  const hit=Math.random()<o[4];
+  if(k==='ins'&&hit){case8Open(x,25);htAdd(10);out((p[5]||PR110D.ins[5])+' Kamu memilih "'+o[0].toLowerCase()+'".','bad',{bahagia:-3});crDone8();return}
+  P[k]+=add;
+  let m=(p[4]||'').replace('{t}',tn)+' Caramu: '+o[0].toLowerCase()+'.'+tail;
+  if(hit&&k!=='ins'){htAdd(5);m+=' '+(p[5]||'Seseorang sempat menaruh curiga padamu.')}
+  out(m,'plain',{});crDone8()};
+HM54.cr8n=()=>{
+  const k=CR8T;if(!k)return;CR8T=null;closeSheet();popT=k.x.n;
+  const z=pick(k.ts);NK8=.12;try{cr8Start(k.x,z.v,null)}finally{NK8=0}};
+{const _dc=doCrime;doCrime=function(x){
+  _dc(x);
+  if(CR8T&&CR8T.x===x){const b=document.getElementById('sBody');if(b)b.insertAdjacentHTML('beforeend','<button class="choice" data-a="cr8n"><span class="ltr">!</span><span><b>Nekat sekarang</b><br><small>Langsung beraksi tanpa persiapan sama sekali.</small></span></button>')}}}
+{const _pl=V77.crplan;V77.crplan=function(){return _pl().replace(/ ?Biaya Rp[^.<]*\./g,'')}}
+JTUT.krim=(JTUT.krim||'')+' Setiap persiapan punya beberapa cara dengan biaya, hasil, dan risiko berbeda. Kamu juga boleh nekat beraksi tanpa persiapan, atau menjalankan rencana yang belum matang, tetapi bahayanya jauh lebih besar.';
+/* ---- event iklan ekspansi ---- */
+const ADV=[
+ ['c_spy',18,70,'📨','Amplop Tanpa Nama','Sebuah amplop cokelat tanpa nama pengirim terselip di bawah pintumu. Isinya undangan bertulis tangan dari sebuah agensi rahasia yang mencari orang biasa untuk "iklan halus" dan pekerjaan senyap.','Datang ke alamat itu','Buang amplopnya'],
+ ['c_akt',14,60,'🎬','Pencari Bakat','Seorang pencari bakat menghampirimu di pusat perbelanjaan dan bilang wajahmu cocok untuk layar lebar.','Dengarkan tawarannya','Tolak sopan'],
+ ['c_mus',12,60,'🎸','Ajakan ke Studio','Seorang kenalan mengajakmu mampir ke studio rekaman kecil dan bilang suaramu layak dicoba.','Ikut ke studio','Lain kali saja'],
+ ['c_pen',16,80,'✍️','Surel dari Penerbit','Sebuah penerbit kecil mengirim surel setelah membaca tulisanmu dan bertanya apakah kamu berminat menulis buku.','Balas surelnya','Abaikan'],
+ ['c_infl',13,45,'📱','DM dari Merek','Sebuah merek mengirim pesan langsung dan menawarimu jadi duta produk mereka.','Balas pesannya','Abaikan'],
+ ['c_ath',12,35,'🏃','Dilirik Pelatih','Seorang pelatih memperhatikanmu berlari dan bilang kamu bibit atlet.','Dengarkan pelatih','Tolak'],
+ ['c_rc',16,50,'🏎️','Ajakan ke Sirkuit','Seorang pembalap amatir mengajakmu mencoba sirkuit kecil di pinggir kota.','Ikut mencoba','Tidak usah'],
+ ['c_es',12,40,'🎮','Tim Mencari Anggota','Sebuah tim esport lokal melihat permainanmu dan menawarimu ikut sesi uji coba.','Ikut sesi uji coba','Tolak'],
+ ['c_maf',22,80,'🕶️','Pria Berjas Hitam','Seorang pria berjas hitam menyapamu dan berkata ada yang tertarik pada kemampuanmu.','Ikuti ke mobilnya','Pergi menjauh'],
+ ['c_prop',22,80,'🏘️','Brosur Properti','Seorang agen properti memberimu brosur kompleks baru dan berkata sekarang waktunya berinvestasi.','Dengarkan penjelasannya','Tolak'],
+ ['c_zoo',20,80,'🦁','Kebun Binatang Dijual','Kamu mendengar kabar sebuah kebun binatang kecil sedang dijual dan membutuhkan pemilik baru.','Cari tahu lebih jauh','Abaikan'],
+ ['c_astro',20,45,'🚀','Seleksi Astronot','Sebuah poster seleksi astronot menempel di papan pengumuman dengan tanda tangan seorang pejabat.','Baca persyaratannya','Lewati'],
+ ['c_politik',25,80,'🗳️','Ajakan Partai','Seorang pengurus partai menawarimu ikut dalam penggalangan suara.','Hadiri pertemuan','Tolak'],
+ ['invest',18,80,'📈','Tips Pialang','Seorang teman bekerja di bursa dan menawarimu belajar mengelola uang di pasar saham.','Dengarkan tipsnya','Tolak'],
+ ['elite',25,90,'🥂','Undangan Pesta Elit','Sebuah undangan berlapis emas tiba untuk sebuah acara perkumpulan kalangan atas.','Hadiri pesta','Tolak'],
+ ['alam',10,80,'🏕️','Pamflet Petualangan','Selembar pamflet ajakan berkemah di kaki gunung terselip di tasmu.','Baca isinya','Buang'],
+ ['lelang',20,90,'🔨','Brosur Lelang','Sebuah brosur lelang barang langka dan pusaka dibagikan di depan rumahmu.','Lihat brosurnya','Buang']];
+function adEv(){
+  if(!S||S.prison||S.age<10)return null;
+  if(S.adY!=null&&S.age-S.adY<4)return null;
+  if(Math.random()>.07)return null;
+  const l=ADV.filter(a=>S.age>=a[1]&&S.age<=a[2]&&!expOwn(a[0]));
+  if(!l.length)return null;
+  const a=pick(l);S.adY=S.age;
+  return{id:'ad_'+a[0],min:a[1],max:a[2],w:1,t:a[5],x:a[6],c:[
+    [a[7],()=>{out('Kamu memutuskan untuk mencari tahu lebih jauh.','plain',{bahagia:1});setTimeout(()=>expAd(a[0]),400)}],
+    [a[8],()=>{out('Kamu memilih untuk tidak menanggapinya.','plain',{})}]]}}
+Object.assign(EVE,Object.fromEntries(ADV.map(a=>['ad_'+a[0],a[3]])));
+{const _pe=pickEvent;pickEvent=function(){return adEv()||_pe()}}
+/* ---- tampilan: galat saat memuat ---- */
+{const _g=gemUI;gemUI=function(){try{_g()}catch(e){bootErr('gemUI',e)}}}
+
 ACT.find(x=>x.id==='game').hid=true;
 const H={
   ...HM54,...HM,...HM43,...HM44,...HM45,...HM46,...HM47,...HM48,...HM49,...HM50,...HM50b,...HM52,...HM52b,...PZ,heir:heirLife,...BZ,...HX,pris:doPris,act:doAct,apply:applyJob,buy:buyAsset,simanswer:simAnswer,simno:()=>{closeSheet();actView='menu';showTab('act',false)},buypet:d=>{
@@ -28674,7 +29087,7 @@ const TK_R=[2,3,5],TK_BONUS=4,TK_BXP=10,TK_XP=3;
 let tkMsg='',tkOk=1;
 function tkDay(){
   const d=gmDay();
-  if(!AG.tasks||AG.tasks.d!==d){
+  if(!AG.tasks||AG.tasks.d!==d||!Array.isArray(AG.tasks.ids)||!AG.tasks.p||!AG.tasks.c||AG.tasks.ids.some(i=>!TK_POOL.some(q=>q[0]===i))){
     let h=0;for(const c of d+'t')h=(h*31+c.charCodeAt(0))>>>0;
     const rnd=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296};
     const ids=[0,1,2].map(t=>{const l=TK_POOL.filter(x=>x[1]===t);return l[Math.floor(rnd()*l.length)][0]});
@@ -28721,11 +29134,11 @@ document.addEventListener('click',e=>{
     const id=b.dataset.i,x=TK_POOL.find(q=>q[0]===id);
     if(!x||t.ids.indexOf(id)<0||t.c[id]||(t.p[id]||0)<x[3])return;
     t.c[id]=1;const r=TK_R[x[1]];gemAdd(r,true);xpAdd(TK_XP,true);asave();gemUI();
-    gainT('+'+r+' 💎 +'+TK_XP+' XP');gmRender('daily');return}
+    gainT('+'+r+' 💎 +'+TK_XP+' XP');gmRender('daily');setTimeout(()=>buyPop('🌟','Tugas selesai',x[2]+'. Kamu mendapat '+r+' 💎 dan '+TK_XP+' XP.'),30);return}
   if(a==='bonus'){
     if(t.b||!t.ids.every(i=>t.c[i]))return;
     t.b=1;gemAdd(TK_BONUS,true);xpAdd(TK_BXP,true);asave();gemUI();
-    gainT('+'+TK_BONUS+' 💎 +'+TK_BXP+' XP');gmRender('daily');return}
+    gainT('+'+TK_BONUS+' 💎 +'+TK_BXP+' XP');gmRender('daily');setTimeout(()=>buyPop('🎁','Bonus semua tugas','Kamu mendapat '+TK_BONUS+' 💎 dan '+TK_BXP+' XP.'),30);return}
   if(a==='redeem'){
     const r=rdUse((document.getElementById('rdIn')||{}).value);tkMsg=r.t;tkOk=r.ok;gmRender('daily')}
 });
@@ -28737,7 +29150,7 @@ yearHook(()=>{if(!S)return;['thn8','thn20','thn40'].forEach(i=>tkAdd(i));if(S.ag
 {const _a=gnAch;gnAch=function(){tkAdd('capai2');return _a.apply(this,arguments)}}
 {const _r=gnRib;gnRib=function(got,nw){const r=_r.apply(this,arguments);if(nw&&nw.length)tkAdd('pita',nw.length);return r}}
 {const _i=invAdd;invAdd=function(id,n){const r=_i.apply(this,arguments);if(n<0)tkAdd('pakai');return r}}
-{const _u=gemUI;gemUI=function(){_u();if(tkPending())['menuBtn','mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('dot')})}}
+{const _u=gemUI;gemUI=function(){_u();let _pd=false;try{_pd=tkPending()}catch(e){}if(_pd)['mmShop'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('dot')})}}
 {const st=document.createElement('style');st.textContent='.rd-b{display:flex;gap:8px;margin:6px 0}.rd-b .inp{flex:1;min-width:0;font-size:16px;letter-spacing:.08em;text-transform:uppercase}.rd-b .btn{flex:none;width:auto!important;min-width:76px}.rd-m{margin:4px 0 0;font-weight:700;font-size:14px}'+
 '.ch-log{display:flex;flex-direction:column;gap:6px;height:52vh;overflow-y:auto;padding:4px 2px}.ch-m{max-width:86%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.35;white-space:pre-wrap;word-break:break-word}.ch-m.b{align-self:flex-start;background:var(--chrome);color:var(--ink)}.ch-m.u{align-self:flex-end;background:var(--blue);color:var(--onblue)}.ch-in{display:flex;gap:6px;margin-top:8px}.ch-in input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}.ch-in .btn{flex:none;width:auto!important;min-width:72px}';
 document.head.appendChild(st)}
@@ -28812,7 +29225,7 @@ window.__t133={rdRead,rdUse,tkDay,tkAdd,TK_POOL};
 /* ---------- mulai ---------- */
 initStats();
 S=load();try{if(S)migrate()}catch(e){bootErr('migrate',e)}
-if(S){render();try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}catch(x){}}}else{
+if(S){try{render()}catch(e){bootErr('render',e)}try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}catch(x){}}}else{
   // data kosong sementara agar header tidak error di belakang layar awal
   S={v:1,name:'',g:'L',city:'',by:2026,age:0,money:0,wealth:1,stats:{bahagia:70,sehat:70,pintar:50,tampang:50,fame:0},fam:[],job:null,pension:0,edu:0,kuliah:false,assets:[],done:{},log:[],alive:true};
   headUI();statsUI();
@@ -28820,6 +29233,7 @@ if(S){render();try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}cat
   try{openIntro()}catch(e){bootErr('intro',e)}
   try{openMM()}catch(e){bootErr('menu',e);try{mmEl.hidden=false}catch(x){}}
 }
+window.__booted=1;
 })();
 </script>
 
