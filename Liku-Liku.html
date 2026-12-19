@@ -24395,7 +24395,7 @@ ACH.push(['Bisnis','📑','Kontrak pertama','Memenuhi kontrak besar untuk pertam
  ['Bisnis','🥊','Raja persaingan','Membeli usaha pesaing.',()=>aF('akq13'),2]);
 window.__t113={v13,rvFix13,bz13Ev,tutKey13,UV13};
 
-BIZ_SUB.jual.find(x=>x.id==='sembako').mg=.24;BIZ_SUB.jual.find(x=>x.id==='elektronik').mg=.24;BIZ_SUB.dist.forEach(x=>x.mg=x.id==='dminum'?.3:.22);const UKC={jual:3,makan:2.5,dist:3.5,layanan:.8},UKS={sembako:3.8,pakaian:.5,elektronik:.5,warung:2.1,kafe:1.1,roti:2.9,laundry:.9,bengkel:.45,salon:.4,dsembako:3.4,dminum:9,delek:1.8};const UKc=(c,s)=>UKS[s]!=null?UKS[s]:(UKC[c]||1);
+BIZ_SUB.jual.find(x=>x.id==='sembako').mg=.24;BIZ_SUB.jual.find(x=>x.id==='elektronik').mg=.24;BIZ_SUB.dist.forEach(x=>x.mg=x.id==='dminum'?.3:.22);const UKC={jual:3,makan:2.5,dist:3.5,layanan:.8},UKS={sembako:3.8,pakaian:.5,elektronik:.5,warung:2.1,kafe:1.1,roti:2.9,laundry:.9,bengkel:.45,salon:.4,dsembako:3.4,dminum:9,delek:1.8};const UKc=(c,s)=>(UKS[s]!=null?UKS[s]:(UKC[c]||1))*(s==='resto'?kzBoost():1);
 /* ===================== v114: Politik 2.0 + gaya rambut ===================== */
 /* ---------- 12 gaya rambut baru (id 20..31) ---------- */
 HAIR_N.push('Undercut','Mohawk','Pompadour','Afro','Gimbal pendek','Wolf cut','Kuncir dua','Pixie','Bob miring','Kepang dua','Gelombang panjang','Taper fade');
@@ -25162,7 +25162,7 @@ if(!gdTm)gdTm=setInterval(gdTick,250);
 window.__t117={GD,gdTick,gdStart,get gd(){return S&&S.gpd},cur:gdCur,ctx:gCtx,at:gAt};
 
 /* ===== v118: lewati tutorial, deskripsi menu Pekerjaan, splash, cek pembaruan ===== */
-const APP_VER=162;
+const APP_VER=166;
 const UPD_REPO='OWNER/REPO';
 let tutSkipAll=false;
 /* --- deskripsi menu Pekerjaan (bukan lagi "Mulai umur N tahun") --- */
@@ -28309,7 +28309,7 @@ const KKCU=[['nus','Nusantara',['Rendang','Soto','Gulai','Sate','Nasi liwet','Pe
  ['fus','Fusion',['Rendang taco','Sate truffle','Soto ramen','Nasi liwet risotto','Pizza balado']]];
 const KKSF=['Spesial','Saus Rahasia','Versi Modern','Andalan Dapur','Musiman'];
 const kkRk=()=>{const k=S.koki;let a=0,b=0;KKT.forEach((t,i)=>{if(k.rep>=t)a=i});KKS.forEach((t,i)=>{if(skl().mk>=t)b=i});return Math.min(a,b)};
-const kkBest=()=>{const m=S.koki.menu;return m.length?Math.max(...m.map(x=>x.q)):0};
+const kkBest=()=>{const m=S.koki.menu;return m.length?Math.max(...m.map(x=>x.q+Math.round((x.m||0)/10))):0};
 const kkDone=()=>{workStress();rf()};
 const kkBar=()=>{const k=S.koki;return bzW('Reputasi',k.rep,'var(--s3)')+bzW('Kemampuan memasak',skl().mk,'var(--s2)')+stressBar()};
 function kkHTML(){
@@ -31231,6 +31231,448 @@ yearHook(()=>{const k=S.dtk,z=k&&k.v2;if(!k||!z||!S.alive||S.prison)return;
     if(n.bond<20){delete z.hire[s[0]];delete npg()[n.key];L(n.name+' mengundurkan diri karena hubungan kalian memburuk.','bad')}
     else if(n.bond>=80&&Math.random()<.3){k.rep=clamp(k.rep+1);L(n.name.split(' ')[0]+' bekerja ekstra keras untuk biromu.','good')}})});
 [['Karier','👥','Biro yang lengkap','Mempekerjakan seluruh rekan dan staf biro.',()=>aF('dkteam'),3]].forEach(x=>ACH.push(x));
+
+/* ===================== v163: Koki 2.0 ===================== */
+const kz=()=>{const k=S.koki;if(!k)return null;if(!k.v2)k.v2={sig:null,rs:null,hire:{},tr:[],tw:[0,0,0,0],cm:null,pt:0,rev:0};const z=k.v2;if(z.rs){S.money+=150e6;z.rs=null;['sous','komis','wait'].forEach(id=>{delete z.hire[id];if(S.np)delete S.np['kzs:'+id]});L('Restoran dari Koki kini dikelola lewat Usaha. Modal pembukaan Rp 150 jt dikembalikan padamu.','good')}return z};
+const KZS=[['sous','Sous chef restoran',60e6,1],['komis','Komis dapur',30e6,1],['wait','Kepala pelayan',24e6,1],['sup','Pemasok langganan',0,0]];
+const kzSf=id=>{const z=kz(),n=z&&npg()['kzs:'+id];return z&&z.hire[id]&&n&&!n.dead?Math.max(0,Math.min(1.2,(n.bond-30)/50)):0};
+const kzSig=()=>{const z=kz();return z&&z.sig?S.koki.menu.find(x=>x.n===z.sig):null};
+const KZC=[['Lomba masak kota','🥘',0,0,-6,3e6,0,[4,1],38],['Kejuaraan provinsi','🏅',20,25,8,12e6,5e5,[6,2],42],['Kompetisi chef nasional','🍽️',40,45,20,40e6,3e6,[9,3],46],['Festival kuliner internasional','🌏',65,70,32,150e6,2e7,[14,5],50]];
+const KZB=[['nus',['santan','daun jeruk','kunyit','ikan asin','tempe']],['brt',['mentega','jamur','keju','daging sapi','anggur putih']],['asi',['mi','kecap asin','jahe','udang','rumput laut']],['kue',['tepung','cokelat','buah beri','krim','ragi']],['fus',['terasi','keju','nanas','salmon','cabai rawit']]];
+const KZRS=[['Warung','Dapur','Rumah makan','Kedai'],['Laras','Sekar','Nusa','Cahaya','Senja']];
+const kzTitle=()=>{const p=kz().pt;return p>=300?'Chef dunia':p>=140?'Chef nasional':p>=60?'Chef daerah':p>=20?'Chef lokal':'Chef pemula'};
+const kzBase=()=>{const k=S.koki,z=kz();return skl().mk*.5+k.rep*.2+(kkBest()+(kzSig()?4:0))*.3+(kzSf('sous')+kzSf('komis'))*2};
+/* penguasaan resep ikut menentukan kualitas terbaik */
+const kzQ=x=>x.q+Math.round((x.m||0)/10);
+/* tampilan buku resep */
+function kzBook(){
+  const k=S.koki,z=kz();let h='<p class="note">Setiap hidangan di menumu bisa disempurnakan, dijadikan andalan, atau dijual lisensinya.</p>';
+  if(!k.menu.length)return h+'<p class="note">Belum ada hidangan. Racik dulu di Menu andalan.</p>';
+  h+=bzW('Total lisensi terjual',Math.min(100,z.rev/5e6),'var(--s3)',rp(z.rev));
+  return h+k.menu.map((x,i)=>`<div class="row"><span class="em" aria-hidden="true">${z.sig===x.n?'👑':x.lic?'📜':x.m>=100?'🌟':'📕'}</span><div class="rt"><h3>${esc(x.n)}</h3><p>${esc(x.c)} · ${KZDL[kzDf(x.n)]}${z.sig===x.n?' · Hidangan andalan':''}${x.lic?' · Berlisensi':''}</p>${bzS('Penguasaan',x.m||0,'var(--s3)')}</div><button class="btn" data-a="kzdo" data-k="dsh" data-i="${i}">Buka</button></div>`).join('');
+}
+/* restoran: kini bagian Usaha */
+function kzRes(){
+  const b=kzRs();
+  if(b)return `<div class="cur"><h3>🍽️ ${esc(b.name)}</h3><p>Restoranmu dikelola lewat menu Usaha.</p>${bzW('Reputasi',b.rep,'var(--s3)')}</div>`+bizRow('🏢','Kelola restoran','',bizBtn('jv','data-v="ubiz"','Kelola'));
+  const why=S.biz?'Kamu sudah punya usaha lain. Tutup dulu usaha itu.':S.age<18?'Umur 18':'';
+  return '<div class="cur"><h3>🍽️ Restoran milikmu</h3><p>Restoran dibuka lewat menu Usaha. Dapur, menu, dan stafmu dari karier koki ikut memengaruhinya.</p></div>'+bizRow('🏠','Buka restoran di Usaha','',`<button class="btn" data-a="kzdo" data-k="ropen" ${sklSoft('',why)}>Buka</button>`);
+}
+
+/* staf */
+function kzStaff(){
+  const z=kz();let h=`<div class="cur"><h3>👥 Staf dapur dan pemasok</h3><p>${kzRs()?'Gajinya dibayar tiap tahun.':'Staf restoran baru bisa direkrut setelah kamu punya restoran.'}</p></div>`;
+  KZS.forEach(s=>{const key='kzs:'+s[0];let n=npg()[key];
+    if(s[3]&&!kzRs()){if(n&&n.hired){delete npg()[key];n=null}h+=bizRow('🔒',esc(s[1]),'Butuh restoran di Usaha.','');return}
+    n=npGet(key,s[1],{a0:s[0]==='komis'?20:28,a1:s[0]==='komis'?32:55});if(z.hire[s[0]])n.hired=1;
+    h+=npRow(n,esc(s[1])+(z.hire[s[0]]?(s[2]?' · Gaji '+rp(s[2])+' per tahun':' · Langganan'):' · Calon'+(s[2]?', gaji '+rp(s[2])+' per tahun':'')))});
+  return h}
+NPXA['kzs:']=n=>{const id=n.key.slice(4),s=KZS.find(q=>q[0]===id),on=kz().hire[id];return s?[['xkh',on?'Berhentikan':(id==='sup'?'Jadikan langganan':'Rekrut'+' (gaji '+rp(s[2])+')')]]:[]};
+NPXH.xkh=n=>{const id=n.key.slice(4),s=KZS.find(q=>q[0]===id),z=kz();if(!s)return;popT=s[1];
+  if(rpt100('kzh'+id,s[1]))return;
+  if(z.hire[id]){delete z.hire[id];delete npg()[n.key];out('Kamu mengakhiri kerja sama dengan '+n.name.split(' ')[0]+'.','plain',{bahagia:-1});return kkDone()}
+  if(s[3]&&!kzRs()){S.done['kzh'+id]=0;out('Kamu butuh restoran sendiri dulu.','plain');return}
+  if(S.money<s[2]){S.done['kzh'+id]=0;out('Uangmu belum cukup untuk gaji pertama.','plain');return}
+  z.hire[id]=1;n.hired=1;if(KZS.every(q=>z.hire[q[0]]))aflag('kzteam');
+  out(n.name.split(' ')[0]+(id==='sup'?' menjadi pemasok langgananmu.':' bergabung sebagai '+s[1].toLowerCase()+'.'),'good',{money:-s[2],bahagia:2});kkDone()};
+/* juri dan saingan */
+NPXA['kzj:']=n=>[['xjud','Minta masukan soal masakanmu']];
+NPXH.xjud=n=>{popT='Masukan dari juri';if(rpt100('kzj'+n.key,'Masukan'))return;const k=S.koki;
+  if(!k.menu.length){S.done['kzj'+n.key]=0;out('Kamu belum punya hidangan untuk dinilai.','plain');return}
+  k.act=1;const z=kz();z.tip=(z.tip||0)+3;n.bond=clamp(n.bond+4);
+  out(n.name.split(' ')[0]+' mencicipi hidanganmu dan memberi catatan tajam tentang bumbu dan penyajian. Kamu mencatat semuanya.','good',{bahagia:1});kkDone()};
+Object.assign(IE,{xkh:'🤝',xjud:'📝'});
+/* kompetisi bertingkat */
+/* kompetisi: pilih hidangan, kesulitan, minigame */
+const KZDL=['','Mudah','Sedang','Sulit'];
+const KZDF={'Rendang':3,'Soto':2,'Gulai':2,'Sate':1,'Nasi liwet':2,'Pepes ikan':2,'Gudeg':3,'Rawon':3,'Ayam betutu':3,'Steak':2,'Pasta':1,'Sup krim':1,'Risotto':3,'Ayam panggang':2,'Burger gourmet':1,'Ramen':3,'Dimsum':3,'Kari':2,'Nasi goreng kimchi':1,'Pad thai':2,'Tempura':2,'Roti sobek':2,'Croissant':3,'Tart buah':2,'Brownies':1,'Bolu gulung':2,'Pastri keju':3,'Rendang taco':2,'Sate truffle':2,'Soto ramen':3,'Nasi liwet risotto':3,'Pizza balado':1};
+const kzDf=nm=>{let b=2,l=0;for(const k in KZDF)if(nm.indexOf(k)===0&&k.length>l){l=k.length;b=KZDF[k]}return b};
+const KZR=[['Penyisihan'],['Kotak misteri'],['Final']];
+function kzOpts(cm){
+  if(cm.opts)return cm.opts;const k=S.koki;let o;
+  if(cm.r===1){const b=cm.box[1],cu=k.cu[cm.box[0]]||0,q0=Math.round(skl().mk*.6+cu*3);
+    o=[['Tumis sederhana '+b[0],1,0],['Hidangan seimbang '+b[1],2,4],['Kreasi '+b[0]+' dan '+b[2],3,8]].map(a=>({n:a[0],d:a[1],q:clamp(q0+a[2]+rnd(-4,4)),m:Math.min(60,cu*8),c:'Racikan dadakan'}))}
+  else if(k.menu.length)o=k.menu.map(x=>({n:x.n,d:kzDf(x.n),q:x.q,m:x.m||0,c:x.c}));
+  else o=[{n:'Nasi goreng sederhana',d:1,q:Math.round(skl().mk*.6),m:0,c:'Nusantara'}];
+  cm.opts=o;return o}
+function kzCp(){
+  const k=S.koki,z=kz(),cm=z.cm;
+  if(cm){
+    const c=KZC[cm.t],jn=npGet('kzj:'+cm.t,'Juri kompetisi',{a0:45,a1:65,bond:rnd(15,30)});
+    let h=`<div class="cur"><h3>${c[1]} ${esc(c[0])}</h3><p>Babak ${cm.r+1} dari 3: ${KZR[cm.r][0]}</p></div>`;
+    h+=npRow(jn,'Juri kepala');
+    if(cm.r===2){const rv=npGet('kzr:'+cm.t+':'+cm.y,'Chef saingan',{a0:28,a1:55,bond:rnd(8,22)});h+=npRow(rv,'Lawanmu di final');h+=`<p class="note">Tema final: masakan ${esc(cm.theme)}.</p>`}
+    if(cm.r===1)h+=`<p class="note">Bahan kotak misteri: ${cm.box[1].map(esc).join(', ')}.</p>`;
+    h+='<h4 class="grp-h">🍽️ Pilih hidangan</h4>'+kzOpts(cm).map((o,i)=>`<div class="row"><span class="em" aria-hidden="true">${o.d===3?'🔥':o.d===2?'🍲':'🥣'}</span><div class="rt"><h3>${esc(o.n)}</h3><p>${esc(o.c)} · ${KZDL[o.d]}</p>${bzS('Kualitas',Math.min(100,o.q+Math.round(o.m/10)),'var(--s3)')}</div><button class="btn" data-a="kzdo" data-k="cpd" data-i="${i}">Masak</button></div>`).join('');
+    if(cm.log.length)h+='<h4 class="grp-h">📋 Hasil babak</h4>'+cm.log.map(l=>`<p class="note">${esc(l)}</p>`).join('');
+    return h+bizRow('🏳️','Mundur dari kompetisi','',`<button class="btn" data-a="kzdo" data-k="cpq">Mundur</button>`);
+  }
+  let h=`<div class="cur"><h3>🏆 Jalur kompetisi</h3><p>${kzTitle()} · ${z.pt} poin · ${k.st.win} kali juara</p></div>`;
+  h+='<p class="note">Tiap kompetisi bisa diikuti sekali setahun dan terdiri dari tiga babak.</p>';
+  h+=KZC.map((c,i)=>{
+    const why=i>0&&!z.tw[i-1]?'Menangkan kompetisi tingkat sebelumnya dulu.':k.rep<c[2]?'Reputasimu belum cukup untuk kompetisi ini.':skl().mk<c[3]?'Kemampuan memasakmu belum cukup.':S.money<c[6]?'Uangmu belum cukup untuk biaya pendaftaran.':'';
+    return `<div class="row"><span class="em" aria-hidden="true">${c[1]}</span><div class="rt"><h3>${c[0]}</h3><p>Hadiah ${rp(c[5])}${c[6]?' · Daftar '+rp(c[6]):''}${z.tw[i]?' · Juara '+z.tw[i]+' kali':''}</p></div><button class="btn" data-a="kzdo" data-k="cpgo" data-i="${i}" ${sklSoft('',why)}>Ikut</button></div>`}).join('');
+  if(z.tr.length)h+='<h4 class="grp-h">🏆 Lemari piala</h4>'+z.tr.slice(-6).reverse().map(t=>`<p class="note">${esc(t.n)} · umur ${t.age}</p>`).join('');
+  return h;
+}
+/* minigame memasak: tiga langkah, tekan saat penanda di zona hijau */
+let KZMG=null;
+const KZMGS=['Iris dan siapkan bumbu','Tumis dan atur api','Cicipi dan angkat hidangan'];
+function kzMgHTML(){const g=KZMG;
+  return `<p class="ev-text" id="kzMt">${esc(g.o.n)} · ${KZDL[g.o.d]}</p><p class="note" id="kzMl">${KZMGS[g.st]}</p>`
+   +`<div id="kzMg" style="position:relative;height:34px;border-radius:17px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="kzZn" style="position:absolute;top:0;bottom:0;left:${(g.c-g.z/2)*100}%;width:${g.z*100}%;background:var(--s3);opacity:.85"></div><div id="kzMk" style="position:absolute;top:0;bottom:0;width:6px;left:0;background:currentColor;border-radius:3px"></div></div>`
+   +`<p class="note" id="kzMs">Langkah ${g.st+1} dari 3</p>`
+   +`<button class="choice" data-a="kzdo" data-k="mgtap"><span class="ltr">A.</span><span>Sekarang!</span></button><button class="choice" data-a="kzdo" data-k="mgauto"><span class="ltr">B.</span><span>Serahkan pada instingmu</span></button>`}
+function kzMgStart(o){
+  const m=o.m||0,z=Math.max(.14,Math.min(.55,.34-o.d*.06+m/100*.12+skl().mk/100*.08));
+  if(KZMG&&KZMG.iv)clearInterval(KZMG.iv);
+  KZMG={o,st:0,acc:[],z,c:.3+Math.random()*.4,t:0,spd:.8+o.d*.35,pos:0};
+  mzSheet('👨‍🍳 Memasak',kzMgHTML());
+  KZMG.iv=setInterval(()=>{const g=KZMG,e=document.getElementById('kzMk');if(!g||!e){if(g)clearInterval(g.iv);KZMG=null;return}
+    g.t+=.03;const p=(g.t*g.spd)%2;g.pos=p<1?p:2-p;e.style.left='calc('+(g.pos*100)+'% - '+(g.pos*6)+'px)'},30)}
+function kzMgNext(a){const g=KZMG;if(!g)return;g.acc.push(a);g.st++;
+  if(g.st>=3){clearInterval(g.iv);const acc=g.acc.reduce((s,x)=>s+x,0)/3;KZMG=null;closeSheet();kzResolve(acc);return}
+  g.c=.3+Math.random()*.4;const zn=document.getElementById('kzZn');if(zn)zn.style.left=(g.c-g.z/2)*100+'%';
+  const l=document.getElementById('kzMl');if(l)l.textContent=KZMGS[g.st];const s=document.getElementById('kzMs');if(s)s.textContent='Langkah '+(g.st+1)+' dari 3'}
+function kzResolve(acc){
+  const k=S.koki,z=kz(),cm=z.cm;if(!cm||!cm.cur)return;const o=cm.cur,c=KZC[cm.t],jn=npg()['kzj:'+cm.t];cm.cur=null;
+  let s=skl().mk*.5+k.rep*.2+(o.q+Math.round(o.m/10))*.3+(kzSf('sous')+kzSf('komis'))*2-c[4];
+  s+=(acc-.5)*20+(acc>=.6?[0,4,8][o.d-1]*acc:-[0,3,6][o.d-1]*(1-acc));
+  if(cm.r===2&&o.c===cm.theme)s+=5;if(o.n===z.sig)s+=3;
+  s+=(z.tip||0)+(jn?Math.max(0,(jn.bond-30)/20):0)+rnd(-6,6);
+  const lbl=acc>=.85?'dimasak dengan sempurna':acc>=.6?'dimasak dengan rapi':'dimasak dengan berantakan';
+  popT=KZR[cm.r][0];
+  if(cm.r<2){const cut=[38,42][cm.r];
+    if(s>=cut){cm.log.push(KZR[cm.r][0]+': "'+o.n+'" '+lbl+', lolos');cm.r++;cm.opts=null;out('"'+o.n+'" '+lbl+'. Juri mengangguk dan kamu melaju ke '+KZR[cm.r][0].toLowerCase()+'.','good',{bahagia:2});rf();return}
+    return kzFinishCm(false,false)}
+  const rs=[40,44,48,52][cm.t]+rnd(-9,9);kzFinishCm(s>=rs,s<rs&&s>=rs-10)}
+
+function kzFinishCm(win,second){
+  const k=S.koki,z=kz(),cm=z.cm,c=KZC[cm.t];z.cm=null;k.act=1;z.tip=0;
+  if(win){z.tw[cm.t]++;k.st.win++;aflag('kkwin');if(cm.t===3)aflag('kzint');z.pt+=10*(cm.t+1);k.rep=clamp(k.rep+c[7][0]);z.tr.push({n:'Juara '+c[0].toLowerCase(),age:S.age});if(z.tr.length>=5)aflag('kztro');
+    out('Juri mengumumkan namamu sebagai juara '+c[0].toLowerCase()+'. Piala dan hadiah '+rp(c[5])+' jadi milikmu.','good',{money:c[5]-c[6],bahagia:8})}
+  else if(second){z.pt+=4*(cm.t+1);k.rep=clamp(k.rep+c[7][1]);out('Kamu menjadi runner-up di '+c[0].toLowerCase()+' dan pulang dengan nama yang lebih dikenal.','good',{money:Math.round(c[5]/8)-c[6],bahagia:3})}
+  else{z.pt+=1;out('Kamu tersingkir dari '+c[0].toLowerCase()+'. Masukan juri kamu simpan untuk tahun depan.','bad',{money:-c[6],bahagia:-3})}
+  kkDone()}
+/* penangan */
+HM54.kzdo=d=>{const k=S.koki,z=kz();if(!k||!z)return;const kk=d.k;
+ if(kk==='dsh'){const x=k.menu[+d.i];if(!x)return;
+   mzSheet('📕 '+x.n,`<p class="ev-text">${esc(x.c)} · kualitas ${x.q} · penguasaan ${x.m||0}</p>`
+    +`<button class="choice" data-a="kzdo" data-k="pf" data-i="${d.i}"><span class="ltr">A.</span><span>Sempurnakan resep (Rp 500 ribu)</span></button>`
+    +`<button class="choice" data-a="kzdo" data-k="sg" data-i="${d.i}"><span class="ltr">B.</span><span>Jadikan hidangan andalan</span></button>`
+    +`<button class="choice" data-a="kzdo" data-k="lic" data-i="${d.i}"><span class="ltr">C.</span><span>Jual lisensi resep</span></button>`);return}
+ if(kk==='pf'){closeSheet();const x=k.menu[+d.i];popT='Sempurnakan resep';if(!x)return;if(rpt100('kzpf'+x.n,'Sempurnakan resep'))return;
+   if(S.money<5e5){S.done['kzpf'+x.n]=0;out('Uangmu belum cukup untuk bahan percobaan.','plain');return}
+   const o=x.m||0;x.m=Math.min(100,o+Math.round(rnd(8,16)*(1+skl().mk/200)));k.act=1;if(x.m>=100)aflag('kzm100');
+   const g=rnd(0,2);if(g)skl().mk=clamp(skl().mk+g);
+   out('Kamu mengulang "'+x.n+'" berkali-kali sampai takarannya pas. Penguasaan naik '+(x.m-o)+' poin.','good',{money:-5e5,bahagia:1});kkDone();return}
+ if(kk==='sg'){closeSheet();const x=k.menu[+d.i];popT='Hidangan andalan';if(!x)return;if(rpt100('kzsg','Hidangan andalan'))return;
+   z.sig=x.n;k.act=1;out('"'+x.n+'" kini menjadi hidangan andalanmu dan namanya tercetak di sampul menu.','good',{bahagia:2});kkDone();return}
+ if(kk==='lic'){closeSheet();const x=k.menu[+d.i];popT='Lisensi resep';if(!x)return;if(rpt100('kzlic'+x.n,'Lisensi resep'))return;
+   if(x.lic){S.done['kzlic'+x.n]=0;out('Resep ini sudah dilisensikan.','plain');return}
+   if((x.m||0)<50||x.q<55){S.done['kzlic'+x.n]=0;out('Resep ini belum cukup matang untuk dilisensikan. Sempurnakan dulu.','plain');return}
+   const p=Math.round(x.q*(x.m||0)*2e3);x.lic=1;z.rev+=p;k.act=1;
+   out('Sebuah perusahaan makanan membeli lisensi "'+x.n+'" seharga '+rp(p)+' dan akan membayar royalti tiap tahun.','good',{money:p,bahagia:3});kkDone();return}
+ if(kk==='ropen'){if(S.biz||S.age<18)return;popT='Buka restoran';BZ.bnew({f:'0'});return}
+ if(kk==='cpgo'){const i=+d.i,c=KZC[i];popT=c[0];
+   if(i>0&&!z.tw[i-1]){out('Menangkan kompetisi tingkat sebelumnya dulu.','plain');return}
+   if(k.rep<c[2]||skl().mk<c[3]){out('Kamu belum memenuhi syarat untuk kompetisi ini.','plain');return}
+   if(rpt100('kz_c'+i,c[0]))return;
+   if(S.money<c[6]){S.done['kz_c'+i]=0;out('Uangmu belum cukup untuk biaya pendaftaran.','plain');return}
+   const bx=pick(KZB);z.cm={t:i,r:0,y:S.age,log:[],theme:pick(KKCU)[1],opts:null,cur:null,box:[bx[0],bx[1].slice().sort(()=>Math.random()-.5).slice(0,3)]};k.act=1;
+   npGet('kzj:'+i,'Juri kompetisi',{a0:45,a1:65,bond:rnd(15,30)});
+   out('Kamu mendaftar ke '+c[0].toLowerCase()+'. Tiga babak menantimu.','plain',{money:0});kkDone();return}
+ if(kk==='cpq'){popT='Mundur';const cm=z.cm;if(!cm)return;z.cm=null;out('Kamu mundur di tengah kompetisi dan pulang membawa kecewa.','bad',{bahagia:-3});kkDone();return}
+ if(kk==='cpd'){const cm=z.cm;if(!cm)return;const o=kzOpts(cm)[+d.i];if(!o)return;cm.cur=o;kzMgStart(o);return}
+ if(kk==='mgtap'){const g=KZMG;if(!g)return;const e=Math.abs(g.pos-g.c);kzMgNext(Math.max(0,Math.min(1,1-Math.max(0,e-g.z/2)/.35)));return}
+ if(kk==='mgauto'){const g=KZMG;if(!g)return;const o=g.o,a=Math.max(0,Math.min(1,.3+skl().mk/200+(o.m||0)/100*.15-(o.d-1)*.08+rnd(-10,10)/100));clearInterval(g.iv);KZMG=null;closeSheet();kzResolve(a);return}
+};
+
+/* pintu masuk: menu koki */
+{const _k=kkViews.koki;kkViews.koki=function(){let h=_k();const k=S.koki;if(!k)return h;const z=kz(),hn=Object.keys(z.hire).length;
+  const hdr='<h4 class="grp-h">📣 Sorotan</h4>';
+  return h.replace(hdr,'<h4 class="grp-h">📕 Resep dan merek</h4>'+optE('kzbook','📕','Buku resep',k.menu.length?k.menu.length+' resep'+(z.sig?' · andalan '+z.sig:''):'Belum ada resep')+optE('kzres','🍽️','Restoran milikmu',kzRs()?kzRs().name:'Belum punya')+optE('kzstaff','👥','Staf dapur dan pemasok',hn?hn+' orang bekerja untukmu':'Belum ada staf')+hdr)}}
+kkViews.kkcp=kzCp;Object.assign(kkViews,{kzbook:kzBook,kzres:kzRes,kzstaff:kzStaff});
+Object.assign(JT,{kzbook:'Buku resep',kzres:'Restoran milikmu',kzstaff:'Staf dapur dan pemasok',kkcp:'Jalur kompetisi'});
+Object.assign(OKBACK,{kzbook:'koki',kzres:'koki',kzstaff:'koki'});Object.assign(OPE,{kzbook:'📕',kzres:'🍽️',kzstaff:'👥'});
+Object.assign(JTUT,{
+ kkcp:'Kompetisi dimulai dari tingkat kota. Kamu hanya bisa naik tingkat setelah juara di tingkat sebelumnya. Setiap kompetisi terdiri dari penyisihan, kotak misteri, dan final melawan seorang chef saingan. Di tiap babak kamu memilih pendekatan: yang aman stabil, yang berani bisa melonjak atau jatuh. Kemampuan memasak, reputasi, menu terbaik, hubungan dengan juri, dan staf dapur memengaruhi nilaimu. Juara memberi piala, hadiah, dan poin peringkat chef.',
+ kzbook:'Setiap hidangan punya penguasaan yang naik jika disempurnakan. Penguasaan menambah kualitas yang dihitung di kompetisi. Satu hidangan bisa dijadikan andalan restoranmu, dan hidangan yang matang bisa dilisensikan untuk bayaran sekali dan royalti tahunan.',
+ kzres:'Restoran butuh pangkat sous chef dan modal. Penilaian pelanggan bergerak tiap tahun menuju mutu menu, kemampuanmu, staf, dan kondisi dapur. Laba didapat dari penilaian dikurangi sewa dan gaji. Cabang dan produk kemasan menambah pemasukan tetapi juga menambah beban.',
+ kzstaff:'Sous chef, komis, dan kepala pelayan digaji tiap tahun dan memperkuat restoran. Pemasok langganan menekan biaya. Hubungan yang buruk membuat mereka pergi, dan hubungan yang baik membuat mereka bekerja ekstra.'});
+/* peristiwa dengan wajah */
+const KZEVN={kk_kritikus:['kzc:krit','Kritikus makanan',{a0:38,a1:60}],kk_vip:['kzc:vip','Tamu VIP',{a0:40,a1:65}],kk_rival:['kzc:rekan','Rekan sedapur',{a0:24,a1:40}],kk_bahan:['kzs:sup','Pemasok langganan',{a0:35,a1:58}],kk_asing:['kzc:asing','Pemilik restoran asing',{a0:40,a1:62}]};
+function kzEv(){
+  const k=S.koki,z=k&&kz(),q=kzRs();if(!z||!q||S.age<17||Math.random()>.1)return null;const bs={min:17,max:100,w:1},E=[],up=n=>{q.rep=clamp(q.rep+n)};
+  E.push(()=>({...bs,id:'kz_vir',t:'Ulasan Viral',x:'Seorang pengulas makanan mengunggah video tentang restoranmu dan sebentar saja jadi bahan pembicaraan.',c:[
+   ['Sambut dengan menu spesial',()=>{if(Math.random()<.5+kzBase()/300){up(6);k.rep=clamp(k.rep+3);out('Antrean mengular sampai ke trotoar dan semua kebagian.','good',{money:rnd(5,20)*1e6,bahagia:5})}else{up(-4);out('Dapurmu kewalahan dan banyak pelanggan menunggu terlalu lama.','bad',{bahagia:-3})}}],
+   ['Layani seperti biasa',()=>{up(2);out('Pelanggan baru datang dan dapurmu menjaga ritmenya.','good',{bahagia:2})}]],npc:npGet('kzc:pengulas','Pengulas makanan',{a0:24,a1:38}).key}));
+  E.push(()=>({...bs,id:'kz_insp',t:'Inspeksi Kebersihan',x:'Petugas dinas kesehatan datang tanpa pemberitahuan untuk memeriksa dapurmu.',c:[
+   ['Sambut dan tunjukkan semuanya',()=>{if(plC(q.place)>=50||Math.random()<.5){k.rep=clamp(k.rep+2);out('Dapurmu lulus pemeriksaan dengan catatan kecil.','good',{bahagia:2})}else{up(-5);out('Petugas menemukan beberapa pelanggaran dan memberi peringatan.','bad',{money:-rnd(5,15)*1e6,bahagia:-3})}}],
+   ['Minta jadwal ulang',()=>{up(-2);out('Petugas mencatat sikapmu dan datang lagi minggu depan.','plain',{bahagia:-2})}]],npc:npGet('kzc:petugas','Petugas dinas kesehatan',{a0:35,a1:55}).key}));
+  E.push(()=>({...bs,id:'kz_pun',t:'Staf Ditawar Pesaing',x:'Restoran pesaing mencoba membajak salah satu stafmu dengan gaji lebih tinggi.',c:[
+   ['Naikkan gajinya',()=>{out('Kamu menambah gaji stafmu dan dia memilih bertahan.','good',{money:-rnd(5,12)*1e6,bahagia:1})}],
+   ['Biarkan dia memutuskan',()=>{const id=['sous','komis','wait'].find(i=>z.hire[i]);if(id&&Math.random()<.5){delete z.hire[id];delete npg()['kzs:'+id];out('Stafmu pergi ke restoran pesaing.','bad',{bahagia:-3})}else out('Ia memilih tetap di dapurmu.','good',{bahagia:2})}]],npc:npGet('kzc:pesaing','Pemilik restoran pesaing',{a0:38,a1:58}).key}));
+  return pick(E)()}
+
+{const _p=pickEvent;pickEvent=function(){let e=kzEv();if(!e){e=_p();if(e){const q=KZEVN[e.id];if(q)e.npc=npGet(q[0],q[1],q[2]).key}}return e}}
+yearHook(()=>{const k=S.koki,z=k&&k.v2;if(!k||!z||!S.alive||S.age<17)return;
+  if(z.cm){z.cm=null;L('Kompetisi yang kamu ikuti berlalu tanpa kamu selesaikan.','bad')}
+  z.tip=0;const b=kzRs();
+  if(b){aflag('kzopen');if((b.brs||[]).length>=2)aflag('kzchain')}
+  const sg=kzSig();if(sg&&sg.q>=60&&b)b.rep=clamp(b.rep+1);
+  const roy=k.menu.filter(x=>x.lic).reduce((a,x)=>a+Math.round(x.q*(x.m||0)*500),0);
+  if(roy){chg({money:roy});L('Royalti lisensi resep: '+rp(roy)+'.','good')}
+  if(!b){['sous','komis','wait'].forEach(id=>{if(z.hire[id]){delete z.hire[id];delete npg()['kzs:'+id]}})}
+  else{
+    let pay=0;
+    ['sous','komis','wait'].forEach(id=>{if(!z.hire[id])return;const n=npg()['kzs:'+id],s=KZS.find(q=>q[0]===id);
+      if(!n){delete z.hire[id];return}
+      if(S.money<s[2]){delete z.hire[id];delete npg()[n.key];L(n.name+' mengundurkan diri karena gajinya tidak terbayar.','bad');return}
+      S.money-=s[2];pay+=s[2];
+      if(n.bond<20){delete z.hire[id];delete npg()[n.key];L(n.name+' mengundurkan diri karena hubungan kalian memburuk.','bad')}
+      else if(n.bond>=80&&Math.random()<.3){b.rep=clamp(b.rep+1);L(n.name.split(' ')[0]+' bekerja ekstra keras untuk restoranmu.','good')}});
+    if(pay)L('Gaji staf dapurmu tahun ini: '+rp(pay)+'.','plain')}
+  if(z.hire.sup){const n=npg()['kzs:sup'];if(!n||n.bond<20){delete z.hire.sup;if(n)delete npg()[n.key]}}
+});
+
+[['Karier','🍽️','Chef pemilik','Membuka restoran sendiri.',()=>aF('kzopen'),2],['Karier','🌟','Resep sempurna','Menguasai sebuah resep sampai 100.',()=>aF('kzm100'),2],['Karier','🌏','Juara dunia','Juara festival kuliner internasional.',()=>aF('kzint'),3],['Karier','🏪','Jaringan restoran','Memiliki tiga gerai restoran.',()=>aF('kzchain'),3],['Karier','👥','Dapur yang lengkap','Merekrut seluruh staf dan pemasok.',()=>aF('kzteam'),2],['Karier','🏆','Lemari piala penuh','Mengoleksi lima piala kompetisi.',()=>aF('kztro'),2]].forEach(x=>ACH.push(x));
+
+/* ---------- v164: restoran lewat Usaha ---------- */
+const kzRs=()=>S.biz&&S.biz.sub==='resto'?S.biz:null;
+const kzBoost=()=>{if(!S.koki)return .85;const z=kz();return Math.max(.85,Math.min(1.45,.85+kkBest()/220+(kzSig()?.05:0)+(kzSf('sous')+kzSf('komis')+kzSf('wait'))*.04+kzSf('sup')*.02+kkRk()*.02))};
+BIZ_SUB.makan.push({id:'resto',n:'Restoran chef',e:'🍽️',tk:90e3,mg:.55,it:[['Steak daging sapi',2.2],['Iga bakar',2],['Ikan bakar saus',1.6],['Pasta krim',1.3],['Nasi liwet komplit',1.2],['Sup buntut',1.8],['Rendang daging',1.7],['Sate kambing',1.5],['Salad segar',.8],['Puding cokelat',.9],['Es krim buatan sendiri',.8],['Minuman spesial',.6]]});
+UKS.resto=1.2;POS_B.resto=['Koki','Pelayan','Kasir','Asisten koki','Pencuci piring','Pelayan'];
+usubHTML=function(){
+  const d=bizDraft;if(!d||!d.cat)return ucatHTML();
+  const z=d.place.size?BIZ_SIZE[d.place.size]:null;
+  const cost=(d.place.type==='rent'?d.place.rent:0)+z.fit+entReg(d);
+  let h='<p class="note">Biaya awal '+rp(cost)+'.</p>';
+  h+=BIZ_SUB[d.cat].map(s=>s.id==='resto'&&!expOwn('c_koki')?bizRow(s.e,s.n,'Butuh ekspansi Koki.',bizBtn('bresx','','Ekspansi')):bizRow(s.e,s.n,'',bizBtn('bopen','data-s="'+s.id+'"',S.money<cost?'Uang kurang':'Buka',S.money<cost))).join('');
+  return h};
+BZ.bresx=()=>expAd('c_koki');
+{const _bo=BZ.bopen;BZ.bopen=d=>{if(d.s==='resto'&&!expOwn('c_koki')){expAd('c_koki');return}return _bo(d)}}
+
+/* ===================== v165: audit karakter ===================== */
+/* 1) peristiwa: setiap kemunculan orang diberi wajah dan nama */
+{const _f=npFaceB;npFaceB=function(key){
+  if(key&&String(key).slice(0,4)==='fam:'){const f=S.fam.find(x=>x.id===key.slice(4));if(!f)return '';return `<div class="evface" aria-hidden="true">${avFace(f)}</div><p class="note" style="text-align:center">${esc(f.name)} · ${esc(f.rel)}</p>`}
+  return _f(key)}}
+const gnAge=(a0,a1)=>rnd(a0,a1);
+const GNR=[
+ {re:/\bibu kantin\b/,role:'Ibu kantin',g:'P',a:[35,55],per:'band',k:'kantin'},
+ {re:/\bibu-ibu\b|\bibu rt\b/,role:'Ibu RT',g:'P',a:[38,58],per:'life',k:'rt'},
+ {re:/\b(?:bu|pak) guru\b|\bguru (olahraga|seni|tk|les privat|privat|baru)\b|\bguru\b/,role:m=>'Guru'+(m[1]&&m[1]!=='baru'?' '+m[1]:''),g:null,a:[26,58],per:'band',k:m=>'guru'+(m[1]||'')},
+ {re:/\bkakak kelas\b/,role:'Kakak kelas',g:null,a:'older',per:'once',k:'kkelas'},
+ {re:/\bpelatih\b/,role:'Pelatih',g:null,a:[30,55],per:'band',k:'pelatih'},
+ {re:/\b(?:atasan|bos|manajer)\b/,role:'Atasan',g:null,a:[35,58],per:'life',k:'bos'},
+ {re:/\b(?:rekan kerja|teman kerja|rekan satu tim|rekan|kolega)\b/,role:'Rekan kerja',g:null,a:[25,50],per:'band',k:'rekan'},
+ {re:/\bklien\b/,role:'Klien',g:null,a:[30,60],per:'once',k:'klien'},
+ {re:/\bpelanggan\b/,role:'Pelanggan',g:null,a:[22,60],per:'once',k:'pelanggan'},
+ {re:/\bpetugas (bank|kesehatan|pajak|dinas|[a-z]+)\b/,role:m=>'Petugas '+m[1],g:null,a:[26,50],per:'once',k:m=>'petugas'+m[1]},
+ {re:/\bhrd\b/,role:'Staf HRD',g:null,a:[26,45],per:'life',k:'hrd'},
+ {re:/\bpemilik (kos|kontrakan|restoran|toko)\b/,role:m=>'Pemilik '+m[1],g:null,a:[40,65],per:'life',k:m=>'pemilik'+m[1]},
+ {re:/\btetangga\b/,role:'Tetangga',g:null,a:[30,65],per:'band',k:'tetangga'},
+ {re:/\b(?:polisi|polwan)\b/,role:'Polisi',g:null,a:[27,50],per:'once',k:'polisi'},
+ {re:/\bdokter\b/,role:'Dokter',g:null,a:[30,60],per:'band',k:'dokter'},
+ {re:/\b(?:wartawan|reporter)\b/,role:'Wartawan',g:null,a:[24,45],per:'once',k:'wartawan'},
+ {re:/\b(?:pengacara|jaksa|hakim)\b/,role:'Praktisi hukum',g:null,a:[32,60],per:'once',k:'hukum'},
+ {re:/\bkurir\b/,role:'Kurir',g:'L',a:[20,40],per:'once',k:'kurir'},
+ {re:/\b(?:penjual|pedagang|tukang) ?(\w*)/,role:m=>m[0].trim().replace(/^./,c=>c.toUpperCase()),g:null,a:[28,60],per:'once',k:'jual'},
+ {re:/\b(?:pengusaha|investor)\b/,role:'Pengusaha',g:null,a:[35,62],per:'once',k:'usaha'},
+ {re:/\bpenggemar\b|\bfans\b/,role:'Penggemar',g:null,a:[16,35],per:'once',k:'fans'},
+ {re:/\bmurid baru\b/,role:'Murid baru',g:null,a:'same',per:'once',k:'mbaru'},
+ {re:/\banak (?:tetangga|lain|sekolah)\b/,role:'Anak tetangga',g:null,a:'same',per:'once',k:'anak'},
+ {re:/\bgebetan\b|menyatakan perasaan|memberimu cokelat|surat tanpa nama/,role:'Gebetan',g:null,a:'same',per:'band',k:'gebetan'},
+ {re:/\bkerabat jauh\b|\btamu (?:vip|penting|asing)\b/,role:'Kerabat jauh',g:null,a:[40,70],per:'once',k:'kerabat'},
+ {re:/\bkenalan\b/,role:'Kenalan',g:null,a:[25,50],per:'once',k:'kenalan'},
+ {re:/\bseseorang\b|\borang asing\b/,role:'Orang tak dikenal',g:null,a:[22,50],per:'once',k:'asing'},
+ {re:/\bmantan\b/,role:'Mantan',g:null,a:'same',per:'band',k:'mantan'},
+ {re:/\badik kelas\b/,role:'Adik kelas',g:null,a:'younger',per:'once',k:'adikkelas'},
+ {re:/\bteman|\bsahabat/,role:'Teman',g:null,a:'same',per:'band',k:'teman'}];
+const GNF=[ /* keluarga dan teman yang sudah ada */
+ [/\bpacar\b/,f=>f.id==='pacar'],[/\bpasangan|\bistri\b|\bsuami\b/,f=>f.id==='pasangan'],[/\bsahabat\b/,f=>/^sahabat/.test(f.id)],
+ [/\bibu\b/,f=>f.id==='ibu'],[/\bayah\b|\bbapak\b/,f=>f.id==='ayah'],[/\bkakek\b/,f=>/kakek/i.test(f.rel+f.id)],[/\bnenek\b/,f=>/nenek/i.test(f.rel+f.id)],
+ [/\bpaman\b/,f=>/paman/i.test(f.rel+f.id)],[/\bbibi\b/,f=>/bibi/i.test(f.rel+f.id)],[/\bsepupu\b/,f=>/sepupu/i.test(f.rel+f.id)],
+ [/\badik\b/,f=>/^saudara/.test(f.id)&&/adik/i.test(f.rel)],[/\bkakak\b/,f=>/^saudara/.test(f.id)&&/kakak/i.test(f.rel)],[/\bsaudara\b|\bkerabat\b/,f=>/^saudara|^sepupu/.test(f.id)],
+ [/\bteman(?:mu|-teman)?\b/,f=>/^(sahabat|teman)/.test(f.id)]];
+function gnInfer(e){
+  if(!e||e.npc||e.noface||S.prison&&0)return;
+  const tx=((e.t||'')+' '+(typeof e.x==='string'?e.x:'')).toLowerCase().replace(/<[^>]+>/g,' ');
+  let best=null;
+  GNR.forEach((r,i)=>{const m=r.re.exec(tx);if(m&&(!best||m.index<best.i))best={i:m.index,r,m,kind:'g'}});
+  GNF.forEach(r=>{const m=r[0].exec(tx);if(m&&(!best||m.index<=best.i)){const c=S.fam.filter(f=>f.alive&&r[1](f));if(c.length)best={i:m.index,f:pick(c),kind:'f'}}});
+  if(!best)return;
+  if(best.kind==='f'){e.npc='fam:'+best.f.id;return}
+  const r=best.r,m=best.m,role=typeof r.role==='function'?r.role(m):r.role,kk=typeof r.k==='function'?r.k(m):r.k;
+  const band=Math.floor(S.age/4);
+  const key='gn:'+kk+(r.per==='band'?':'+band:r.per==='once'?':'+S.age+':'+(e.id||'x'):'');
+  let a0,a1;if(r.a==='same'){a0=Math.max(3,S.age-2);a1=S.age+2}else if(r.a==='older'){a0=S.age+1;a1=S.age+3}else if(r.a==='younger'){a0=Math.max(3,S.age-3);a1=Math.max(4,S.age-1)}else{a0=r.a[0];a1=r.a[1]}
+  const g=/\bbu guru\b/.test(tx)?'P':/\bpak guru\b/.test(tx)?'L':r.g;
+  e.npc=npGet(key,role,{g:g||undefined,a0,a1,bond:rnd(25,50)}).key}
+{const _s=showEvent;showEvent=function(e){try{gnInfer(e)}catch(x){}return _s(e)}}
+/* 2) daftar kenalan di tab Hubungan */
+{const _r=relHTML;relHTML=function(){let h=_r();
+  const l=Object.values(npg()).filter(n=>n&&!n.dead&&/^(gn|nm):/.test(n.key)).sort((a,b)=>(b.since||0)-(a.since||0)).slice(0,10);
+  if(l.length)h+='<h4 class="grp-h">🤝 Kenalan</h4>'+l.map(n=>npRow(n,esc(n.role)+', '+n.age+' tahun')).join('');
+  return h}}
+/* 3) wajah untuk nama orang di daftar lama (karyawan, pelatih, agen, saingan, dsb.) */
+const KNL=new Set(NM.L.d),KNP=new Set(NM.P.d),KNT=/^(Pak|Bu|Dr\.|Mbah|Ki|Nyai|Mbok|Nini|Abah|Ibu|Bapak|Haji|Hj\.)\s+/;
+function knName(t){t=(t||'').trim();if(!t||t.length>40||/[\d:|·,]/.test(t))return null;const s=t.replace(KNT,''),w=s.split(/\s+/);if(w.length<2||w.length>4)return null;if(!KNL.has(w[0])&&!KNP.has(w[0]))return null;return t}
+function knAdorn(){
+  document.querySelectorAll('.row:not([data-kn]),.mm-row:not([data-kn]),.opt:not([data-kn]),.person:not([data-kn])').forEach(el=>{
+    el.setAttribute('data-kn','1');
+    if(el.querySelector('.evface,.av,svg.face,.pface'))return;
+    const hd=el.querySelector('h3,.mm-t b,.rb b,b');if(!hd)return;
+    const nm=knName(hd.firstChild&&hd.firstChild.nodeType===3?hd.firstChild.textContent:hd.textContent);if(!nm)return;
+    const s=nm.replace(KNT,''),w0=s.split(/\s+/)[0],g=KNP.has(w0)&&!KNL.has(w0)?'P':KNL.has(w0)&&!KNP.has(w0)?'L':(/^(Bu|Ibu|Nyai|Mbok|Nini|Hj\.)\s/.test(nm)?'P':'L');
+    const sub=(el.querySelector('p,small')||{}).textContent||'',am=/(\d+) tahun/.exec(sub+' '+el.textContent),role0=sub.split(/[·,.]/)[0].trim();
+    const role=role0&&role0.length<28&&!/\d/.test(role0)?role0:'Kenalan';
+    const n=npGet('nm:'+nm,role,{name:nm,g,age:am?+am[1]:undefined,a0:24,a1:50,bond:rnd(25,50)});n.seen=S.age;
+    const em=el.querySelector('.em'),isOpt=el.classList.contains('opt');
+    if(el.classList.contains('row')&&!isOpt){pRow('np',Object.assign(n,{id:n.key,meta:role}),NPA);
+      const b=document.createElement('button');b.className='evface';b.style.cssText='width:56px;height:56px;margin:0;flex:none;padding:0;border:0;background:none';b.setAttribute('data-a','popen');b.setAttribute('data-g','np');b.setAttribute('data-id',n.key);b.setAttribute('aria-label','Buka '+nm);b.innerHTML=npFace(n);
+      if(em)em.replaceWith(b);else el.insertBefore(b,el.firstChild)}
+    else{const sp=document.createElement('span');sp.className='evface';sp.style.cssText='width:56px;height:56px;margin:0;flex:none';sp.setAttribute('aria-hidden','true');sp.innerHTML=npFace(n);
+      if(em)em.replaceWith(sp);else el.insertBefore(sp,el.firstChild)}
+  })}
+{let knR=0;new MutationObserver(()=>{if(knR)return;knR=requestAnimationFrame(()=>{knR=0;try{knAdorn()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
+/* 4) pembersihan tahunan */
+yearHook(()=>{const m=npg();Object.keys(m).forEach(k=>{const n=m[k];if(!n)return;
+  if(k.slice(0,3)==='nm:'&&(n.seen||0)<S.age-2&&n.bond<60)delete m[k];
+  else if(k.slice(0,3)==='gn:'&&(n.since||0)<S.age-4&&n.bond<60)delete m[k]})});
+
+/* ===================== v166: minigame karier ===================== */
+let MGX=null;
+const mgxLive=()=>!!document.getElementById('mgxB');
+function mgxStop(){if(MGX){(MGX.iv||[]).forEach(clearInterval);(MGX.to||[]).forEach(clearTimeout)}MGX=null}
+const mgxInfo=t=>{const e=document.getElementById('mgxI');if(e)e.textContent=t};
+const mgxAutoBtn='<button class="choice" data-a="mgx" data-k="auto"><span class="ltr">B.</span><span>Serahkan pada instingmu</span></button>';
+function mgxOpen(k,title,intro,body,state){
+  mgxStop();MGX=Object.assign({k,iv:[],to:[],score:null,done:false},state||{});
+  mzSheet(title,`<p class="ev-text">${intro}</p><div id="mgxB">${body}</div><p class="note" id="mgxI"></p><div id="mgxD">${mgxAutoBtn}</div>`)}
+function mgxEnd(s,msg){const g=MGX;if(!g||g.done)return;g.done=true;g.score=Math.max(0,Math.min(1,s));(g.iv||[]).forEach(clearInterval);(g.to||[]).forEach(clearTimeout);
+  mgxInfo(msg+' Nilai: '+Math.round(g.score*100)+' dari 100.');
+  const d=document.getElementById('mgxD');if(d)d.innerHTML='<button class="choice" data-a="mgx" data-k="fin"><span class="ltr">▶</span><span>Selesai</span></button>'}
+const mgxRowH=(k,emoji,title)=>bizRow(emoji,title,'',`<button class="btn" data-a="mgx" data-k="go" data-c="${k}">Main</button>`);
+function mgxInject(h,row){const i=h.indexOf('<h4 class="grp-h">');const blk='<h4 class="grp-h">🎮 Tantangan</h4>'+row;return i<0?h+blk:h.slice(0,i)+blk+h.slice(i)}
+/* ---- 1. ritme (musisi) ---- */
+const MXR_N=20;
+function mgxRhythm(){
+  const notes=[];for(let i=0;i<MXR_N;i++)notes.push({t:1.4+i*.75+Math.random()*.2,l:Math.floor(Math.random()*4),s:null,el:null});
+  const lanes=[0,1,2,3].map(i=>`<div style="position:absolute;top:0;bottom:0;left:${i*25}%;width:25%;border-left:${i?'1px solid rgba(128,128,128,.3)':'0'}"></div>`).join('');
+  const btns='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">'+[0,1,2,3].map(i=>`<button class="btn" data-a="mgx" data-k="tap" data-i="${i}" style="padding:14px 0">${['♪','♫','♬','♩'][i]}</button>`).join('')+'</div>';
+  mgxOpen('mus','🎵 Tantangan ritme','Ketuk jalur saat nada tiba di garis. Ada 20 nada.',`<div id="mxr" style="position:relative;height:240px;background:rgba(128,128,128,.18);border-radius:12px;overflow:hidden">${lanes}<div style="position:absolute;left:0;right:0;top:200px;height:3px;background:var(--s3)"></div></div>`+btns,{notes,t0:performance.now()});
+  MGX.iv.push(setInterval(()=>{const g=MGX;if(!g||!mgxLive()){mgxStop();return}if(g.done)return;
+    const t=(performance.now()-g.t0)/1000,box=document.getElementById('mxr');let left=0;
+    g.notes.forEach(n=>{if(n.s!==null){if(n.el){n.el.remove();n.el=null}return}
+      const dt=n.t-t;left++;
+      if(dt<-.3){n.s=0;return}
+      if(dt<1.6&&!n.el&&box){const e=document.createElement('div');e.style.cssText=`position:absolute;width:22%;left:${n.l*25+1.5}%;height:16px;border-radius:6px;background:var(--s3)`;box.appendChild(e);n.el=e}
+      if(n.el)n.el.style.top=(200-dt/1.6*200-8)+'px'});
+    if(!left){const sc=g.notes.reduce((a,n)=>a+(n.s||0),0)/MXR_N;mgxEnd(sc,sc>=.8?'Penonton bersorak!':sc>=.5?'Lumayan rapi.':'Banyak nada terlewat.')}
+    else mgxInfo('Nada tersisa: '+left)},30))}
+function mgxTap(i){const g=MGX;if(!g||g.k!=='mus'||g.done)return;const t=(performance.now()-g.t0)/1000;
+  let b=null,bd=9;g.notes.forEach(n=>{if(n.s===null&&n.l===i){const d=Math.abs(n.t-t);if(d<.28&&d<bd){bd=d;b=n}}});
+  if(b)b.s=bd<.11?1:.6}
+/* ---- 2. cocokkan bukti (detektif) ---- */
+function mgxMemory(){
+  const em=['🔍','👣','🧤','📱','🗝️','💼','🩸','📜'].sort(()=>Math.random()-.5).slice(0,6),cd=em.concat(em).sort(()=>Math.random()-.5).map(e=>({e,o:false,m:false}));
+  const grid=()=>'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+cd.map((c,i)=>`<button class="btn ${c.m?'':'ghost'}" data-a="mgx" data-k="card" data-i="${i}" style="height:54px;font-size:24px;padding:0">${c.o||c.m?c.e:'❔'}</button>`).join('')+'</div>';
+  mgxOpen('dtk','🔎 Cocokkan bukti','Buka dua kartu dan temukan pasangan bukti yang sama. Kamu punya 16 langkah.',grid(),{cd,open:[],lock:false,moves:16,grid});
+  mgxInfo('Langkah tersisa: 16')}
+function mgxCard(i){const g=MGX;if(!g||g.k!=='dtk'||g.done||g.lock)return;const c=g.cd[i];if(c.o||c.m)return;
+  c.o=true;g.open.push(i);const b=document.getElementById('mgxB');
+  if(g.open.length===2){g.moves--;const [a,bb]=g.open.map(x=>g.cd[x]);
+    if(a.e===bb.e){a.m=bb.m=true;a.o=bb.o=false;g.open=[]}
+    else{g.lock=true;g.to.push(setTimeout(()=>{if(!MGX||MGX!==g)return;a.o=bb.o=false;g.open=[];g.lock=false;const x=document.getElementById('mgxB');if(x)x.innerHTML=g.grid()},650))}
+    mgxInfo('Langkah tersisa: '+g.moves)}
+  if(b)b.innerHTML=g.grid();
+  const pairs=g.cd.filter(c=>c.m).length/2;
+  if(pairs===6)mgxEnd(.8+g.moves/16*.2,'Semua bukti cocok!');
+  else if(g.moves<=0&&g.open.length===0||g.moves<=0&&!g.lock)mgxEnd(pairs/6*.8,'Langkahmu habis.')}
+/* ---- 3. lampu start (racing) ---- */
+function mgxStart(){
+  const lights='<div id="mxl" style="display:flex;gap:10px;justify-content:center;margin:14px 0">'+[0,1,2,3,4].map(i=>`<span id="mxl${i}" style="width:42px;height:42px;border-radius:50%;background:rgba(128,128,128,.35);display:inline-block"></span>`).join('')+'</div><button class="choice" data-a="mgx" data-k="gas"><span class="ltr">A.</span><span>GAS!</span></button>';
+  mgxOpen('rc','🏁 Lampu start','Tahan sampai kelima lampu padam, lalu tekan GAS secepat mungkin. Menekan lebih awal berarti salah start. Ada 3 start.',lights,{r:0,sc:[],ph:'idle',t0:0});
+  document.getElementById('mgxD').innerHTML=mgxAutoBtn;mgxRound()}
+function mgxRound(){const g=MGX;if(!g||g.done)return;
+  for(let i=0;i<5;i++){const e=document.getElementById('mxl'+i);if(e)e.style.background='rgba(128,128,128,.35)'}
+  g.ph='wait';mgxInfo('Start '+(g.r+1)+' dari 3. Bersiap…');
+  for(let i=0;i<5;i++)g.to.push(setTimeout(()=>{if(MGX!==g||g.ph!=='wait')return;const e=document.getElementById('mxl'+i);if(e)e.style.background='#e5484d'},700+i*650));
+  g.to.push(setTimeout(()=>{if(MGX!==g||g.ph!=='wait')return;g.ph='go';g.t0=performance.now();for(let i=0;i<5;i++){const e=document.getElementById('mxl'+i);if(e)e.style.background='rgba(128,128,128,.35)'}
+    g.to.push(setTimeout(()=>{if(MGX===g&&g.ph==='go')mgxRes(0,'Terlambat!')},1600))},700+5*650+600+Math.random()*1600))}
+function mgxRes(s,msg){const g=MGX;if(!g||g.done)return;g.ph='idle';g.to.forEach(clearTimeout);g.to=[];g.sc.push(s);g.r++;mgxInfo(msg);
+  if(g.r>=3){const a=g.sc.reduce((x,y)=>x+y,0)/3;g.to.push(setTimeout(()=>{if(MGX===g)mgxEnd(a,a>=.75?'Start yang tajam!':a>=.4?'Start yang cukup baik.':'Start yang buruk.')},900))}
+  else g.to.push(setTimeout(()=>{if(MGX===g)mgxRound()},1100))}
+function mgxGas(){const g=MGX;if(!g||g.k!=='rc'||g.done)return;
+  if(g.ph==='wait')return mgxRes(0,'Salah start!');
+  if(g.ph==='go'){const rt=performance.now()-g.t0;mgxRes(Math.max(0,Math.min(1,1-(rt-200)/400)),'Reaksimu '+Math.round(rt)+' ms.')}}
+/* ---- 4. bidik (esport) ---- */
+function mgxAim(){
+  const cells=Array.from({length:12},(_,i)=>`<button class="btn ghost" id="mxc${i}" data-a="mgx" data-k="aim" data-i="${i}" style="height:54px;font-size:24px;padding:0"></button>`).join('');
+  mgxOpen('es','🎯 Latihan bidik','Ketuk target yang muncul sebelum hilang. Ada 12 target.',`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${cells}</div>`,{n:0,hit:0,cur:-1,miss:0});
+  MGX.to.push(setTimeout(mgxAimNext,900))}
+function mgxAimNext(){const g=MGX;if(!g||g.done||!mgxLive())return;
+  if(g.cur>=0){const e=document.getElementById('mxc'+g.cur);if(e)e.textContent=''}
+  if(g.n>=12){mgxEnd(Math.max(0,g.hit/12-g.miss*.02),g.hit>=10?'Bidikanmu tajam!':g.hit>=6?'Cukup akurat.':'Banyak yang meleset.');return}
+  let c;do{c=Math.floor(Math.random()*12)}while(c===g.cur);g.cur=c;g.n++;g.hitThis=false;
+  const e=document.getElementById('mxc'+c);if(e)e.textContent='🎯';mgxInfo('Target '+g.n+' dari 12 · kena '+g.hit);
+  g.to.push(setTimeout(mgxAimNext,Math.max(600,1000-g.n*30)))}
+function mgxAimTap(i){const g=MGX;if(!g||g.k!=='es'||g.done)return;
+  if(i===g.cur&&!g.hitThis){g.hit++;g.hitThis=true;const e=document.getElementById('mxc'+i);if(e)e.textContent='💥';mgxInfo('Target '+g.n+' dari 12 · kena '+g.hit)}
+  else if(i!==g.cur)g.miss++}
+/* ---- 5. bobol sandi (agensi rahasia) ---- */
+function mgxCode(){
+  const sec=[1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,3);
+  mgxOpen('spy','🔐 Bobol sandi','Tebak sandi tiga angka (1 sampai 6, tanpa angka kembar). 🟢 berarti angka dan tempatnya tepat, 🟡 berarti angkanya ada tetapi tempatnya salah. Kamu punya 6 percobaan.','',{sec,cur:[],hist:[]});mgxCodeUI()}
+function mgxCodeUI(){const g=MGX,b=document.getElementById('mgxB');if(!g||!b)return;
+  b.innerHTML=g.hist.map(h=>`<p class="note" style="font-size:18px;margin:2px 0">${h.g.join(' ')} → ${'🟢'.repeat(h.a)}${'🟡'.repeat(h.b)}${h.a+h.b?'':'⚪'}</p>`).join('')
+   +`<p style="font-size:26px;text-align:center;margin:10px 0;letter-spacing:6px">${[0,1,2].map(i=>g.cur[i]||'·').join(' ')}</p>`
+   +'<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">'+[1,2,3,4,5,6].map(n=>`<button class="btn" data-a="mgx" data-k="dig" data-i="${n}" style="padding:12px 0">${n}</button>`).join('')+'</div><button class="btn ghost" data-a="mgx" data-k="del" style="margin-top:8px;width:100%">Hapus</button>';
+  mgxInfo('Percobaan tersisa: '+(6-g.hist.length))}
+function mgxDig(n){const g=MGX;if(!g||g.k!=='spy'||g.done||g.cur.includes(n)||g.cur.length>=3)return;g.cur.push(n);
+  if(g.cur.length===3){let a=0,b=0;g.cur.forEach((x,i)=>{if(g.sec[i]===x)a++;else if(g.sec.includes(x))b++});g.hist.push({g:g.cur.slice(),a,b});g.cur=[];
+    mgxCodeUI();
+    if(a===3){mgxEnd(Math.max(.2,(7-g.hist.length)/6),'Sandi terbuka dalam '+g.hist.length+' percobaan!');return}
+    if(g.hist.length>=6){mgxEnd(.1,'Sandinya adalah '+g.sec.join(' ')+'.');return}}
+  else mgxCodeUI()}
+function mgxDel(){const g=MGX;if(!g||g.k!=='spy'||g.done)return;g.cur.pop();mgxCodeUI()}
+/* ---- 6. ukur tenaga (atlet) ---- */
+function mgxPower(){
+  mgxOpen('ath','💪 Ukur tenaga','Tekan Sekarang saat penanda ada di zona warna. Ada 3 percobaan.',
+   `<div style="position:relative;height:34px;border-radius:17px;background:rgba(128,128,128,.25);overflow:hidden;margin:14px 0"><div id="mxpz" style="position:absolute;top:0;bottom:0;background:var(--s3);opacity:.85"></div><div id="mxpk" style="position:absolute;top:0;bottom:0;width:6px;left:0;background:currentColor;border-radius:3px"></div></div><button class="choice" data-a="mgx" data-k="pw"><span class="ltr">A.</span><span>Sekarang!</span></button>`,{n:0,sc:[],t:0,pos:0,z:.2,c:.5,spd:1.3});
+  mgxPowerZone();
+  MGX.iv.push(setInterval(()=>{const g=MGX,e=document.getElementById('mxpk');if(!g||!e){mgxStop();return}if(g.done)return;g.t+=.03;const p=(g.t*g.spd)%2;g.pos=p<1?p:2-p;e.style.left='calc('+(g.pos*100)+'% - '+(g.pos*6)+'px)'},30));mgxInfo('Percobaan 1 dari 3')}
+function mgxPowerZone(){const g=MGX;g.c=.3+Math.random()*.4;g.spd=1.2+Math.random()*.5;const z=document.getElementById('mxpz');if(z){z.style.left=(g.c-g.z/2)*100+'%';z.style.width=g.z*100+'%'}}
+function mgxPw(){const g=MGX;if(!g||g.k!=='ath'||g.done)return;const e=Math.abs(g.pos-g.c);g.sc.push(Math.max(0,Math.min(1,1-Math.max(0,e-g.z/2)/.35)));g.n++;
+  if(g.n>=3){const a=g.sc.reduce((x,y)=>x+y,0)/3;mgxEnd(a,a>=.75?'Tenagamu tepat sasaran!':a>=.4?'Lumayan.':'Banyak yang meleset.')}
+  else{mgxPowerZone();mgxInfo('Percobaan '+(g.n+1)+' dari 3')}}
+/* ---- penghubung ---- */
+const MGXG={mus:['🎵','Tantangan ritme',mgxRhythm],dtk:['🔎','Cocokkan bukti',mgxMemory],rc:['🏁','Lampu start',mgxStart],es:['🎯','Latihan bidik',mgxAim],spy:['🔐','Bobol sandi',mgxCode],ath:['💪','Ukur tenaga',mgxPower]};
+const mgxAutoScore=k=>{const b={mus:S.mus&&S.mus.sk||30,dtk:S.stats.pintar,rc:S.rc?RCSK.length&&S.rc.sk.reduce((a,x)=>a+x,0)/S.rc.sk.length:30,es:S.es?S.es.iq*4+30:30,spy:S.spy?S.spy.pr:30,ath:S.stats.sehat}[k]||40;return Math.max(.1,Math.min(.8,b/130+(Math.random()-.5)*.2))};
+function mgxReward(k,s){
+  const p=Math.round(s*100);let msg='',fx={bahagia:s>=.6?2:0};
+  if(k==='mus'){const m=S.mus;if(!m)return;const g=Math.round(s*6),f=Math.round(s*3);m.sk=clamp(m.sk+g);m.fame=clamp(m.fame+f);msg='Latihan membuat jarimu lebih lincah. Kemampuan +'+g+(f?', ketenaran +'+f:'')+'.'}
+  else if(k==='dtk'){const d=S.dtk;if(!d)return;const c=d.cs;if(c&&c.clue<c.need){const g=Math.max(s>=.5?1:0,Math.round(s*2));c.clue=Math.min(c.need,c.clue+g);msg=g?'Rangkaian bukti menyatu dan kamu mendapat '+g+' petunjuk tambahan untuk kasusmu.':'Bukti-buktinya belum terhubung.'}else{S.stats.pintar=clamp(S.stats.pintar+Math.round(s*2));msg='Tanpa kasus berjalan, latihan ini mengasah nalarmu.'}}
+  else if(k==='rc'){const r=S.rc;if(!r)return;const i=Math.floor(Math.random()*r.sk.length),g=Math.round(s*4);r.sk[i]=clamp(r.sk[i]+g);msg='Refleksmu terlatih. '+RCSK[i][1]+' +'+g+'.'}
+  else if(k==='es'){const e=S.es;if(!e)return;const g=Math.round(s*3),m=Math.round(s*8);e.iq=clamp(e.iq+g);e.mmr=clamp(e.mmr+m);msg='Bidikanmu makin tajam. Pemahaman permainan +'+g+', MMR +'+m+'.'}
+  else if(k==='spy'){const sp=S.spy;if(!sp)return;const g=Math.round(s*5),c=Math.round(s*3);sp.pr=clamp(sp.pr+g);sp.cover=clamp(sp.cover+c);msg='Kemampuan sandimu dikenal di dunia intelijen. Prestise +'+g+', samaran +'+c+'.'}
+  else if(k==='ath'){const a=S.ath;if(!a)return;const sk=spk()[a.sport];if(!sk)return;const i=Math.floor(Math.random()*sk.length),g=Math.round(s*4);sk[i]=clamp(sk[i]+g);msg='Latihan ekstramu terasa. '+SPI[a.sport].sk[i]+' +'+g+'.'}
+  popT=MGXG[k][1];out(msg+' (nilai '+p+')','good',fx)}
+HM54.mgx=d=>{const k=d.k;
+  if(k==='go'){const c=d.c,G=MGXG[c];if(!G)return;popT=G[1];if(rpt100('mgx'+c,G[1]))return;G[2]();return}
+  if(k==='fin'){const g=MGX;if(!g||!g.done)return;const c=g.k,s=g.score;mgxStop();closeSheet();mgxReward(c,s);rf();return}
+  if(k==='auto'){const g=MGX;if(!g||g.done)return;const c=g.k;mgxEnd(mgxAutoScore(c),'Kamu menyerahkannya pada insting.');return}
+  if(k==='tap')return mgxTap(+d.i);if(k==='card')return mgxCard(+d.i);if(k==='gas')return mgxGas();if(k==='aim')return mgxAimTap(+d.i);
+  if(k==='dig')return mgxDig(+d.i);if(k==='del')return mgxDel();if(k==='pw')return mgxPw()};
+/* baris tantangan di menu tiap karier */
+{const w=(k,f)=>function(){let h=f.apply(this,arguments);if(typeof h!=='string'||h.indexOf('class="cur"')<0&&k!=='ath')return h;return mgxInject(h,mgxRowH(k,MGXG[k][0],MGXG[k][1]))};
+ const ok={mus:()=>!!S.mus,dtk:()=>!!S.dtk,rc:()=>S.rc&&!S.rc.retired,es:()=>S.es&&!S.es.retired,spy:()=>!!S.spy,ath:()=>S.ath&&S.ath.club&&!S.ath.inj};
+ const w2=(k,f)=>function(){const h=f.apply(this,arguments);return typeof h==='string'&&ok[k]()?mgxInject(h,mgxRowH(k,MGXG[k][0],MGXG[k][1])):h};
+ mzViews.mus=w2('mus',mzViews.mus);rcViews.rc=w2('rc',rcViews.rc);dkViews.dtk=w2('dtk',dkViews.dtk);
+ esMenuHTML=w2('es',esMenuHTML);spyHTML=w2('spy',spyHTML);athMenuHTML=w2('ath',athMenuHTML)}
+Object.assign(JTUT,{});
 
 ACT.find(x=>x.id==='game').hid=true;
 const H={
